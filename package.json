@@ -4,11 +4,13 @@
   "description": "Aplikasi web *meal planner* mingguan & daftar belanja hemat sesuai budget (IDR) untuk pasar Indonesia.",
   "main": "index.js",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts"
+  "postinstall": "prisma generate",
+  "dev": "next dev",
+  "build": "prisma generate && next build",
+  "start": "next start",
+  "db:seed": "tsx prisma/seed.ts"
+
+    
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -36,4 +38,5 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
+  
 }
