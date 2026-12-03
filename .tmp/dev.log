@@ -20,3 +20,4 @@
  ✓ Compiled in 223ms (777 modules)
  POST /api/auth/login 200 in 1806ms
  GET /api/state 200 in 7853ms
+[?25h

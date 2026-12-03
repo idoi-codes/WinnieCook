@@ -1,0 +1,53 @@
+
+> winniecook@1.0.0 build
+> npx prisma generate && next build
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+warn Preview feature "driverAdapters" is deprecated. The functionality can be used without specifying it as a preview feature.
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 70ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+   ▲ Next.js 15.5.29
+   - Environments: .env
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.6s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/10) ...
+   Generating static pages (2/10) 
+   Generating static pages (4/10) 
+   Generating static pages (7/10) 
+ ✓ Generating static pages (10/10)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                    36.2 kB         139 kB
+├ ○ /_not-found                            995 B         104 kB
+├ ƒ /api/admin/recipes/[id]                145 B         103 kB
+├ ƒ /api/auth/login                        145 B         103 kB
+├ ƒ /api/auth/logout                       145 B         103 kB
+├ ƒ /api/auth/register                     145 B         103 kB
+├ ƒ /api/ingredients/[id]                  145 B         103 kB
+├ ƒ /api/plan                              145 B         103 kB
+├ ƒ /api/settings                          145 B         103 kB
+├ ƒ /api/shopping/toggle                   145 B         103 kB
+└ ƒ /api/state                             145 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.99 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
