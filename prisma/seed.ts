@@ -1,12 +1,22 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaNeon } from "@prisma/adapter-neon";
+import { neonConfig } from "@neondatabase/serverless";
 import crypto from "crypto";
+import ws from "ws";
 import {
   extraIngredients,
   extraRecipes,
   withRecipeDefaults,
 } from "./recipes-extra";
 
-const prisma = new PrismaClient();
+neonConfig.webSocketConstructor = ws;
+
+const connectionString = process.env.DATABASE_URL ?? "";
+if (!connectionString) {
+  throw new Error("DATABASE_URL wajib diisi untuk seeding.");
+}
+
+const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString }) });
 
 function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");

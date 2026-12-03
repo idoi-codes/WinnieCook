@@ -8,92 +8,15 @@
    - Environments: .env
 
  ✓ Starting...
- ✓ Ready in 4.3s
+ ✓ Ready in 2.1s
  ○ Compiling / ...
- ✓ Compiled / in 9s (738 modules)
- GET / 200 in 10084ms
- ✓ Compiled in 1466ms (315 modules)
- GET / 200 in 151ms
- ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
-Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
- GET / 200 in 98ms
- ○ Compiling /api/auth/login ...
- ✓ Compiled /api/auth/login in 817ms (744 modules)
- POST /api/auth/login 200 in 1253ms
- GET / 200 in 1917ms
- ✓ Compiled in 791ms (758 modules)
- GET / 200 in 679ms
- ✓ Compiled in 1416ms (758 modules)
- GET / 200 in 1484ms
- ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
- GET / 200 in 3671ms
- ✓ Compiled in 1877ms (758 modules)
- GET / 200 in 3406ms
- ✓ Compiled in 3.3s (739 modules)
- ○ Compiling /api/auth/login ...
- GET / 200 in 2370ms
- ✓ Compiled /api/auth/login in 1015ms (442 modules)
- POST /api/auth/login 401 in 1637ms
- POST /api/auth/login 400 in 141ms
- ○ Compiling /api/auth/register ...
- ✓ Compiled /api/auth/register in 1945ms (746 modules)
- POST /api/auth/register 400 in 2377ms
- POST /api/auth/register 400 in 33ms
- POST /api/auth/register 400 in 27ms
-prisma:error 
-Invalid `prisma.user.create()` invocation:
-
-
-Unique constraint failed on the fields: (`username`)
- POST /api/auth/register 409 in 164ms
- POST /api/auth/login 200 in 186ms
- ✓ Compiled /api/state in 418ms (748 modules)
- GET /api/state 200 in 929ms
- ○ Compiling /api/plan ...
- ✓ Compiled /api/plan in 804ms (750 modules)
- PATCH /api/plan 400 in 1009ms
- PATCH /api/plan 400 in 107ms
- ○ Compiling /api/shopping/toggle ...
- ✓ Compiled /api/shopping/toggle in 768ms (752 modules)
- POST /api/shopping/toggle 400 in 1247ms
- GET / 200 in 1450ms
- ✓ Compiled /_not-found in 426ms (757 modules)
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 593ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 570ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 81ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 76ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 96ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 92ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 111ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 108ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 85ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 92ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 91ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 88ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 82ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 85ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 82ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 75ms
- GET / 200 in 950ms
- GET / 200 in 1571ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 115ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 111ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 83ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 88ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 84ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 81ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 78ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 77ms
- ✓ Compiled in 977ms (744 modules)
- GET / 200 in 560ms
- GET / 200 in 382ms
- ✓ Compiled in 321ms (744 modules)
- GET / 200 in 496ms
- GET / 200 in 424ms
- ✓ Compiled in 380ms (744 modules)
- GET / 200 in 547ms
- GET / 200 in 459ms
- GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 215ms
- GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 210ms
-   Reload env: .env
- ✓ Compiled in 524ms (725 modules)
+ ✓ Compiled / in 2.2s (769 modules)
+ GET / 200 in 2584ms
+ ✓ Compiled in 188ms (315 modules)
+ ✓ Compiled /api/auth/login in 305ms (775 modules)
+ POST /api/auth/login 200 in 3455ms
+ ✓ Compiled /api/state in 189ms (777 modules)
+ GET /api/state 200 in 8355ms
+ ✓ Compiled in 223ms (777 modules)
+ POST /api/auth/login 200 in 1806ms
+ GET /api/state 200 in 7853ms
