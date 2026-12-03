@@ -1,0 +1,311 @@
+AUDIT BAHAN vs SUMBER
+{
+  seed: {
+    total: 100,
+    ok: 28,
+    noSource: 71,
+    failed: 1,
+    withMissing: 28,
+    missingItems: 147
+  },
+  mealdb: {
+    total: 27,
+    ok: 27,
+    noSource: 0,
+    failed: 0,
+    withMissing: 0,
+    missingItems: 0
+  },
+  nusantara: {
+    total: 300,
+    ok: 300,
+    noSource: 0,
+    failed: 0,
+    withMissing: 1,
+    missingItems: 1
+  }
+}
+
+Resep dengan bahan sumber belum masuk: 29
+
+[seed] Ayam Ungkep Bumbu Kuning (Goreng Bertahap) (ayam-ungkep-bumbu-kuning) stored=6 source=13 matched=4
+   - not-stored: 1 batang serai (memarkan) -> serai
+   - not-stored: 1 sdm gula merah/pasir -> gula-jawa
+   - not-stored: 3 siung bawang merah -> bawang-merah
+   - not-stored: 2 buah kemiri -> kemiri
+   - not-stored: 2 cm jahe -> jahe
+   - not-stored: 2 cm kunyit -> kunyit
+   - not-stored: 2 cm lengkuas -> lengkuas
+
+[seed] Ayam Suwir Pedas Daun Jeruk (ayam-suwir-pedas-daun-jeruk) stored=8 source=19 matched=9
+   - not-stored: 2 butir kemiri -> kemiri
+   - not-stored: 1 batang sereh, memarkan -> serai
+   - not-stored: 1 jempol lengkuas, memarkan -> lengkuas
+   - not-stored: 1 sdm saus sambal -> saus-sambal-botol
+   - not-stored: 1 sdm saus tiram -> saus-tiram-sachet
+   - not-stored: 1 sdt gula -> gula-pasir
+   - not-stored: 1/2 sdt lada bubuk -> lada-hitam-bubuk
+   - not-stored: 1/2 sdt kaldu jamur -> kaldu-bubuk
+
+[seed] Tahu & Tempe Bacem Jogja (Goreng Bertahap) (tahu-tempe-bacem-jogja) stored=8 source=9 matched=7
+   - not-stored: Ketumbar bubuk (sesuai selera, tapi kalau saya pake banyakan) -> ketumbar-bubuk
+
+[seed] Tumis Jamur Tiram & Tempe Lada Hitam (Vegan) (jamur-tiram-lada-hitam-vegan) stored=7 source=7 matched=1
+   - not-stored: 4 siung bawang merah -> bawang-merah
+   - not-stored: 3 batang daun bawang (ambil pangkalnya) -> daun-bawang
+   - not-stored: 1/2 sdm Lada hitam -> lada-hitam-bubuk
+   - not-stored: Secukupnya saus tiram -> saus-tiram-sachet
+   - not-stored: Secukupnya kecap asin -> kecap-asing
+   - not-stored: 1/2 sdt tepung maizena -> maizena
+
+[seed] Tongkol Suwir Balado Kering (tongkol-suwir-balado-kering) stored=8 source=10 matched=6
+   - not-stored: 3 papan Petai Optional -> petai
+   - not-stored: 1 ikat daun kemangi -> daun-kemangi
+   - not-stored: 1 batang serai digeprek ya mom biar wangi hee -> serai
+
+[seed] Semur Ayam & Kentang Kecap Pekat (semur-ayam-kentang-pekat) stored=6 source=14 matched=5
+   - not-stored: 1 batang kayu manis ukuran kecil (me : 1/2 sdt kayu manis bubuk) -> kayu-manis
+   - not-stored: 1 buah tomat, potong2 -> tomat-merah
+   - not-stored: 2 buah cabe merah keriting, iris -> cabai-merah-keriting
+   - not-stored: Secukupnya kecap asin (me : 1 sdm) -> kecap-asing
+   - not-stored: Secukupnya gula (me : 1 sdm) -> gula-pasir
+   - not-stored: 1/2 butir pala -> pala-bubuk
+   - not-stored: 1 sdt merica -> lada-hitam-bubuk
+
+[seed] Lele Goreng Garing & Sambal Terasi Matang (lele-goreng-sambal-terasi) stored=8 source=20 matched=6
+   - not-stored: 3 lembar daun jeruk -> daun-jeruk-salam
+   - not-stored: 1 batang serai -> serai
+   - not-stored: 3 siung bawang putih -> bawang-putih
+   - not-stored: 1/2 sendok teh ketumbar -> ketumbar-bubuk
+   - not-stored: 1 1/2 cm kunyit -> kunyit
+   - not-stored: 2 butir kemiri -> kemiri
+   - not-stored: Gula -> gula-pasir
+   - not-stored: Penyedap rasa -> kaldu-bubuk
+   - not-stored: Gula merah -> gula-jawa
+
+[seed] Sosis & Telur Orak-Arik Saus Tiram Kering (sosis-ayam-lada-hitam-kering) stored=7 source=9 matched=4
+   - not-stored: 2 buah cabe besar, iris serong -> cabai-merah-keriting
+   - not-stored: 1 batang daun bawang, potong- potong -> daun-bawang
+   - not-stored: 1 sdt lada hitam bubuk -> lada-hitam-bubuk
+
+[seed] Udang Saus Tiram Pedas (udang-saus-tiram-pedas) stored=2 source=15 matched=2
+   - not-stored: iris Bawang bombay -> bawang-bombay
+   - not-stored: 3 buah Cabai rawit merah iris -> cabai-rawit-merah
+   - not-stored: 4 buah Cabai besar keriting iris -> cabai-merah-keriting
+   - not-stored: 5 siung Bawang putih iris -> bawang-putih
+   - not-stored: 7 siung Bawang merah iris -> bawang-merah
+   - not-stored: 1 buah tomat iris/cingcang -> tomat-merah
+   - not-stored: Daun bawang iris (jika selera) -> daun-bawang
+   - not-stored: Gula -> gula-pasir
+   - not-stored: Saus sambal ABC pedas -> saus-sambal-botol
+   - not-stored: Saus tomat -> saus-tomat-botol
+   - not-stored: Penyedap royco -> kaldu-bubuk
+   - not-stored: Minyak goreng -> minyak-goreng-minyakita
+
+[seed] Tempe Orek Pete Balado (tempe-orek-pete-balado) stored=3 source=10 matched=3
+   - not-stored: 1 papan pete -> petai
+   - not-stored: 5 sdm minyak goreng -> minyak-goreng-minyakita
+   - not-stored: 1 sdt Kaldu bubuk -> kaldu-bubuk
+   - not-stored: 6 sdm kecap manis -> kecap-manis
+   - not-stored: 3 siung bawang putih -> bawang-putih
+
+[seed] Oseng Sawi Tempe (oseng-sawi-tempe) stored=7 source=11 matched=7
+   - not-stored: 5 cabai rawit (yg suka pedas bisa ditambah) -> cabai-rawit-merah
+   - not-stored: Secukupnya royco -> kaldu-bubuk
+
+[seed] Sayur Lodeh Santan (sayur-lodeh-santan) stored=11 source=19 matched=7
+   - not-stored: iris 2 cabai hijau besar -> cabai-hijau
+   - not-stored: memarkan 1 batang serai -> serai
+   - not-stored: memarkan 400 ml santan kental dari 1 butir kelapa 350 gr tempe -> kelapa-parut
+   - not-stored: cuci bersih 6 buah belimbing sayur -> belimbing-wuluh
+   - not-stored: belah 2 4 buah tomat sayur -> tomat-merah
+   - not-stored: 1 cm kencur -> kencur
+   - not-stored: 1 sdt merica bubuk -> lada-hitam-bubuk
+   - not-stored: 1 sdt gula pasir -> gula-pasir
+
+[seed] Sop Ayam Bening (sop-ayam-bening) stored=9 source=14 matched=9
+   - not-stored: 1 buah tomat (iris 1 sentimeter) -> tomat-merah
+   - not-stored: 1 blok kaldu ayam -> kaldu-bubuk
+   - not-stored: 1 sendok makan bawang goreng -> bawang-goreng
+
+[seed] Mie Goreng Jawa (mie-goreng-jawa) stored=10 source=17 matched=8
+   - not-stored: suwir 2 buah tomat -> tomat-merah
+   - not-stored: 5 butir kemiri -> kemiri
+   - not-stored: 2 sdm ebi -> ebi-kering
+
+[seed] Bihun Goreng Sayur (bihun-goreng-sayur) stored=8 source=16 matched=2
+   - new-ingredient: buang tulang daunnya -> buang-tulang-daunnya
+   - new-ingredient: buang tulang daun -> buang-tulang-daun
+   - not-stored: iris 1 cm 100 gram sawi hijau -> sawi-hijau
+   - not-stored: iris 2 cm 100 gram jamur kuping segar -> jamur-tiram
+   - not-stored: iris 1/2 cm 1 batang daun bawang -> daun-bawang
+   - not-stored: iris serong 1 cm 5 lembar daun jeruk -> daun-jeruk-salam
+   - not-stored: iris tipis 2 lembar daun pandan -> daun-pandan
+   - not-stored: 5 buah cabai rawit merah -> cabai-rawit-merah
+   - not-stored: 3 cm jahe -> jahe
+   - not-stored: 8 cm pangkal batang serai -> serai
+   - not-stored: potong 1/2 cm 1/2 sdt gula pasir -> gula-pasir
+
+[seed] Nasi Uduk Betawi (nasi-uduk-betawi) stored=8 source=35 matched=7
+   - new-ingredient: buang bijinya -> buang-bijinya
+   - not-stored: memarkan 3 butir cengkih 2 lembar daun pandan -> daun-pandan
+   - not-stored: 5 buah cabai rawit merah -> cabai-rawit-merah
+   - not-stored: rebus 2 siung bawang putih -> bawang-putih
+   - not-stored: 1 sdt gula pasir -> gula-pasir
+   - not-stored: 300 gram tempe -> tempe-papan
+   - not-stored: 2 sdm kecap manis -> kecap-manis
+   - not-stored: 1 sdt asam jawa dan -> asam-jawa
+   - not-stored: 50 gram kerupuk kanji -> kerupuk
+
+[seed] Ayam Goreng Lengkuas (ayam-goreng-lengkuas) stored=7 source=13 matched=3
+   - not-stored: potong 12 20 gram bawang putih 20 gram bawang merah 250 lengkuas -> bawang-merah
+   - not-stored: haluskan 2 batang serai -> serai
+   - not-stored: 30 gram gula merah -> gula-jawa
+   - not-stored: 3 sdt gula pasir -> gula-pasir
+   - not-stored: 1/2 sdt merica bubuk -> lada-hitam-bubuk
+   - not-stored: 2 sdt kaldu bubuk rasa ayam -> kaldu-bubuk
+
+[seed] Ayam Bakar Kecap (ayam-bakar-kecap) stored=7 source=12 matched=4
+   - not-stored: cincang 3 cm jahe -> jahe
+   - not-stored: 1 sdm petis udang -> udang-segar
+   - not-stored: goreng 10 buah cabai rawit merah -> cabai-rawit-merah
+
+[seed] Ayam Kalasan (ayam-kalasan) stored=8 source=10 matched=2
+   - not-stored: 4 butir bawang merah -> bawang-merah
+   - not-stored: 3 butir kemiri -> kemiri
+   - not-stored: 1 sdt ketumbar -> ketumbar-bubuk
+   - not-stored: 3 cm jahe -> jahe
+
+[seed] Gulai Ayam (gulai-ayam) stored=10 source=13 matched=7
+   - not-stored: 1 sdm ketumbar -> ketumbar-bubuk
+   - not-stored: 1 batang serai -> serai
+
+[seed] Rendang Ayam (rendang-ayam) stored=11 source=8 matched=2
+   - not-stored: potong menjadi 8 bagian 175 ml santan kental -> santan-uht
+   - not-stored: 3 sdm gula pasir -> gula-pasir
+   - not-stored: 1 buah kelapa -> kelapa-parut
+   - not-stored: diparut dan disangrai 2 sdm minyak untuk menumis 2 lembar daun kunyit -> daun-kunyit
+
+[seed] Ayam Kecap Pedas (ayam-kecap-pedas) stored=7 source=17 matched=2
+   - not-stored: 1 buah jeruk nipis -> jeruk-nipis
+   - not-stored: iris 1 batang daun bawang -> daun-bawang
+   - not-stored: iris 3 cabai merah keriting -> cabai-merah-keriting
+   - not-stored: 1/4 sdt lada bubuk dan pala bubuk secukupnya -> pala-bubuk
+   - not-stored: 1 sdm kecap asin -> kecap-asing
+   - not-stored: 3 sdm sambal manis pedas -> sambal-siap-pakai
+   - not-stored: 2 sdm saus tomat 1,5-2 cm jahe -> saus-tomat-botol
+   - not-stored: iris tipis 3-4 lembar daun jeruk -> daun-jeruk-salam
+
+[seed] Semur Daging Sapi (semur-daging-sapi) stored=8 source=19 matched=7
+   - not-stored: iris tipis 2 buah tomat -> tomat-merah
+   - not-stored: 1/2 sendok teh pala bubuk -> pala-bubuk
+   - not-stored: 2 sendok makan margarin -> margarin
+   - not-stored: untuk menumis 2 sendok makan bawang goreng -> bawang-goreng
+   - not-stored: 2 cm jahe -> jahe
+   - not-stored: 1/8 sendok teh jintan -> jinten
+
+[seed] Sapi Lada Hitam (sapi-lada-hitam) stored=6 source=6 matched=2
+   - not-stored: potong bentuk jari atau sesuai selera 1 sdm tepung maizena 2 siung bawang putih -> bawang-putih
+   - not-stored: parut 1 sdm kecap asin 1 sdm saus tiram 1 sdm kecap manis 1/2 sdt merica bubuk -> kecap-manis
+
+[seed] Sambal Goreng Ati Kentang (sambal-goreng-ati-kentang) stored=8 source=7 matched=2
+   - not-stored: gula secukupnya Penyedap rasa secukupnya -> kaldu-bubuk
+
+[seed] Pepes Tahu Kemangi (pepes-tahu-kemangi) stored=7 source=12 matched=5
+   - not-stored: 1/2 sendok teh merica bubuk -> lada-hitam-bubuk
+   - not-stored: 1 sendok teh gula pasir -> gula-pasir
+   - not-stored: 1 batang daun bawang -> daun-bawang
+   - not-stored: iris tipis 4 lembar daun salam -> daun-jeruk-salam
+
+[seed] Pepes Ikan Kembung (pepes-ikan-kembung) stored=8 source=7 matched=4
+   - not-stored: 4 buah tahu putih -> tahu-putih
+   - not-stored: 1 sendok teh lada -> lada-hitam-bubuk
+
+[seed] Taco Ayam (taco-ayam) stored=8 source=18 matched=3
+   - not-stored: 3 cloves garlic, finely chopped -> bawang-putih
+   - not-stored: 2 tbsp. fresh lime juice -> jeruk-nipis
+   - not-stored: 1 tbsp. sweet paprika -> paprika-merah
+   - not-stored: 2 tsp. cornstarch -> maizena
+   - not-stored: 2 tsp. dried oregano -> oregano-kering
+   - not-stored: 1 1/2 tsp. ground cumin -> jinten
+   - not-stored: 3/4 c. sour cream -> krim-masak
+   - not-stored: 1/2 c. packed fresh cilantro leaves and tender stems, roughly chopped, plus finely chopped leaves for serving -> daun-kemangi
+
+[nusantara] Machboos al Laham (nasi kebuli kambing khas Kuwait) (nusantara-machboos-al-laham-nasi-kebuli-kambing-khas-kuwait) stored=16 source=25 matched=18
+   - not-stored: 1/2 sdt black lemon powder (bisa di skip jk tdk ada) -> jeruk-nipis
+
+Resep tanpa daftar bahan sumber: 71
+   - orek-tempe-kacang-kering | Orek Tempe Kacang Kering (Tahan Lama)
+   - telur-balado-kulit-kering | Telur Balado Goreng Kulit (Anti Basi)
+   - telur-pindang-kecap | Telur Pindang Kecap Kosan
+   - ayam-teriyaki-kosan | Ayam Teriyaki Saus Pekat Anak Kos
+   - tempe-penyet-sambal-terasi | Tempe Goreng Ketumbar & Sambal Terasi Matang
+   - semur-jengkol-pedas-kecap | Semur Jengkol Pedas Kecap
+   - nasi-goreng-kampung | Nasi Goreng Kampung Spesial
+   - spaghetti-bolognese-kos | Spaghetti Bolognese
+   - chicken-katsu-kari | Chicken Katsu Kari
+   - bulgogi-sapi-kos | Bulgogi Sapi
+   - mapo-tofu-kos | Mapo Tofu
+   - shawarma-ayam-wrap | Shawarma Ayam Wrap
+   - mac-and-cheese-kos | Mac & Cheese
+   - tumis-kangkung-terasi | Tumis Kangkung Terasi
+   - tumis-buncis-tempe | Tumis Buncis Tempe
+   - sayur-asem-jakarta | Sayur Asem Jakarta
+   - sop-bakso-sapi | Sop Bakso Sapi
+   - nasi-kuning-telur | Nasi Kuning Telur
+   - nasi-liwet-pindang | Nasi Liwet Ikan Pindang
+   - nasi-goreng-teri-kacang | Nasi Goreng Teri Kacang
+   - opor-ayam | Opor Ayam
+   - tumis-daging-buncis | Tumis Daging Buncis
+   - ikan-bakar-kecap | Ikan Bakar Kecap
+   - ikan-goreng-sambal-ijo | Ikan Goreng Sambal Ijo
+   - telur-dadar-padang | Telur Dadar Padang
+   - gulai-tahu-telur | Gulai Tahu Telur
+   - tahu-isi-sayur | Tahu Isi Sayur
+   - tempe-mendoan | Tempe Mendoan
+   - bakwan-sayur | Bakwan Sayur
+   - perkedel-kentang | Perkedel Kentang
+   - sate-ayam-kecap | Sate Ayam Kecap
+   - mie-ayam-sederhana | Mie Ayam Sederhana
+   - bakso-sapi-kuah | Bakso Sapi Kuah
+   - soto-ayam-lamongan | Soto Ayam Lamongan
+   - capcay-goreng | Capcay Goreng
+   - tumis-labu-siam-telur | Tumis Labu Siam Telur
+   - tumis-terong-terasi | Tumis Terong Terasi
+   - terong-balado | Terong Balado
+   - kering-tempe-teri | Kering Tempe Teri
+   - tahu-kecap-pedas | Tahu Kecap Pedas
+   - telur-kecap-pedas | Telur Kecap Pedas
+   - nasi-ayam-kecap | Nasi Ayam Kecap
+   - nasi-telur-krispi-sambal | Nasi Telur Krispi Sambal
+   - pecel-sayur-sambal-kacang | Pecel Sayur Sambal Kacang
+   - aglio-e-olio | Spaghetti Aglio e Olio
+   - pasta-tuna-tomat | Pasta Tuna Saus Tomat
+   - carbonara-sosis | Pasta Carbonara Sosis
+   - chicken-quesadilla | Chicken Quesadilla
+   - burrito-bowl | Burrito Bowl
+   - chicken-fajita | Chicken Fajita
+   - butter-chicken | Butter Chicken
+   - kung-pao-ayam | Kung Pao Ayam
+   - ayam-saus-mentega | Ayam Saus Mentega
+   - egg-fried-rice-hongkong | Egg Fried Rice Hong Kong
+   - oyakodon | Oyakodon
+   - gyudon | Gyudon
+   - yakisoba | Yakisoba
+   - tamagoyaki | Tamagoyaki
+   - bibimbap | Bibimbap
+   - dakgangjeong | Dakgangjeong
+   - nasi-lemak | Nasi Lemak
+   - mie-goreng-mamak | Mie Goreng Mamak
+   - tom-yum-ayam | Tom Yum Ayam
+   - green-curry-chicken | Green Curry Chicken
+   - pad-krapow-ayam | Pad Krapow Ayam
+   - adobo-ayam | Chicken Adobo
+   - shakshuka | Shakshuka
+   - tuna-melt-sandwich | Tuna Melt Sandwich
+   - grilled-cheese | Grilled Cheese
+   - chicken-nuggets | Chicken Nuggets Homemade
+   - fish-crispy-chips | Fish Crispy & Chips
+
+Gagal ambil sumber: 1
+   - tongseng-ayam | https://www.kompas.com/food/read/2026/02/07/111833375/resep-tongseng-ayam-santan-menu-makan-malam-hangat-untuk-keluarga | JSON-LD bahan tidak ditemukan

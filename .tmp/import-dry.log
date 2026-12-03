@@ -1,0 +1,52 @@
+Loaded 14925 rows from .tmp/idfood.json
+Master ingredients: 169; new ingredients to add: 72
+
+Selected 300/300
+Auto-added ingredients: 110
+baking-powder, boncabe-chili-flakes, tepung-bumbu-serbaguna, campur-jd-satu, bumbu-kare-instan, sambel, gabus-kering-potong, serei, nanas-parut, bumbu-yang-di-haluskan, makan-madu, jus-apel, boncabe, marinasi, segenggam-tauge, bw-merang, butter, arak-masak-jepang, potong-bumbu, urat-cincang, bumbu, tepung-mendoan, lokio, daging-cincang, kecil-cooking-cream, italian-herbs, butter-utk-menumis, mie-sedap-rasa-soto, ikan-gurami-ukuran-sedang, bumbu-bakar, sawi-ijo-rebus, bumbu-gulai-indofood, sedikit-batu-es, pekak, tepung-serbaguna, toauge-pendek, tepung-trigu-apa-aja, black-lemon-powder, safron, raisins, bumbu-pecak-tumbuk-kasar, temu-kunci, beking-powder, bumbu-tumis, sdt-baking-powder, bumbu-utuh, ice-box, napkin, smoked-beef, mie-basah, tepung-instan-serbaguna, tepung-keto, kefir-yogurt-plain, vco, diabetasol, mayonaise, singkong-rebus-kukus, buah-nanas, salmon-fillet, sayur-slada, ketimun, putren, kantong-teh-celup, tauge, cinta-dan-sayang, cinnamon-bubuk, mie, visin, smooked-beef-ketofy, kemir, kental-instan, genggam-tauge, sejumput-italian-herbs, garnish, lombok-besar, btng-sere-di-memarkan, cengek-domba, tauge-rebus, kulit-lumpia, ikan-fillet-mahi-mahi, salad-sayur, irisan-almond, himalayan-salt, garlic-powder, sayuran-beku, daun-sawi, royko, bumbu-perendam, bumbu-tepung, wijeng-sangrai, asin-gabus, penyadap, bubuk-rempah, garem, areng-alumunium-foil, bawah-putih, lobak-kupas, kacang-kedelai-goreng, sckupnya-sawi-sayur, basil, bumbu-ulek, daging-sapu-giling, tepung-bumbu-sasa-serbaguna, salmon, mayo, serre-geprek, kacang-goreng, garlic-bubuk, spageti, bunga-pekak
+Skipped: {
+  titleDup: 40,
+  urlDup: 0,
+  tooFewSteps: 18,
+  tooFewMapped: 9,
+  tooManyUnmapped: 7,
+  categoryMismatch: 12,
+  empty: 0
+}
+
+Most common unmapped ingredients:
+4x madu
+1x tepung bumbu
+1x marinasi
+1x tepung bumbu kobe
+1x tepung bumbu serbaguna
+1x isian boncabe serundeng kering abon
+1x tepung bumbu aku pakai sasa
+
+Sample high-love failures:
+Bulgogi (Semur Daging Sapi ala Korea) (135 loves, 9 mapped): madu
+Ayam Goreng Mentega (115 loves, 10 mapped): 💠Marinasi
+Lele Goreng (87 loves, 6 mapped): tepung bumbu serbaguna
+Ayam richeese fire wings + saus keju (71 loves, 12 mapped): tepung bumbu (aku pakai sasa)
+Beef bulgogi #pr_asianfood (67 loves, 9 mapped): madu
+Korean beef bulgogi (63 loves, 13 mapped): madu
+Salmon Mayo Donburi (62 loves, 11 mapped): madu
+Average loves: 107
+Average mapped ingredients: 10.7
+- Bakso Sapi (Pakai Blender) [sapi] 939 loves | 6 bahan | 4 porsi | Rp10836/porsi
+- Chilli Tuna Puff Kilat Super Yummy [ikan] 516 loves | 7 bahan | 4 porsi | Rp8477/porsi
+- Perkedel Tahu Simple [tahu] 481 loves | 7 bahan | 4 porsi | Rp17533/porsi
+- Orek tempe basah bumbu ulek [tempe] 452 loves | 9 bahan | 4 porsi | Rp4363/porsi
+- Sop Iga Sapi Enaaak bangeet [sapi] 375 loves | 17 bahan | 5 porsi | Rp34271/porsi
+- Nasi Goreng Kambing...ala kebon sirih [kambing] 355 loves | 12 bahan | 4 porsi | Rp19037/porsi
+- NASI KEBULI MAGICOM #KitaBerbagi [kambing] 337 loves | 14 bahan | 4 porsi | Rp28311/porsi
+- Tempe Melet [tempe] 280 loves | 9 bahan | 4 porsi | Rp6166/porsi
+- Bakso Sapi Homemade (bs daging frozen bs fresh) [sapi] 269 loves | 5 bahan | 4 porsi | Rp11165/porsi
+- Tahu aci [tahu] 261 loves | 9 bahan | 4 porsi | Rp4724/porsi
+- Nasi Kebuli Sapi Magic com [sapi] 249 loves | 15 bahan | 4 porsi | Rp24765/porsi
+- Sempol udang [udang] 249 loves | 7 bahan | 4 porsi | Rp12684/porsi
+- Sate Telur Gulung Crispy Ekonomis Isi Sosis | 1 Resep Jadi 24pcs [telur] 245 loves | 6 bahan | 4 porsi | Rp5937/porsi
+- Tenggiri kuah asam pedas [ikan] 242 loves | 11 bahan | 4 porsi | Rp18447/porsi
+- Ayam Goreng Bawang Khas Batam [ayam] 237 loves | 10 bahan | 4 porsi | Rp13360/porsi
+
+Dry run. Add --write to import.

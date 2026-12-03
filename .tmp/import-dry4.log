@@ -1,0 +1,65 @@
+Loaded 14925 rows from .tmp/idfood.json
+Master ingredients: 191; new ingredients to add: 94
+
+Selected 300/300
+Auto-added ingredients: 4
+jus-apel (Bahan Pokok, 250 ml Rp15000)
+tepung-keto (Bahan Pokok, 500 gram Rp15000)
+singkong (Sayur, 500 gram Rp8000)
+sayuran (Sayur, 500 gram Rp8000)
+Skipped: {
+  titleDup: 41,
+  urlDup: 0,
+  tooFewSteps: 18,
+  tooFewMapped: 9,
+  tooManyUnmapped: 0,
+  categoryMismatch: 12,
+  empty: 0
+}
+
+Most common unmapped ingredients:
+
+
+Skipped names (not counted as ingredients):
+3x weak: bumbu
+2x nonfood: himalayan salt
+2x nonfood: garem
+1x nonfood: ga4am
+1x weak: bumbu yang di haluskan
+1x nonfood: blubend
+1x nonfood: untuk isian dan topping
+1x nonfood: baca caption
+1x weak: bumbu bakar
+1x nonfood: kalo mau pakai bagian yg ada tulangnya jg bisa malah lbh enak
+1x nonfood: black lemon powder bisa di skip jk tdk ada
+1x weak: bumbu pecak tumbuk kasar
+1x weak: bumbu balado bubuk merk ultra aroma
+1x nonfood: kental instan aku pakai sun kara
+1x weak: bumbu bisa kira2 sesuai selera
+1x nonfood: isian
+1x nonfood: perekat dan olesan
+1x nonfood: taburan
+1x nonfood: bubuk rempah
+1x weak: bumbu ulek
+
+Sample high-love failures:
+
+Average loves: 108
+Average mapped ingredients: 10.6
+- Bakso Sapi (Pakai Blender) [sapi] 939 loves | 6 bahan | 4 porsi | Rp10961/porsi
+- Chilli Tuna Puff Kilat Super Yummy [ikan] 516 loves | 7 bahan | 4 porsi | Rp9627/porsi
+- Perkedel Tahu Simple [tahu] 481 loves | 7 bahan | 4 porsi | Rp17533/porsi
+- Orek tempe basah bumbu ulek [tempe] 452 loves | 9 bahan | 4 porsi | Rp4363/porsi
+- Sop Iga Sapi Enaaak bangeet [sapi] 375 loves | 17 bahan | 5 porsi | Rp34271/porsi
+- Nasi Goreng Kambing...ala kebon sirih [kambing] 355 loves | 12 bahan | 4 porsi | Rp19037/porsi
+- NASI KEBULI MAGICOM #KitaBerbagi [kambing] 337 loves | 14 bahan | 4 porsi | Rp28311/porsi
+- Tempe Melet [tempe] 280 loves | 9 bahan | 4 porsi | Rp5791/porsi
+- Bakso Sapi Homemade (bs daging frozen bs fresh) [sapi] 269 loves | 5 bahan | 4 porsi | Rp11165/porsi
+- Tahu aci [tahu] 261 loves | 8 bahan | 4 porsi | Rp4537/porsi
+- Nasi Kebuli Sapi Magic com [sapi] 249 loves | 14 bahan | 4 porsi | Rp29890/porsi
+- Sempol udang [udang] 249 loves | 7 bahan | 4 porsi | Rp12684/porsi
+- Sate Telur Gulung Crispy Ekonomis Isi Sosis | 1 Resep Jadi 24pcs [telur] 245 loves | 6 bahan | 4 porsi | Rp5937/porsi
+- Tenggiri kuah asam pedas [ikan] 242 loves | 11 bahan | 4 porsi | Rp18447/porsi
+- Ayam Goreng Bawang Khas Batam [ayam] 237 loves | 10 bahan | 4 porsi | Rp13360/porsi
+
+Dry run. Add --write to import.

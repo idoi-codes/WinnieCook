@@ -1,0 +1,45 @@
+
+> winniecook@1.0.0 dev
+> next dev
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://169.254.83.107:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 2.7s
+ ○ Compiling / ...
+ ✓ Compiled / in 2.5s (729 modules)
+ ✓ Compiled in 644ms (311 modules)
+ GET / 200 in 57ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 517ms (620 modules)
+ GET /images/recipes/nusantara-kroket-ayam-kentang.jpg 404 in 874ms
+ GET /images/recipes/nusantara-perkedel-tempe-semangit.jpg 404 in 867ms
+ GET /images/recipes/nusantara-gyeran-mari-telur-gulung-korea-ketopad-cp-telur.jpg 404 in 869ms
+ ✓ Compiled /api/auth/login in 419ms (425 modules)
+ POST /api/auth/login 200 in 666ms
+ ✓ Compiled /api/settings in 211ms (430 modules)
+ PATCH /api/settings 200 in 1056ms
+ ✓ Compiled /api/plan in 231ms (432 modules)
+ PATCH /api/plan 200 in 788ms
+ PATCH /api/plan 200 in 639ms
+ PATCH /api/plan 200 in 518ms
+ PATCH /api/plan 200 in 470ms
+ PATCH /api/plan 200 in 476ms
+ PATCH /api/plan 200 in 455ms
+ ✓ Compiled /_not-found in 351ms (655 modules)
+ GET /images/recipes/nusantara-kroket-ayam-kentang.jpg 404 in 713ms
+ GET /images/recipes/nusantara-perkedel-tempe-semangit.jpg 404 in 710ms
+ GET /images/recipes/nusantara-gyeran-mari-telur-gulung-korea-ketopad-cp-telur.jpg 404 in 713ms
+ GET /images/recipes/nusantara-kroket-ayam-kentang.jpg 404 in 115ms
+ GET /images/recipes/nusantara-gyeran-mari-telur-gulung-korea-ketopad-cp-telur.jpg 404 in 114ms
+ GET /images/recipes/nusantara-perkedel-tempe-semangit.jpg 404 in 113ms
+ GET /images/recipes/nusantara-kroket-ayam-kentang.jpg 404 in 180ms
+ GET /images/recipes/nusantara-perkedel-tempe-semangit.jpg 404 in 163ms
+ GET /images/recipes/nusantara-gyeran-mari-telur-gulung-korea-ketopad-cp-telur.jpg 404 in 160ms
+ GET /images/recipes/nusantara-kroket-ayam-kentang.jpg 404 in 117ms
+ GET /images/recipes/nusantara-perkedel-tempe-semangit.jpg 404 in 113ms
+ GET /images/recipes/nusantara-gyeran-mari-telur-gulung-korea-ketopad-cp-telur.jpg 404 in 117ms
+[?25h

@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int             @id @default(autoincrement())
+  username       String          @unique
+  displayName    String
+  passwordHash   String
+  role           String          @default("USER")
+  createdAt      DateTime        @default(now())
+  sessions       Session[]
+  setting        PlannerSetting?
+  mealPlans      MealPlan[]
+  shoppingChecks ShoppingCheck[]
+}
+
+model Session {
+  id        String   @id
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PlannerSetting {
+  id                      Int      @id @default(autoincrement())
+  userId                  Int      @unique
+  onboardingDone          Boolean  @default(false)
+  peopleCount             Int      @default(2)
+  mealsPerDay             Int      @default(2)
+  batchDays               Int      @default(2)
+  weeklyBudgetIdr         Int      @default(350000)
+  budgetPeriodDays        Int      @default(7)
+  includeRiceInBudget     Boolean  @default(true)
+  eatingPreference        String   @default("Meat-based")
+  dietType                String   @default("Hemat Anak Kos")
+  countryScope            String   @default("Indonesia")
+  kitchenToolsJson        String   @default("[\"Kompor & Wajan\",\"Rice Cooker\"]")
+  likedIngredientsJson    String   @default("[\"Ayam\",\"Telur\",\"Tempe\"]")
+  dislikedIngredientsJson String   @default("[\"Udang\",\"Jengkol\",\"Pete\"]")
+  avoidAllergensJson      String   @default("[]")
+  halalPreference         String   @default("Keduanya")
+  excludeShrimpMeat       Boolean  @default(true)
+  allowShrimpDerivatives  Boolean  @default(true)
+  noFridgeMode            Boolean  @default(true)
+  locationLabel           String   @default("Condongcatur, Sleman, DIY")
+  preferredStore          String   @default("Kedai Sesay 24 Jam (GrabMart)")
+  updatedAt               DateTime @updatedAt
+  user                    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Ingredient {
+  id                 Int                @id @default(autoincrement())
+  slug               String             @unique
+  name               String
+  category           String
+  unit               String
+  packSize           Float
+  packLabel          String
+  priceIdr           Int
+  priceSourceName    String
+  priceSourceUrl     String?
+  isVerifiedPrice    Boolean            @default(false)
+  isShrimpMeat       Boolean            @default(false)
+  isShrimpDerivative Boolean            @default(false)
+  notes              String?
+  updatedAt          DateTime           @updatedAt
+  recipeItems        RecipeIngredient[]
+}
+
+model Recipe {
+  id                  Int                @id @default(autoincrement())
+  slug                String             @unique
+  title               String
+  description         String
+  sourceInspiration   String
+  cuisine             String             @default("Indonesia")
+  isPublished         Boolean            @default(true)
+  proteinType         String
+  baseServings        Int                @default(8)
+  prepMinutes         Int
+  cookMinutes         Int
+  noFridgeSafe        Boolean            @default(true)
+  shelfLifeHoursAc    Int                @default(48)
+  storageMethod       String
+  reheatGuide         String
+  freshSideSuggestion String
+  stepsJson           String
+  hasShrimpMeat       Boolean            @default(false)
+  hasShrimpDerivative Boolean            @default(false)
+  isNonHalal          Boolean            @default(false)
+  eatingStylesJson    String             @default("[\"Meat-based\"]")
+  dietTagsJson        String             @default("[\"Seimbang\",\"Hemat Anak Kos\"]")
+  requiredToolsJson   String             @default("[\"Kompor & Wajan\"]")
+  allergenTagsJson    String             @default("[]")
+  createdAt           DateTime           @default(now())
+  ingredients         RecipeIngredient[]
+  planBlocks          MealPlanBlock[]
+}
+
+model RecipeIngredient {
+  id           Int        @id @default(autoincrement())
+  recipeId     Int
+  ingredientId Int
+  quantity     Float
+  unitNote     String
+  isOptional   Boolean    @default(false)
+  recipe       Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, ingredientId])
+}
+
+model MealPlan {
+  id        Int             @id @default(autoincrement())
+  userId    Int
+  title     String
+  isActive  Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  blocks    MealPlanBlock[]
+}
+
+model MealPlanBlock {
+  id            Int      @id @default(autoincrement())
+  mealPlanId    Int
+  blockOrder    Int
+  label         String
+  daysCount     Int      @default(2)
+  servingsCount Int      @default(8)
+  recipeId      Int
+  notes         String?
+  mealPlan      MealPlan @relation(fields: [mealPlanId], references: [id], onDelete: Cascade)
+  recipe        Recipe   @relation(fields: [recipeId], references: [id])
+
+  @@unique([mealPlanId, blockOrder])
+}
+
+model ShoppingCheck {
+  userId       Int
+  ingredientId Int
+  checked      Boolean  @default(false)
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, ingredientId])
+}

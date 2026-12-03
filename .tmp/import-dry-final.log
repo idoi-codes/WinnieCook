@@ -1,0 +1,33 @@
+Loaded 14925 rows from .tmp/idfood.json
+Master ingredients: 198; new ingredients to add: 0
+
+Selected 300/300
+Auto-added ingredients: 25
+Skipped: {
+  titleDup: 433,
+  urlDup: 0,
+  tooFewSteps: 47,
+  tooFewMapped: 24,
+  tooManyUnmapped: 3,
+  categoryMismatch: 22,
+  empty: 0
+}
+Average loves: 50
+Average mapped ingredients: 10.8
+- Udang tahu saus padang [udang] 61 loves | 17 bahan | 4 porsi | Rp24844/porsi
+- Ayam geprek super pedas ala bensu [ayam] 60 loves | 8 bahan | 4 porsi | Rp11591/porsi
+- Ayam Betutu [ayam] 60 loves | 16 bahan | 5 porsi | Rp24286/porsi
+- Sayap Ayam Super Pedas [ayam] 60 loves | 14 bahan | 4 porsi | Rp17635/porsi
+- Tuna rica rica sambal kemangi [ikan] 60 loves | 10 bahan | 4 porsi | Rp16718/porsi
+- Kepala kambing Bumbu Merica#kitaberbagi [kambing] 60 loves | 9 bahan | 5 porsi | Rp29609/porsi
+- Krengsengan daging kambing #kitaberbagi [kambing] 60 loves | 9 bahan | 4 porsi | Rp26233/porsi
+- Healthy tofu-beef in pan [sapi] 60 loves | 5 bahan | 4 porsi | Rp21541/porsi
+- Soto daging sapi [sapi] 60 loves | 16 bahan | 4 porsi | Rp1281243/porsi
+- Sup daging sapi [sapi] 60 loves | 11 bahan | 5 porsi | Rp34144/porsi
+- Orek Tempe Kecap [tempe] 60 loves | 6 bahan | 4 porsi | Rp6275/porsi
+- Nugget tempe [tempe] 60 loves | 5 bahan | 4 porsi | Rp3206/porsi
+- Bakso TEMPE [tempe] 60 loves | 10 bahan | 4 porsi | Rp6387/porsi
+- Tumis Sayur with Shrimp [udang] 60 loves | 9 bahan | 4 porsi | Rp7433/porsi
+- Risoles ragout ayam [ayam] 59 loves | 10 bahan | 4 porsi | Rp9537/porsi
+
+Dry run. Add --write to import.

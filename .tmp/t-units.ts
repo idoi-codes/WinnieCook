@@ -1,0 +1,2 @@
+import { parseEntry, toGrams } from '../prisma/import-idrecipes';
+for (const [slug,s] of [['kayu-manis','2 kayu manis ukuran 2 cm'],['lada-hitam-bubuk','7 butir lada hitam'],['cabai-rawit-merah','10 pcs Cabe Rawit'],['kol','9 iris kol'],['daging-ayam-ras','300 daging ayam giling']] as const) { const p=parseEntry(s); console.log(slug, JSON.stringify(s), JSON.stringify(p), p?toGrams(slug,p,{slug,unit:'gram',packSize:1,priceIdr:1}):null); }

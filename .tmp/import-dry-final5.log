@@ -1,0 +1,109 @@
+Loaded 14925 rows from .tmp/idfood.json
+Master ingredients: 200; new ingredients to add: 0
+
+Selected 300/300
+Auto-added ingredients: 8
+daun-kari (Sayur, 500 gram Rp8000)
+daun-pepaya (Sayur, 500 gram Rp8000)
+daun-kedondong (Sayur, 500 gram Rp8000)
+rumput-laut (Bahan Pokok, 500 gram Rp15000)
+ikan-bawal-laut (Protein, 500 gram Rp40000)
+ikan-mas (Protein, 500 gram Rp40000)
+kacang (Bahan Pokok, 500 gram Rp15000)
+nori (Bahan Pokok, 500 gram Rp15000)
+Skipped: {
+  titleDup: 433,
+  urlDup: 0,
+  tooFewSteps: 45,
+  tooFewMapped: 23,
+  tooManyUnmapped: 2,
+  categoryMismatch: 22,
+  empty: 0
+}
+
+Most common unmapped ingredients:
+1x daun kare 2 3 batang me skip krn g nemu
+1x meja yg bersih dari marmer lebih baik atau tekel dan semacamnya
+
+Skipped names (not counted as ingredients):
+6x weak: bumbu
+1x nonfood: baca caption
+1x nonfood: mrica butiran
+1x nonfood: santal kental
+1x nonfood: sedikit vitsin
+1x nonfood: kalapa parut
+1x nonfood: kapolaga
+1x nonfood: shirataki tsubu
+1x nonfood: langkoas geprek
+1x nonfood: bluben
+1x nonfood: cable merah keriting
+1x nonfood: nenas
+1x nonfood: fish sauce
+1x nonfood: himsalt
+1x weak: bumbu ngo hiong
+1x weak: bumbu yang dimemarkan
+1x nonfood: kunir
+1x nonfood: gandum
+1x nonfood: jeroan 1 4kg kurleb
+1x nonfood: cheddar parut
+1x nonfood: sauce tiram
+1x nonfood: es balok kecil
+1x nonfood: stik bambu secukupnya
+1x nonfood: keripik belinjo
+1x nonfood: rib eye slice
+1x nonfood: meicin
+1x weak: rebus dengan api kecil hingga empuk presto
+1x nonfood: cane
+1x nonfood: yoghurt
+1x weak: bumbu yg di haluskan
+1x nonfood: thai chili paste optional
+1x nonfood: tofu cincang halus
+1x nonfood: bread crumbs
+1x nonfood: sedikit r yco
+1x weak: bumbu blender kasar
+1x nonfood: perasa
+1x nonfood: tenderloin aussie
+1x nonfood: garan
+1x nonfood: magic lezat
+1x nonfood: bubuk kare
+1x weak: bumbu gule bamboe 22gr
+1x nonfood: wajan bulan besar
+1x nonfood: wajan bulat sedang
+1x nonfood: rolling pin
+1x nonfood: keluwek
+1x nonfood: jahu
+1x nonfood: bgks kongbab
+1x nonfood: seruas lengkas
+1x nonfood: bawal ukuran besar
+1x nonfood: nila
+1x weak: bumbu bubuk
+1x nonfood: bngkus santar kara 65 ml
+1x weak: bumbu d tumbuk kasar
+1x nonfood: bila suka vitsin
+1x nonfood: cengkih
+1x nonfood: mantega
+1x nonfood: white wine
+1x weak: iris bumbu
+
+Sample high-love failures:
+Gule Kambing full rempah2 non MSG #Kitaberbagi (53 loves, 16 mapped): Daun kare 2-3 batang (me: skip krn g nemu)
+Martabak Gule Daging (46 loves, 8 mapped): Meja yg bersih. Dari marmer lebih baik. Atau tekel & semacamnya
+Average loves: 50
+Average mapped ingredients: 10.8
+- Udang tahu saus padang [udang] 61 loves | 17 bahan | 4 porsi | Rp24844/porsi
+- Ayam geprek super pedas ala bensu [ayam] 60 loves | 8 bahan | 4 porsi | Rp11591/porsi
+- Ayam Betutu [ayam] 60 loves | 16 bahan | 5 porsi | Rp24286/porsi
+- Sayap Ayam Super Pedas [ayam] 60 loves | 14 bahan | 4 porsi | Rp17635/porsi
+- Tuna rica rica sambal kemangi [ikan] 60 loves | 10 bahan | 4 porsi | Rp9368/porsi
+- Kepala kambing Bumbu Merica#kitaberbagi [kambing] 60 loves | 9 bahan | 5 porsi | Rp29609/porsi
+- Krengsengan daging kambing #kitaberbagi [kambing] 60 loves | 9 bahan | 4 porsi | Rp21733/porsi
+- Healthy tofu-beef in pan [sapi] 60 loves | 5 bahan | 4 porsi | Rp21541/porsi
+- Soto daging sapi [sapi] 60 loves | 16 bahan | 4 porsi | Rp1281243/porsi
+- Sup daging sapi [sapi] 60 loves | 11 bahan | 5 porsi | Rp34144/porsi
+- Orek Tempe Kecap [tempe] 60 loves | 6 bahan | 4 porsi | Rp6275/porsi
+- Nugget tempe [tempe] 60 loves | 5 bahan | 4 porsi | Rp3206/porsi
+- Bakso TEMPE [tempe] 60 loves | 10 bahan | 4 porsi | Rp6387/porsi
+- Tumis Sayur with Shrimp [udang] 60 loves | 9 bahan | 4 porsi | Rp7433/porsi
+- Risoles ragout ayam [ayam] 59 loves | 10 bahan | 4 porsi | Rp9537/porsi
+
+Dry run. Add --write to import.

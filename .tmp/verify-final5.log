@@ -1,0 +1,104 @@
+AUDIT BAHAN vs SUMBER
+{
+  seed: {
+    total: 100,
+    ok: 29,
+    noSource: 71,
+    failed: 0,
+    withMissing: 0,
+    missingItems: 0
+  },
+  mealdb: {
+    total: 27,
+    ok: 27,
+    noSource: 0,
+    failed: 0,
+    withMissing: 0,
+    missingItems: 0
+  },
+  nusantara: {
+    total: 300,
+    ok: 300,
+    noSource: 0,
+    failed: 0,
+    withMissing: 0,
+    missingItems: 0
+  }
+}
+
+Resep dengan bahan sumber belum masuk: 0
+
+Resep tanpa daftar bahan sumber: 71
+   - orek-tempe-kacang-kering | Orek Tempe Kacang Kering (Tahan Lama)
+   - telur-balado-kulit-kering | Telur Balado Goreng Kulit (Anti Basi)
+   - telur-pindang-kecap | Telur Pindang Kecap Kosan
+   - ayam-teriyaki-kosan | Ayam Teriyaki Saus Pekat Anak Kos
+   - tempe-penyet-sambal-terasi | Tempe Goreng Ketumbar & Sambal Terasi Matang
+   - semur-jengkol-pedas-kecap | Semur Jengkol Pedas Kecap
+   - nasi-goreng-kampung | Nasi Goreng Kampung Spesial
+   - spaghetti-bolognese-kos | Spaghetti Bolognese
+   - chicken-katsu-kari | Chicken Katsu Kari
+   - bulgogi-sapi-kos | Bulgogi Sapi
+   - mapo-tofu-kos | Mapo Tofu
+   - shawarma-ayam-wrap | Shawarma Ayam Wrap
+   - mac-and-cheese-kos | Mac & Cheese
+   - tumis-kangkung-terasi | Tumis Kangkung Terasi
+   - tumis-buncis-tempe | Tumis Buncis Tempe
+   - sayur-asem-jakarta | Sayur Asem Jakarta
+   - sop-bakso-sapi | Sop Bakso Sapi
+   - nasi-kuning-telur | Nasi Kuning Telur
+   - nasi-liwet-pindang | Nasi Liwet Ikan Pindang
+   - nasi-goreng-teri-kacang | Nasi Goreng Teri Kacang
+   - opor-ayam | Opor Ayam
+   - tumis-daging-buncis | Tumis Daging Buncis
+   - ikan-bakar-kecap | Ikan Bakar Kecap
+   - ikan-goreng-sambal-ijo | Ikan Goreng Sambal Ijo
+   - telur-dadar-padang | Telur Dadar Padang
+   - gulai-tahu-telur | Gulai Tahu Telur
+   - tahu-isi-sayur | Tahu Isi Sayur
+   - tempe-mendoan | Tempe Mendoan
+   - bakwan-sayur | Bakwan Sayur
+   - perkedel-kentang | Perkedel Kentang
+   - sate-ayam-kecap | Sate Ayam Kecap
+   - mie-ayam-sederhana | Mie Ayam Sederhana
+   - bakso-sapi-kuah | Bakso Sapi Kuah
+   - soto-ayam-lamongan | Soto Ayam Lamongan
+   - capcay-goreng | Capcay Goreng
+   - tumis-labu-siam-telur | Tumis Labu Siam Telur
+   - tumis-terong-terasi | Tumis Terong Terasi
+   - terong-balado | Terong Balado
+   - kering-tempe-teri | Kering Tempe Teri
+   - tahu-kecap-pedas | Tahu Kecap Pedas
+   - telur-kecap-pedas | Telur Kecap Pedas
+   - nasi-ayam-kecap | Nasi Ayam Kecap
+   - nasi-telur-krispi-sambal | Nasi Telur Krispi Sambal
+   - pecel-sayur-sambal-kacang | Pecel Sayur Sambal Kacang
+   - aglio-e-olio | Spaghetti Aglio e Olio
+   - pasta-tuna-tomat | Pasta Tuna Saus Tomat
+   - carbonara-sosis | Pasta Carbonara Sosis
+   - chicken-quesadilla | Chicken Quesadilla
+   - burrito-bowl | Burrito Bowl
+   - chicken-fajita | Chicken Fajita
+   - butter-chicken | Butter Chicken
+   - kung-pao-ayam | Kung Pao Ayam
+   - ayam-saus-mentega | Ayam Saus Mentega
+   - egg-fried-rice-hongkong | Egg Fried Rice Hong Kong
+   - oyakodon | Oyakodon
+   - gyudon | Gyudon
+   - yakisoba | Yakisoba
+   - tamagoyaki | Tamagoyaki
+   - bibimbap | Bibimbap
+   - dakgangjeong | Dakgangjeong
+   - nasi-lemak | Nasi Lemak
+   - mie-goreng-mamak | Mie Goreng Mamak
+   - tom-yum-ayam | Tom Yum Ayam
+   - green-curry-chicken | Green Curry Chicken
+   - pad-krapow-ayam | Pad Krapow Ayam
+   - adobo-ayam | Chicken Adobo
+   - shakshuka | Shakshuka
+   - tuna-melt-sandwich | Tuna Melt Sandwich
+   - grilled-cheese | Grilled Cheese
+   - chicken-nuggets | Chicken Nuggets Homemade
+   - fish-crispy-chips | Fish Crispy & Chips
+
+Gagal ambil sumber: 0

@@ -1,0 +1,136 @@
+AUDIT BAHAN vs SUMBER
+{
+  seed: {
+    total: 100,
+    ok: 29,
+    noSource: 71,
+    failed: 0,
+    withMissing: 6,
+    missingItems: 11
+  },
+  mealdb: {
+    total: 27,
+    ok: 27,
+    noSource: 0,
+    failed: 0,
+    withMissing: 0,
+    missingItems: 0
+  },
+  nusantara: {
+    total: 300,
+    ok: 300,
+    noSource: 0,
+    failed: 0,
+    withMissing: 3,
+    missingItems: 3
+  }
+}
+
+Resep dengan bahan sumber belum masuk: 9
+
+[seed] Nasi Uduk Betawi (nasi-uduk-betawi) stored=19 source=48 matched=21
+   - not-stored: 100 gram kacang tanah goreng -> kacang-tanah-kupas
+
+[seed] Ayam Goreng Lengkuas (ayam-goreng-lengkuas) stored=13 source=17 matched=10
+   - not-stored: 15 gram asam jawa -> asam-jawa
+
+[seed] Gulai Ayam (gulai-ayam) stored=13 source=18 matched=11
+   - not-stored: 1 lembar daun kunyit Kaldu ayam bubuk secukupnya -> daun-kunyit
+
+[seed] Tongseng Ayam (tongseng-ayam) stored=9 source=16 matched=6
+   - not-stored: 2 lembar daun salam -> daun-jeruk-salam
+   - not-stored: 2 cm lengkuas (memarkan) -> lengkuas
+   - not-stored: 1 batang serai (ambil bagian putihnya, memarkan) -> serai
+   - not-stored: 6 batang daun bawang (potong 2 cm) -> daun-bawang
+   - not-stored: 8 buah cabai rawit merah (potong 2 cm) -> cabai-rawit-merah
+   - not-stored: 1/2 sdt merica bubuk -> lada-hitam-bubuk
+
+[seed] Ayam Kecap Pedas (ayam-kecap-pedas) stored=15 source=18 matched=10
+   - not-stored: 1 sdt gula pasir -> gula-pasir
+
+[seed] Semur Daging Sapi (semur-daging-sapi) stored=15 source=25 matched=15
+   - not-stored: 3 cm kayumanis -> kayu-manis
+
+[nusantara] Kalio Talua/Telur & Tempe #pr_recookmasakanawalanT (nusantara-kalio-talua-telur-dan-tempe-pr-recookmasakanawalant) stored=14 source=17 matched=13
+   - not-stored: Secukupnya santan dari 1 butir kelapa -> santan-uht
+
+[nusantara] Soto Ayam Kuah Santan (nusantara-soto-ayam-kuah-santan) stored=20 source=25 matched=20
+   - not-stored: 400 ml Santan dari ½ buah kelapa yg agak besar (bs + klo kurang) -> santan-uht
+
+[nusantara] Rendang simpel#kitaberbagi (nusantara-rendang-simpel-kitaberbagi) stored=14 source=17 matched=14
+   - not-stored: 100-200 ml santan kental dr 1/2-1 btr kelapa -> santan-uht
+
+Resep tanpa daftar bahan sumber: 71
+   - orek-tempe-kacang-kering | Orek Tempe Kacang Kering (Tahan Lama)
+   - telur-balado-kulit-kering | Telur Balado Goreng Kulit (Anti Basi)
+   - telur-pindang-kecap | Telur Pindang Kecap Kosan
+   - ayam-teriyaki-kosan | Ayam Teriyaki Saus Pekat Anak Kos
+   - tempe-penyet-sambal-terasi | Tempe Goreng Ketumbar & Sambal Terasi Matang
+   - semur-jengkol-pedas-kecap | Semur Jengkol Pedas Kecap
+   - nasi-goreng-kampung | Nasi Goreng Kampung Spesial
+   - spaghetti-bolognese-kos | Spaghetti Bolognese
+   - chicken-katsu-kari | Chicken Katsu Kari
+   - bulgogi-sapi-kos | Bulgogi Sapi
+   - mapo-tofu-kos | Mapo Tofu
+   - shawarma-ayam-wrap | Shawarma Ayam Wrap
+   - mac-and-cheese-kos | Mac & Cheese
+   - tumis-kangkung-terasi | Tumis Kangkung Terasi
+   - tumis-buncis-tempe | Tumis Buncis Tempe
+   - sayur-asem-jakarta | Sayur Asem Jakarta
+   - sop-bakso-sapi | Sop Bakso Sapi
+   - nasi-kuning-telur | Nasi Kuning Telur
+   - nasi-liwet-pindang | Nasi Liwet Ikan Pindang
+   - nasi-goreng-teri-kacang | Nasi Goreng Teri Kacang
+   - opor-ayam | Opor Ayam
+   - tumis-daging-buncis | Tumis Daging Buncis
+   - ikan-bakar-kecap | Ikan Bakar Kecap
+   - ikan-goreng-sambal-ijo | Ikan Goreng Sambal Ijo
+   - telur-dadar-padang | Telur Dadar Padang
+   - gulai-tahu-telur | Gulai Tahu Telur
+   - tahu-isi-sayur | Tahu Isi Sayur
+   - tempe-mendoan | Tempe Mendoan
+   - bakwan-sayur | Bakwan Sayur
+   - perkedel-kentang | Perkedel Kentang
+   - sate-ayam-kecap | Sate Ayam Kecap
+   - mie-ayam-sederhana | Mie Ayam Sederhana
+   - bakso-sapi-kuah | Bakso Sapi Kuah
+   - soto-ayam-lamongan | Soto Ayam Lamongan
+   - capcay-goreng | Capcay Goreng
+   - tumis-labu-siam-telur | Tumis Labu Siam Telur
+   - tumis-terong-terasi | Tumis Terong Terasi
+   - terong-balado | Terong Balado
+   - kering-tempe-teri | Kering Tempe Teri
+   - tahu-kecap-pedas | Tahu Kecap Pedas
+   - telur-kecap-pedas | Telur Kecap Pedas
+   - nasi-ayam-kecap | Nasi Ayam Kecap
+   - nasi-telur-krispi-sambal | Nasi Telur Krispi Sambal
+   - pecel-sayur-sambal-kacang | Pecel Sayur Sambal Kacang
+   - aglio-e-olio | Spaghetti Aglio e Olio
+   - pasta-tuna-tomat | Pasta Tuna Saus Tomat
+   - carbonara-sosis | Pasta Carbonara Sosis
+   - chicken-quesadilla | Chicken Quesadilla
+   - burrito-bowl | Burrito Bowl
+   - chicken-fajita | Chicken Fajita
+   - butter-chicken | Butter Chicken
+   - kung-pao-ayam | Kung Pao Ayam
+   - ayam-saus-mentega | Ayam Saus Mentega
+   - egg-fried-rice-hongkong | Egg Fried Rice Hong Kong
+   - oyakodon | Oyakodon
+   - gyudon | Gyudon
+   - yakisoba | Yakisoba
+   - tamagoyaki | Tamagoyaki
+   - bibimbap | Bibimbap
+   - dakgangjeong | Dakgangjeong
+   - nasi-lemak | Nasi Lemak
+   - mie-goreng-mamak | Mie Goreng Mamak
+   - tom-yum-ayam | Tom Yum Ayam
+   - green-curry-chicken | Green Curry Chicken
+   - pad-krapow-ayam | Pad Krapow Ayam
+   - adobo-ayam | Chicken Adobo
+   - shakshuka | Shakshuka
+   - tuna-melt-sandwich | Tuna Melt Sandwich
+   - grilled-cheese | Grilled Cheese
+   - chicken-nuggets | Chicken Nuggets Homemade
+   - fish-crispy-chips | Fish Crispy & Chips
+
+Gagal ambil sumber: 0

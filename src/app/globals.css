@@ -1,0 +1,357 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #1c1917;
+  --brand-dark: #0c0a09;
+  --leaf: #2e6f40;
+  --cream: #fbfaf7;
+  --ink: #1c1917;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ebe6dc;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-canvas {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(228, 87, 46, 0.14), transparent 34%),
+    radial-gradient(circle at 92% 12%, rgba(46, 111, 64, 0.12), transparent 32%),
+    #ebe6dc;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.22s ease-out both;
+}
+
+input[type="range"] {
+  accent-color: var(--brand);
+}
+
+::selection {
+  background: rgba(228, 87, 46, 0.2);
+}
+
+/* ---------- Tema gelap ---------- */
+
+.dark body {
+  background-color: #12100e;
+  color: #f7f4ef;
+}
+
+.dark .app-canvas {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(228, 87, 46, 0.1), transparent 34%),
+    radial-gradient(circle at 92% 12%, rgba(46, 111, 64, 0.14), transparent 32%),
+    #14120f;
+}
+
+.dark .profile-hero {
+  background-image: linear-gradient(135deg, #3e362e, #2b2520 55%, #24201c);
+}
+
+.dark .bg-white {
+  background-color: #24201c;
+}
+.dark .bg-white\/95 {
+  background-color: rgb(24 21 18 / 0.95);
+}
+.dark .bg-white\/90 {
+  background-color: rgb(28 25 22 / 0.9);
+}
+.dark .bg-white\/60 {
+  background-color: rgb(36 32 28 / 0.6);
+}
+.dark .bg-cream {
+  background-color: #1b1815;
+}
+.dark .bg-cream\/95 {
+  background-color: rgb(27 24 21 / 0.95);
+}
+.dark .bg-ink {
+  background-color: #3a342e;
+}
+.dark .bg-stone-50 {
+  background-color: #262320;
+}
+.dark .bg-stone-100 {
+  background-color: #2e2a26;
+}
+.dark .bg-stone-200 {
+  background-color: #3a352f;
+}
+.dark .bg-stone-200\/80 {
+  background-color: rgb(58 53 47 / 0.8);
+}
+.dark .bg-brand {
+  background-color: #3b342e;
+}
+.dark .bg-brand-50 {
+  background-color: #2b2723;
+}
+.dark .bg-leaf-50 {
+  background-color: #17261c;
+}
+.dark .bg-amber-50 {
+  background-color: #2a2214;
+}
+.dark .bg-rose-50 {
+  background-color: #2a1616;
+}
+.dark .bg-emerald-50 {
+  background-color: #13261a;
+}
+.dark .bg-sky-50 {
+  background-color: #142430;
+}
+
+.dark .text-ink {
+  color: #f7f4ef;
+}
+.dark .text-brand {
+  color: #efe8dc;
+}
+.dark .text-brand-600,
+.dark .text-brand-700 {
+  color: #f0e9de;
+}
+.dark .text-stone-300 {
+  color: #6b635b;
+}
+.dark .text-stone-400 {
+  color: #978e84;
+}
+.dark .text-stone-500 {
+  color: #b2a99f;
+}
+.dark .text-stone-600 {
+  color: #cec7bd;
+}
+.dark .text-stone-700 {
+  color: #e1dbd2;
+}
+.dark .text-stone-800 {
+  color: #eee9e1;
+}
+.dark .text-leaf-600 {
+  color: #7fbf95;
+}
+.dark .text-leaf-700 {
+  color: #a3d3b2;
+}
+.dark .text-leaf-800 {
+  color: #c3e6cc;
+}
+.dark .text-amber-600 {
+  color: #e7b65c;
+}
+.dark .text-amber-800 {
+  color: #efd39a;
+}
+.dark .text-amber-900 {
+  color: #f6e4b8;
+}
+.dark .text-rose-600 {
+  color: #f08a8a;
+}
+.dark .text-rose-700 {
+  color: #f5a6a6;
+}
+.dark .text-rose-900 {
+  color: #ffd7d7;
+}
+.dark .text-emerald-700 {
+  color: #8fd3a6;
+}
+.dark .text-sky-700 {
+  color: #9ccbe8;
+}
+.dark .text-amber-900\/80,
+.dark .text-amber-900\/90,
+.dark .text-rose-900\/80,
+.dark .text-leaf-800\/90 {
+  color: rgb(246 228 184 / 0.85);
+}
+.dark .text-rose-900\/80 {
+  color: rgb(255 215 215 / 0.85);
+}
+.dark .text-leaf-800\/90 {
+  color: rgb(195 230 204 / 0.9);
+}
+
+.dark .border-stone-100 {
+  border-color: #2e2a26;
+}
+.dark .border-stone-200,
+.dark .border-stone-200\/60,
+.dark .border-stone-200\/70,
+.dark .border-stone-200\/80 {
+  border-color: #3a352f;
+}
+.dark .border-stone-300 {
+  border-color: #4a443d;
+}
+.dark .border-brand {
+  border-color: #6a6056;
+}
+.dark .border-leaf {
+  border-color: #4c9a64;
+}
+.dark .border-leaf-300 {
+  border-color: #3f6248;
+}
+.dark .border-rose-200 {
+  border-color: #4c2526;
+}
+.dark .border-rose-300 {
+  border-color: #6b3435;
+}
+.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2e2a26;
+}
+
+.dark .ring-stone-100 {
+  --tw-ring-color: #302c27;
+}
+.dark .ring-stone-200 {
+  --tw-ring-color: #3a352f;
+}
+.dark .ring-brand-100 {
+  --tw-ring-color: #4a423a;
+}
+.dark .ring-brand-200 {
+  --tw-ring-color: #544c44;
+}
+.dark .ring-leaf-100 {
+  --tw-ring-color: #1f3324;
+}
+.dark .ring-leaf-200 {
+  --tw-ring-color: #2c4733;
+}
+.dark .ring-rose-100 {
+  --tw-ring-color: #3a1d1e;
+}
+.dark .ring-rose-200 {
+  --tw-ring-color: #4c2526;
+}
+.dark .ring-amber-100 {
+  --tw-ring-color: #3b2f19;
+}
+
+.dark .placeholder\:text-stone-400::placeholder {
+  color: #8d847a;
+}
+.dark .focus\:border-brand:focus {
+  border-color: #7a6f63;
+}
+.dark .focus\:ring-brand-100:focus {
+  --tw-ring-color: #4a423a;
+}
+.dark .hover\:bg-stone-100:hover {
+  background-color: #332e29;
+}
+.dark .hover\:bg-stone-200:hover {
+  background-color: #3d3833;
+}
+.dark .hover\:bg-stone-800:hover {
+  background-color: #4a443d;
+}
+.dark .hover\:bg-white:hover {
+  background-color: #2b2723;
+}
+.dark .hover\:bg-brand-600:hover {
+  background-color: #4e463d;
+}
+.dark .hover\:bg-leaf-600:hover {
+  background-color: #337a48;
+}
+.dark .hover\:bg-rose-100:hover {
+  background-color: #3a1d1e;
+}
+.dark .hover\:border-stone-300:hover {
+  border-color: #5a534b;
+}
+.dark .hover\:text-stone-600:hover {
+  color: #e1dbd2;
+}
+.dark .hover\:text-rose-600:hover {
+  color: #f08a8a;
+}
+.dark .hover\:text-brand-600:hover {
+  color: #f7f4ef;
+}
+.dark .hover\:ring-brand-200:hover {
+  --tw-ring-color: #5c534a;
+}
+.dark .active\:scale-95:active,
+.dark .active\:scale-\[0\.99\]:active {
+  transform: scale(0.98);
+}

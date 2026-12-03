@@ -1,0 +1,46 @@
+Loaded 14925 rows from .tmp/idfood.json
+Master ingredients: 191; new ingredients to add: 94
+Master ingredients after upsert: 191
+
+Selected 300/300
+Auto-added ingredients: 4
+Skipped: {
+  titleDup: 41,
+  urlDup: 0,
+  tooFewSteps: 18,
+  tooFewMapped: 9,
+  tooManyUnmapped: 0,
+  categoryMismatch: 12,
+  empty: 0
+}
+Average loves: 108
+Average mapped ingredients: 10.6
+- Bakso Sapi (Pakai Blender) [sapi] 939 loves | 6 bahan | 4 porsi | Rp10961/porsi
+- Chilli Tuna Puff Kilat Super Yummy [ikan] 516 loves | 7 bahan | 4 porsi | Rp9627/porsi
+- Perkedel Tahu Simple [tahu] 481 loves | 7 bahan | 4 porsi | Rp17533/porsi
+- Orek tempe basah bumbu ulek [tempe] 452 loves | 9 bahan | 4 porsi | Rp4363/porsi
+- Sop Iga Sapi Enaaak bangeet [sapi] 375 loves | 17 bahan | 5 porsi | Rp34271/porsi
+- Nasi Goreng Kambing...ala kebon sirih [kambing] 355 loves | 12 bahan | 4 porsi | Rp19037/porsi
+- NASI KEBULI MAGICOM #KitaBerbagi [kambing] 337 loves | 14 bahan | 4 porsi | Rp28311/porsi
+- Tempe Melet [tempe] 280 loves | 9 bahan | 4 porsi | Rp5791/porsi
+- Bakso Sapi Homemade (bs daging frozen bs fresh) [sapi] 269 loves | 5 bahan | 4 porsi | Rp11165/porsi
+- Tahu aci [tahu] 261 loves | 8 bahan | 4 porsi | Rp4537/porsi
+- Nasi Kebuli Sapi Magic com [sapi] 249 loves | 14 bahan | 4 porsi | Rp29890/porsi
+- Sempol udang [udang] 249 loves | 7 bahan | 4 porsi | Rp12684/porsi
+- Sate Telur Gulung Crispy Ekonomis Isi Sosis | 1 Resep Jadi 24pcs [telur] 245 loves | 6 bahan | 4 porsi | Rp5937/porsi
+- Tenggiri kuah asam pedas [ikan] 242 loves | 11 bahan | 4 porsi | Rp18447/porsi
+- Ayam Goreng Bawang Khas Batam [ayam] 237 loves | 10 bahan | 4 porsi | Rp13360/porsi
+  ... 25 recipes written
+  ... 50 recipes written
+  ... 75 recipes written
+  ... 100 recipes written
+  ... 125 recipes written
+  ... 150 recipes written
+  ... 175 recipes written
+  ... 200 recipes written
+  ... 225 recipes written
+  ... 250 recipes written
+  ... 275 recipes written
+  ... 300 recipes written
+
+Imported 300 recipes. Total recipes now: 427
