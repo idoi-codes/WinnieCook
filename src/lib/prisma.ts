@@ -5,7 +5,15 @@ import ws from "ws";
 
 neonConfig.webSocketConstructor = ws;
 
-const connectionString = `${process.env.DATABASE_URL}`;
+function resolveConnectionString(): string {
+  let url = (process.env.DATABASE_URL ?? "").trim();
+  if (/^DATABASE_URL\s*=/.test(url)) url = url.replace(/^DATABASE_URL\s*=\s*/, "");
+  url = url.replace(/^["']|["']$/g, "").trim();
+  if (!url) throw new Error("DATABASE_URL is not set");
+  return url;
+}
+
+const connectionString = resolveConnectionString();
 const adapter = new PrismaNeon({ connectionString });
 
 const globalForPrisma = globalThis as unknown as {
