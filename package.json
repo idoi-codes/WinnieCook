@@ -4,7 +4,6 @@
   "description": "Aplikasi web *meal planner* mingguan & daftar belanja hemat sesuai budget (IDR) untuk pasar Indonesia.",
   "main": "index.js",
   "scripts": {
-  "postinstall": "prisma generate",
   "dev": "next dev",
   "build": "prisma generate && next build",
   "start": "next start",
