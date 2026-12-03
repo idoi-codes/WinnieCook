@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
+const prismaClientFiles = ["./node_modules/.prisma/client/**/*"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   outputFileTracingIncludes: {
-    "/api/**/*": ["./node_modules/.prisma/client/**/*"],
+    "/": prismaClientFiles,
+    "/api/**/*": prismaClientFiles,
   },
 };
 
