@@ -5,13 +5,10 @@
   "main": "index.js",
   "scripts": {
   "dev": "next dev",
-  "build": "prisma generate && next build",
+  "build": "npx prisma generate && next build",
   "start": "next start",
   "db:seed": "tsx prisma/seed.ts"
-
-    
-  },
-  "prisma": {
+}, "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
   "keywords": [],
