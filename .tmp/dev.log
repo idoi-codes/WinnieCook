@@ -95,3 +95,5 @@ Unique constraint failed on the fields: (`username`)
  GET / 200 in 459ms
  GET /images/recipes/nusantara-nugget-ayam-wortel.jpg 404 in 215ms
  GET /images/recipes/nusantara-tempe-goreng-telur.jpg 404 in 210ms
+   Reload env: .env
+ ✓ Compiled in 524ms (725 modules)
