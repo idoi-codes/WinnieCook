@@ -15,6 +15,19 @@ export interface ExtraIngredient {
 
 export const extraIngredients: ExtraIngredient[] = [
   {
+    slug: "garam",
+    name: "Garam",
+    category: "Sembako",
+    unit: "gram",
+    packSize: 250,
+    packLabel: "250 g",
+    priceIdr: 4000,
+    priceSourceName: "Estimasi pasar tradisional",
+    isShrimpMeat: false,
+    isShrimpDerivative: false,
+    notes: "Bumbu dasar wajib; dibeli sekali per minggu.",
+  },
+  {
     slug: "kangkung",
     name: "Kangkung",
     category: "Sayur & Pelengkap",

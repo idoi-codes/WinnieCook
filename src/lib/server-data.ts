@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma";
 import {
-  buildShoppingList,
   calculateRecipeCost,
   IngredientDTO,
   isRecipeBlockedReason,
@@ -9,6 +8,74 @@ import {
   safeJsonArray,
   weeklyBudgetEquivalentIdr,
 } from "@/lib/planner";
+import { buildWeeklyShopping } from "@/lib/weekly-shopping";
+
+const CATALOG_TTL_MS = 30_000;
+
+async function fetchRecipeCatalogRows() {
+  return prisma.recipe.findMany({
+    include: { ingredients: { include: { ingredient: true } } },
+    orderBy: { id: "asc" },
+  });
+}
+
+async function fetchIngredientCatalogRows() {
+  return prisma.ingredient.findMany({
+    orderBy: [{ category: "asc" }, { name: "asc" }],
+  });
+}
+
+type RecipeCatalogRows = Awaited<ReturnType<typeof fetchRecipeCatalogRows>>;
+type IngredientCatalogRows = Awaited<
+  ReturnType<typeof fetchIngredientCatalogRows>
+>;
+
+interface CatalogCache {
+  recipes: { at: number; rows: RecipeCatalogRows } | null;
+  ingredients: { at: number; rows: IngredientCatalogRows } | null;
+}
+
+const catalogHolder = globalThis as typeof globalThis & {
+  __wcCatalogCache?: CatalogCache;
+};
+
+function catalogCache(): CatalogCache {
+  if (!catalogHolder.__wcCatalogCache) {
+    catalogHolder.__wcCatalogCache = { recipes: null, ingredients: null };
+  }
+  return catalogHolder.__wcCatalogCache;
+}
+
+export function invalidateCatalogCache(
+  kind: "recipes" | "ingredients" | "all" = "all"
+) {
+  const cache = catalogCache();
+  if (kind !== "ingredients") cache.recipes = null;
+  if (kind !== "recipes") cache.ingredients = null;
+}
+
+async function loadRecipeCatalog(): Promise<RecipeCatalogRows> {
+  const cache = catalogCache();
+  if (cache.recipes && Date.now() - cache.recipes.at < CATALOG_TTL_MS) {
+    return cache.recipes.rows;
+  }
+  const rows = await fetchRecipeCatalogRows();
+  cache.recipes = { at: Date.now(), rows };
+  return rows;
+}
+
+async function loadIngredientCatalog(): Promise<IngredientCatalogRows> {
+  const cache = catalogCache();
+  if (
+    cache.ingredients &&
+    Date.now() - cache.ingredients.at < CATALOG_TTL_MS
+  ) {
+    return cache.ingredients.rows;
+  }
+  const rows = await fetchIngredientCatalogRows();
+  cache.ingredients = { at: Date.now(), rows };
+  return rows;
+}
 
 function mapIngredient(ing: {
   id: number;
@@ -24,6 +91,7 @@ function mapIngredient(ing: {
   isVerifiedPrice: boolean;
   isShrimpMeat: boolean;
   isShrimpDerivative: boolean;
+  isStaple: boolean;
   notes: string | null;
   updatedAt: Date;
 }): IngredientDTO {
@@ -64,7 +132,8 @@ export function buildBlocksSchedule(batchDays: number, peopleCount: number, meal
 function estimateMinimumPlanCostIdr(
   slots: number[],
   recipes: RecipeDTO[],
-  riceIngredient: IngredientDTO | undefined
+  riceIngredient: IngredientDTO | undefined,
+  staples: IngredientDTO[]
 ): number {
   if (slots.length === 0 || recipes.length === 0) return 0;
   const meta = new Map<number, { packSize: number; price: number }>();
@@ -130,6 +199,16 @@ function estimateMinimumPlanCostIdr(
     }
   }
 
+  for (const staple of staples) {
+    if (staple.packSize <= 0) continue;
+    const current = quantities.get(staple.id) ?? 0;
+    quantities.set(staple.id, Math.max(current, staple.packSize));
+    meta.set(staple.id, {
+      packSize: staple.packSize,
+      price: staple.priceIdr,
+    });
+  }
+
   let total = 0;
   for (const [id, qty] of quantities) total += costOf(id, qty);
   return total;
@@ -186,10 +265,31 @@ function pickEligibleRecipes(
 }
 
 export async function generatePlanForUser(userId: number) {
-  const rawSetting = await prisma.plannerSetting.findUnique({
-    where: { userId },
-  });
+  const [
+    rawSetting,
+    allRecipeRows,
+    staplesRaw,
+    riceRaw,
+    pantryRaw,
+    previousPlan,
+  ] = await Promise.all([
+    prisma.plannerSetting.findUnique({ where: { userId } }),
+    loadRecipeCatalog(),
+    prisma.ingredient.findMany({
+      where: { isStaple: true, slug: { not: "beras-medium" } },
+    }),
+    prisma.ingredient.findUnique({ where: { slug: "beras-medium" } }),
+    prisma.pantryItem.findMany({
+      where: { userId, status: "HAVE" },
+      select: { ingredientId: true },
+    }),
+    prisma.mealPlan.findFirst({
+      where: { userId, isActive: true },
+      select: { blocks: { select: { recipeId: true } } },
+    }),
+  ]);
   if (!rawSetting) return;
+  const recipesRaw = allRecipeRows.filter((recipe) => recipe.isPublished);
 
   const setting: PlannerSettingDTO = {
     id: rawSetting.id,
@@ -214,12 +314,6 @@ export async function generatePlanForUser(userId: number) {
     locationLabel: rawSetting.locationLabel,
     preferredStore: rawSetting.preferredStore,
   };
-
-  const recipesRaw = await prisma.recipe.findMany({
-    where: { isPublished: true },
-    include: { ingredients: { include: { ingredient: true } } },
-    orderBy: { id: "asc" },
-  });
 
   const mappedRecipes: RecipeDTO[] = recipesRaw.map((r) => {
     const mappedIngredients = r.ingredients.map((ri) => ({
@@ -304,50 +398,28 @@ export async function generatePlanForUser(userId: number) {
   // Pilih protein beragam dulu, dengan penjaga budget berbasis total belanja.
   // Budget pengguna berlaku untuk N hari, dinormalkan ke 7 hari karena rencana bersifat mingguan.
   const budget = weeklyBudgetEquivalentIdr(setting);
-  const riceIngredient = setting.includeRiceInBudget
-    ? await prisma.ingredient.findUnique({
-        where: { slug: "beras-medium" },
-      })
-    : null;
+  const riceIngredient =
+    setting.includeRiceInBudget && riceRaw ? mapIngredient(riceRaw) : undefined;
+  const stapleIngredients = staplesRaw.map(mapIngredient);
+  const pantryHave = new Set(pantryRaw.map((item) => item.ingredientId));
   const totalServings = schedule.reduce(
     (sum, slot) => sum + slot.servingsCount,
     0
   );
 
-  const packCostOf = (selection: RecipeDTO[]) => {
-    const quantities = new Map<
-      number,
-      { qty: number; packSize: number; price: number }
-    >();
-    if (riceIngredient) {
-      quantities.set(riceIngredient.id, {
-        qty: totalServings * 125,
-        packSize: riceIngredient.packSize,
-        price: riceIngredient.priceIdr,
-      });
-    }
-    selection.forEach((recipe, index) => {
-      const slot = schedule[index];
-      if (!slot) return;
-      const ratio = slot.servingsCount / Math.max(1, recipe.baseServings);
-      for (const ri of recipe.ingredients) {
-        const entry = quantities.get(ri.ingredient.id) ?? {
-          qty: 0,
-          packSize: ri.ingredient.packSize,
-          price: ri.ingredient.priceIdr,
-        };
-        entry.qty += ri.quantity * ratio;
-        quantities.set(ri.ingredient.id, entry);
-      }
-    });
-    let cost = 0;
-    for (const entry of quantities.values()) {
-      if (entry.packSize > 0) {
-        cost += Math.ceil(entry.qty / entry.packSize) * entry.price;
-      }
-    }
-    return cost;
-  };
+  const packCostOf = (selection: RecipeDTO[]) =>
+    buildWeeklyShopping({
+      blocks: selection
+        .map((recipe, index) => ({
+          servingsCount: schedule[index]?.servingsCount ?? 0,
+          recipe,
+        }))
+        .filter((block) => block.servingsCount > 0),
+      riceIngredient,
+      totalWeeklyPortions: totalServings,
+      staples: stapleIngredients,
+      pantryHave,
+    }).totalPackCostIdr;
 
   const chosen: RecipeDTO[] = [];
   const usedProteins = new Set<string>();
@@ -392,10 +464,6 @@ export async function generatePlanForUser(userId: number) {
 
   // Menu acak harus berubah tiap kali dipicu; ulangi pilihan bila set-nya sama
   // dengan rencana sebelumnya (bisa terjadi saat budget sangat ketat).
-  const previousPlan = await prisma.mealPlan.findFirst({
-    where: { userId, isActive: true },
-    select: { blocks: { select: { recipeId: true } } },
-  });
   const keyOf = (list: RecipeDTO[]) =>
     list
       .map((r) => r.id)
@@ -409,13 +477,44 @@ export async function generatePlanForUser(userId: number) {
     : "";
   const selectShuffled = () => selectOnce(shuffleRecipes(eligible));
 
-  let selection = selectShuffled();
+  // Bila greedy fallback tetap melewati budget, tukar salah satu menu dengan
+  // kandidat lain yang lebih murah sampai total kembali masuk budget.
+  const repairBudget = (list: RecipeDTO[]): RecipeDTO[] => {
+    if (budget <= 0 || list.length === 0) return list;
+    let best = [...list];
+    let bestCost = packCostOf(best);
+    if (bestCost <= budget) return best;
+    for (let pass = 0; pass < 3; pass++) {
+      let improved = false;
+      for (let i = 0; i < best.length; i++) {
+        for (const candidate of eligible) {
+          if (best.some((r, idx) => idx !== i && r.id === candidate.id)) {
+            continue;
+          }
+          if (best[i].id === candidate.id) continue;
+          const trial = [...best];
+          trial[i] = candidate;
+          const cost = packCostOf(trial);
+          if (cost < bestCost) {
+            best = trial;
+            bestCost = cost;
+            improved = true;
+            if (cost <= budget) return best;
+          }
+        }
+      }
+      if (!improved) break;
+    }
+    return best;
+  };
+
+  let selection = repairBudget(selectShuffled());
   for (
     let attempt = 0;
     attempt < 9 && previousKey && keyOf(selection) === previousKey;
     attempt++
   ) {
-    selection = selectShuffled();
+    selection = repairBudget(selectShuffled());
   }
   chosen.push(...selection);
 
@@ -449,29 +548,38 @@ export async function estimatePlanSpendIdr(
   userId: number,
   override?: { blockId: number; recipeId: number }
 ): Promise<{ spend: number; budget: number; budgetDays: number }> {
-  const setting = await prisma.plannerSetting.findUnique({
-    where: { userId },
-  });
-  const plan = await prisma.mealPlan.findFirst({
-    where: { userId, isActive: true },
-    include: {
-      blocks: {
+  const [setting, plan, overrideRecipe, rice, staples, pantryRaw] =
+    await Promise.all([
+      prisma.plannerSetting.findUnique({
+        where: { userId },
+      }),
+      prisma.mealPlan.findFirst({
+        where: { userId, isActive: true },
         include: {
-          recipe: {
-            include: { ingredients: { include: { ingredient: true } } },
+          blocks: {
+            include: {
+              recipe: {
+                include: { ingredients: { include: { ingredient: true } } },
+              },
+            },
           },
         },
-      },
-    },
-  });
-
-  const overrideRecipe =
-    override && Number.isInteger(override.recipeId)
-      ? await prisma.recipe.findUnique({
-          where: { id: override.recipeId },
-          include: { ingredients: { include: { ingredient: true } } },
-        })
-      : null;
+      }),
+      override && Number.isInteger(override.recipeId)
+        ? prisma.recipe.findUnique({
+            where: { id: override.recipeId },
+            include: { ingredients: { include: { ingredient: true } } },
+          })
+        : Promise.resolve(null),
+      prisma.ingredient.findUnique({ where: { slug: "beras-medium" } }),
+      prisma.ingredient.findMany({
+        where: { isStaple: true, slug: { not: "beras-medium" } },
+      }),
+      prisma.pantryItem.findMany({
+        where: { userId, status: "HAVE" },
+        select: { ingredientId: true },
+      }),
+    ]);
 
   let totalServings = 0;
   const quantities = new Map<
@@ -495,18 +603,31 @@ export async function estimatePlanSpendIdr(
     }
   }
 
-  const rice =
-    setting?.includeRiceInBudget !== false
-      ? await prisma.ingredient.findUnique({
-          where: { slug: "beras-medium" },
-        })
-      : null;
-  if (rice && totalServings > 0 && rice.packSize > 0) {
-    quantities.set(rice.id, {
+  const pantryHave = new Set(pantryRaw.map((item) => item.ingredientId));
+  const activeRice = setting?.includeRiceInBudget !== false ? rice : null;
+
+  if (
+    activeRice &&
+    totalServings > 0 &&
+    activeRice.packSize > 0 &&
+    !pantryHave.has(activeRice.id)
+  ) {
+    quantities.set(activeRice.id, {
       qty: totalServings * 125,
-      packSize: rice.packSize,
-      price: rice.priceIdr,
+      packSize: activeRice.packSize,
+      price: activeRice.priceIdr,
     });
+  }
+
+  for (const staple of staples) {
+    if (pantryHave.has(staple.id) || staple.packSize <= 0) continue;
+    const entry = quantities.get(staple.id) ?? {
+      qty: 0,
+      packSize: staple.packSize,
+      price: staple.priceIdr,
+    };
+    entry.qty = Math.max(entry.qty, staple.packSize);
+    quantities.set(staple.id, entry);
   }
 
   let spend = 0;
@@ -535,9 +656,53 @@ export async function getAppState(userId: number) {
   });
   if (!user) return null;
 
-  const rawSetting = await prisma.plannerSetting.findUnique({
-    where: { userId: user.id },
-  });
+  const [
+    rawSetting,
+    ingredientsRaw,
+    recipesRaw,
+    activePlan,
+    checks,
+    pantryRaw,
+    lastRun,
+  ] = await Promise.all([
+    prisma.plannerSetting.findUnique({
+      where: { userId: user.id },
+    }),
+    loadIngredientCatalog(),
+    loadRecipeCatalog(),
+    prisma.mealPlan.findFirst({
+      where: { userId: user.id, isActive: true },
+      include: {
+        blocks: {
+          orderBy: { blockOrder: "asc" },
+          include: {
+            recipe: {
+              include: {
+                ingredients: {
+                  include: { ingredient: true },
+                },
+              },
+            },
+          },
+        },
+      },
+    }),
+    prisma.shoppingCheck.findMany({ where: { userId: user.id } }),
+    prisma.pantryItem.findMany({
+      where: { userId: user.id },
+      select: { ingredientId: true, status: true, updatedAt: true },
+    }),
+    prisma.shoppingRun.findFirst({
+      where: { userId: user.id },
+      orderBy: { completedAt: "desc" },
+      select: {
+        id: true,
+        completedAt: true,
+        totalIdr: true,
+        itemCount: true,
+      },
+    }),
+  ]);
 
   const settings: PlannerSettingDTO | null = rawSetting
     ? {
@@ -565,42 +730,18 @@ export async function getAppState(userId: number) {
       }
     : null;
 
-  const ingredientsRaw = await prisma.ingredient.findMany({
-    orderBy: [{ category: "asc" }, { name: "asc" }],
-  });
-  const recipesRaw = await prisma.recipe.findMany({
-    include: {
-      ingredients: {
-        include: { ingredient: true },
-      },
-    },
-    orderBy: { id: "asc" },
-  });
-
-  const activePlan = await prisma.mealPlan.findFirst({
-    where: { userId: user.id, isActive: true },
-    include: {
-      blocks: {
-        orderBy: { blockOrder: "asc" },
-        include: {
-          recipe: {
-            include: {
-              ingredients: {
-                include: { ingredient: true },
-              },
-            },
-          },
-        },
-      },
-    },
-  });
-
-  const checks = await prisma.shoppingCheck.findMany({
-    where: { userId: user.id },
-  });
   const checkedMap = new Map<number, boolean>(
     checks.map((c) => [c.ingredientId, c.checked])
   );
+  const pantryHave = new Set(
+    pantryRaw
+      .filter((item) => item.status === "HAVE")
+      .map((item) => item.ingredientId)
+  );
+  const pantryUpdatedAt = pantryRaw.reduce<string | null>((latest, item) => {
+    const iso = item.updatedAt.toISOString();
+    return !latest || iso > latest ? iso : latest;
+  }, null);
 
   const portionsPerBatch = settings
     ? settings.peopleCount * settings.mealsPerDay * settings.batchDays
@@ -702,6 +843,10 @@ export async function getAppState(userId: number) {
     0
   );
 
+  const stapleIngredients = ingredients.filter(
+    (item) => item.isStaple && item.slug !== "beras-medium"
+  );
+
   const minimumSpendIdr = settings
     ? estimateMinimumPlanCostIdr(
         buildBlocksSchedule(
@@ -713,24 +858,20 @@ export async function getAppState(userId: number) {
           allRecipes.filter((r) => r.isPublished),
           settings
         ),
-        riceIngredient
+        riceIngredient,
+        stapleIngredients
       )
     : 0;
 
   const shopping = {
-    ...buildShoppingList(
-      blocks.map((b) => ({
-        servingsCount: b.servingsCount,
-        recipe: {
-          title: b.recipe.title,
-          baseServings: b.recipe.baseServings,
-          ingredients: b.recipe.ingredients,
-        },
-      })),
+    ...buildWeeklyShopping({
+      blocks,
       checkedMap,
       riceIngredient,
-      totalWeeklyPortions
-    ),
+      totalWeeklyPortions,
+      staples: stapleIngredients,
+      pantryHave,
+    }),
     minimumSpendIdr,
   };
 
@@ -741,12 +882,35 @@ export async function getAppState(userId: number) {
       ? {
           id: activePlan.id,
           title: activePlan.title,
+          updatedAt: activePlan.updatedAt.toISOString(),
           blocks,
           totalWeeklyPortions,
         }
       : null,
     recipes,
     ingredients,
+    pantry: {
+      items: pantryRaw.map(
+        (item): {
+          ingredientId: number;
+          status: "HAVE" | "NEED";
+          updatedAt: string;
+        } => ({
+          ingredientId: item.ingredientId,
+          status: item.status === "HAVE" ? "HAVE" : "NEED",
+          updatedAt: item.updatedAt.toISOString(),
+        })
+      ),
+      updatedAt: pantryUpdatedAt,
+      lastRun: lastRun
+        ? {
+            id: lastRun.id,
+            completedAt: lastRun.completedAt.toISOString(),
+            totalIdr: lastRun.totalIdr,
+            itemCount: lastRun.itemCount,
+          }
+        : null,
+    },
     shopping,
   };
 }

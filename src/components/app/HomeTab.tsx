@@ -54,7 +54,8 @@ export default function HomeTab({
   );
   const budgetPct = Math.min(100, rawBudgetPct);
   const isOverBudget = totalCost > weeklyBudget;
-  const checkedCount = state.shopping.items.filter((item) => item.checked).length;
+  const buyLines = state.shopping.sections.flatMap((section) => section.lines);
+  const checkedCount = buyLines.filter((line) => line.checked).length;
   const minimumSpend = state.shopping.minimumSpendIdr;
   const isBelowMinimum = minimumSpend > 0 && weeklyBudget < minimumSpend;
   const firstName = state.user.displayName.split(" ")[0];
@@ -227,7 +228,7 @@ export default function HomeTab({
         <QuickAction
           icon={<ShoppingBasket className="h-5 w-5" />}
           label={L("Belanja", "Shopping")}
-          value={`${checkedCount}/${state.shopping.items.length}`}
+          value={`${checkedCount}/${buyLines.length}`}
           onClick={onOpenShopping}
           tone="brand"
         />

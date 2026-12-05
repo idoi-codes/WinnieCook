@@ -900,10 +900,21 @@ async function main() {
     ...extraIngredients,
   ];
 
+  const STAPLE_SLUGS = new Set([
+    "minyak-goreng-minyakita",
+    "gula-pasir",
+    "garam",
+    "bawang-merah",
+    "bawang-putih",
+    "kecap-manis",
+    "lada-hitam-bubuk",
+  ]);
+
   const ingredientMap = new Map<string, number>();
   for (const item of ingredientsData) {
     const data = {
       ...item,
+      isStaple: STAPLE_SLUGS.has(item.slug),
       priceSourceUrl: item.priceSourceUrl ?? sourceUrlFor(item.priceSourceName),
     };
     const record = await prisma.ingredient.upsert({

@@ -2,8 +2,11 @@ import type {
   IngredientDTO,
   PlannerSettingDTO,
   RecipeDTO,
-  ShoppingItemDTO,
 } from "@/lib/planner";
+import type {
+  WeeklyShoppingLine,
+  WeeklyShoppingSection,
+} from "@/lib/weekly-shopping";
 
 export interface UserDTO {
   id: number;
@@ -25,22 +28,44 @@ export interface MealPlanBlockDTO {
   estimatedPerServingIdr: number;
 }
 
+export interface PantryItemDTO {
+  ingredientId: number;
+  status: "HAVE" | "NEED";
+  updatedAt: string;
+}
+
+export interface ShoppingRunDTO {
+  id: number;
+  completedAt: string;
+  totalIdr: number;
+  itemCount: number;
+}
+
 export interface AppStateDTO {
   user: UserDTO;
   settings: PlannerSettingDTO | null;
   mealPlan: {
     id: number;
     title: string;
+    updatedAt: string;
     blocks: MealPlanBlockDTO[];
     totalWeeklyPortions: number;
   } | null;
   recipes: RecipeDTO[];
   ingredients: IngredientDTO[];
+  pantry: {
+    items: PantryItemDTO[];
+    updatedAt: string | null;
+    lastRun: ShoppingRunDTO | null;
+  };
   shopping: {
-    items: ShoppingItemDTO[];
+    sections: WeeklyShoppingSection[];
+    haveLines: WeeklyShoppingLine[];
     totalPackCostIdr: number;
     totalProportionalCostIdr: number;
     minimumSpendIdr: number;
+    essentialTotalIdr: number;
+    recipeTotalIdr: number;
   };
 }
 

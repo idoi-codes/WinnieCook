@@ -106,6 +106,10 @@ export async function PATCH(req: NextRequest) {
       where: { id: block.id },
       data: updateData,
     });
+    await prisma.mealPlan.update({
+      where: { id: block.mealPlanId },
+      data: { updatedAt: new Date() },
+    });
 
     return NextResponse.json(await getAppState(user.id));
   } catch (err) {

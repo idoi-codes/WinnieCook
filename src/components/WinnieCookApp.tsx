@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, Check, RefreshCw } from "lucide-react";
 import type { AppStateDTO, MealPlanBlockDTO, TabKey } from "@/lib/app-types";
 import type { RecipeDTO } from "@/lib/planner";
-import { buildShoppingList, isRecipeBlockedReason, weeklyBudgetEquivalentIdr } from "@/lib/planner";
+import { isRecipeBlockedReason, weeklyBudgetEquivalentIdr } from "@/lib/planner";
 import { usePrefs } from "@/lib/prefs";
 import { ingredientChoices } from "@/lib/preferences";
-import { buildMenuShopping } from "@/lib/menu-shopping";
+import { buildWeeklyShopping } from "@/lib/weekly-shopping";
 import BottomNav from "@/components/app/BottomNav";
 import HomeTab from "@/components/app/HomeTab";
 import PlanTab from "@/components/app/PlanTab";
@@ -17,6 +17,7 @@ import RecipesTab from "@/components/app/RecipesTab";
 import ProfileTab from "@/components/app/ProfileTab";
 import RecipeDetailSheet from "@/components/app/RecipeDetailSheet";
 import SwapSheet from "@/components/app/SwapSheet";
+import PantryCheckSheet from "@/components/app/PantryCheckSheet";
 import OnboardingWizard from "@/components/OnboardingWizard";
 
 type Toast = { kind: "ok" | "err"; message: string };
@@ -40,8 +41,10 @@ export default function WinnieCookApp({
   const [picking, setPicking] = useState<MealPlanBlockDTO | null>(null);
   const [confirmPlan, setConfirmPlan] = useState(false);
   const [editingPrefs, setEditingPrefs] = useState(false);
+  const [pantryOpen, setPantryOpen] = useState(false);
   const toastTimer = useRef<number | null>(null);
   const scrollRef = useRef<HTMLElement | null>(null);
+  const toggleQueue = useRef<Promise<unknown>>(Promise.resolve());
 
   const settings = state.settings;
   const eligibleRecipes = useMemo(() => {
@@ -65,6 +68,14 @@ export default function WinnieCookApp({
     // Jika sudah lewat budget, hanya tampilkan menu yang tidak menambah total belanja.
     const budget = weeklyBudgetEquivalentIdr(settings);
     const ceiling = Math.max(budget, state.shopping.totalPackCostIdr);
+    const staples = state.ingredients.filter(
+      (item) => item.isStaple && item.slug !== "beras-medium"
+    );
+    const pantryHave = new Set(
+      state.pantry.items
+        .filter((item) => item.status === "HAVE")
+        .map((item) => item.ingredientId)
+    );
     const candidates = eligibleRecipes
       .filter((recipe) => recipe.id !== picking.recipeId)
       .map((recipe) => {
@@ -79,12 +90,13 @@ export default function WinnieCookApp({
             },
           };
         });
-        const { totalPackCostIdr } = buildShoppingList(
-          hypothetical,
-          new Map(),
-          rice,
-          totalPortions
-        );
+        const { totalPackCostIdr } = buildWeeklyShopping({
+          blocks: hypothetical,
+          riceIngredient: rice,
+          totalWeeklyPortions: totalPortions,
+          staples,
+          pantryHave,
+        });
         return { recipe, total: totalPackCostIdr };
       })
       .filter(({ total }) => total <= ceiling)
@@ -101,6 +113,7 @@ export default function WinnieCookApp({
     settings,
     state.mealPlan,
     state.ingredients,
+    state.pantry,
     state.shopping.totalPackCostIdr,
   ]);
 
@@ -210,11 +223,36 @@ export default function WinnieCookApp({
     );
   }
 
-  async function toggleShopping(ingredientId: number, checked: boolean) {
-    await mutate(
-      "/api/shopping/toggle",
-      jsonInit({ ingredientId, checked })
-    );
+  function setCheckedLocally(ingredientId: number, checked: boolean) {
+    setState((prev) => ({
+      ...prev,
+      shopping: {
+        ...prev.shopping,
+        sections: prev.shopping.sections.map((section) => ({
+          ...section,
+          lines: section.lines.map((line) =>
+            line.ingredientId === ingredientId ? { ...line, checked } : line
+          ),
+        })),
+      },
+    }));
+  }
+
+  function toggleShopping(ingredientId: number, checked: boolean) {
+    const previous =
+      state.shopping.sections
+        .flatMap((section) => section.lines)
+        .find((line) => line.ingredientId === ingredientId)?.checked ?? false;
+    setCheckedLocally(ingredientId, checked);
+    const run = async () => {
+      const next = await mutate(
+        "/api/shopping/toggle",
+        jsonInit({ ingredientId, checked })
+      );
+      if (!next) setCheckedLocally(ingredientId, previous);
+    };
+    toggleQueue.current = toggleQueue.current.then(run, run);
+    return toggleQueue.current;
   }
 
   async function resetChecks() {
@@ -223,6 +261,31 @@ export default function WinnieCookApp({
       jsonInit({ resetAll: true })
     );
     if (next) notify("ok", L("Semua centang direset.", "All checks reset."));
+  }
+
+  async function savePantry(
+    items: Array<{ ingredientId: number; status: "HAVE" | "NEED" }>
+  ): Promise<boolean> {
+    const next = await mutate("/api/pantry", jsonInit({ items }, "PATCH"));
+    if (next)
+      notify("ok", L("Stok dapur tersimpan.", "Kitchen stock saved."));
+    return Boolean(next);
+  }
+
+  async function completeShopping(): Promise<boolean> {
+    const next = await mutate(
+      "/api/shopping/complete",
+      jsonInit({})
+    );
+    if (next)
+      notify(
+        "ok",
+        L(
+          "Belanja selesai & tercatat. Stok dapur diperbarui.",
+          "Shopping finished & recorded. Kitchen stock updated."
+        )
+      );
+    return Boolean(next);
   }
 
   async function patchSettings(patch: Record<string, unknown>): Promise<boolean> {
@@ -254,19 +317,13 @@ export default function WinnieCookApp({
 
   async function copyShoppingList() {
     if (!settings) return;
-    const checkedMap = new Map(
-      state.shopping.items.map((item) => [item.ingredientId, item.checked])
-    );
-    const rice = settings.includeRiceInBudget
-      ? state.ingredients.find((i) => i.slug === "beras-medium")
-      : undefined;
-    const { sections } = buildMenuShopping(
-      state.mealPlan?.blocks ?? [],
-      checkedMap,
-      rice,
-      state.mealPlan?.totalWeeklyPortions ?? 0,
-      lang
-    );
+    const sectionLabel: Record<string, string> = {
+      essential: L("Bahan essential", "Essentials"),
+      protein: L("Protein", "Protein"),
+      sayur: L("Sayur & Pelengkap", "Vegetables & sides"),
+      bumbu: L("Bumbu & Rempah", "Spices & aromatics"),
+      sembako: L("Sembako", "Pantry staples"),
+    };
     const totalIdr = state.shopping.totalPackCostIdr;
     const lines = [
       L("*Daftar Belanja WinnieCook*", "*WinnieCook Shopping List*"),
@@ -280,13 +337,8 @@ export default function WinnieCookApp({
       ),
       "",
     ];
-    for (const section of sections) {
-      lines.push(
-        `*${section.title}* (${L(
-          `${section.servingsCount} porsi`,
-          `${section.servingsCount} servings`
-        )})`
-      );
+    for (const section of state.shopping.sections) {
+      lines.push(`*${sectionLabel[section.key] ?? section.key}*`);
       for (const item of section.lines) {
         lines.push(
           `- [${item.checked ? "x" : " "}] ${item.name} — ${L(
@@ -392,6 +444,8 @@ export default function WinnieCookApp({
               onToggle={toggleShopping}
               onReset={resetChecks}
               onCopy={copyShoppingList}
+              onOpenPantry={() => setPantryOpen(true)}
+              onComplete={completeShopping}
             />
           )}
           {tab === "recipes" && (
@@ -434,6 +488,24 @@ export default function WinnieCookApp({
           busy={busy}
           onSelect={assignRecipe}
           onClose={() => setPicking(null)}
+        />
+      )}
+
+      {pantryOpen && settings && (
+        <PantryCheckSheet
+          blocks={state.mealPlan?.blocks ?? []}
+          staples={state.ingredients.filter(
+            (item) => item.isStaple && item.slug !== "beras-medium"
+          )}
+          riceIngredient={
+            settings.includeRiceInBudget
+              ? state.ingredients.find((item) => item.slug === "beras-medium")
+              : undefined
+          }
+          totalWeeklyPortions={state.mealPlan?.totalWeeklyPortions ?? 0}
+          pantryItems={state.pantry.items}
+          onSave={savePantry}
+          onClose={() => setPantryOpen(false)}
         />
       )}
 

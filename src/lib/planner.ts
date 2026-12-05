@@ -14,6 +14,7 @@ export interface IngredientDTO {
   isVerifiedPrice: boolean;
   isShrimpMeat: boolean;
   isShrimpDerivative: boolean;
+  isStaple: boolean;
   notes: string | null;
   updatedAt: string;
 }
@@ -79,27 +80,6 @@ export interface PlannerSettingDTO {
   mainMealsOnly: boolean;
   locationLabel: string;
   preferredStore: string;
-}
-
-export interface ShoppingItemDTO {
-  ingredientId: number;
-  slug: string;
-  name: string;
-  category: string;
-  unit: string;
-  totalQuantityNeeded: number;
-  packSize: number;
-  packLabel: string;
-  packsToBuy: number;
-  unitPriceIdr: number;
-  estimatedTotalIdr: number;
-  proportionCostIdr: number;
-  priceSourceName: string;
-  priceSourceUrl: string | null;
-  isVerifiedPrice: boolean;
-  isShrimpDerivative: boolean;
-  usedInRecipes: string[];
-  checked: boolean;
 }
 
 export function dailyBudgetIdr(
@@ -303,124 +283,5 @@ export function calculateRecipeCost(
     proportionalCost: Math.round(proportionalCost),
     perServingCost:
       targetServings > 0 ? Math.round(proportionalCost / targetServings) : 0,
-  };
-}
-
-export function buildShoppingList(
-  blocks: Array<{
-    servingsCount: number;
-    recipe: {
-      title: string;
-      baseServings: number;
-      ingredients: RecipeIngredientDTO[];
-    };
-  }>,
-  checkedMap: Map<number, boolean>,
-  riceIngredient?: IngredientDTO,
-  totalWeeklyPortions = 28
-): {
-  items: ShoppingItemDTO[];
-  totalPackCostIdr: number;
-  totalProportionalCostIdr: number;
-} {
-  const map = new Map<
-    number,
-    {
-      ingredient: IngredientDTO;
-      totalQuantityNeeded: number;
-      usedInRecipes: Set<string>;
-    }
-  >();
-
-  for (const block of blocks) {
-    const ratio =
-      block.recipe.baseServings > 0
-        ? block.servingsCount / block.recipe.baseServings
-        : 1;
-
-    for (const ri of block.recipe.ingredients) {
-      const qty = ri.quantity * ratio;
-      const existing = map.get(ri.ingredient.id);
-      if (existing) {
-        existing.totalQuantityNeeded += qty;
-        existing.usedInRecipes.add(block.recipe.title);
-      } else {
-        map.set(ri.ingredient.id, {
-          ingredient: ri.ingredient,
-          totalQuantityNeeded: qty,
-          usedInRecipes: new Set([block.recipe.title]),
-        });
-      }
-    }
-  }
-
-  if (riceIngredient && totalWeeklyPortions > 0) {
-    const riceGrams = totalWeeklyPortions * 125;
-    map.set(riceIngredient.id, {
-      ingredient: riceIngredient,
-      totalQuantityNeeded: riceGrams,
-      usedInRecipes: new Set([`Nasi putih (${totalWeeklyPortions} porsi)`]),
-    });
-  }
-
-  const items: ShoppingItemDTO[] = [];
-  let totalPackCostIdr = 0;
-  let totalProportionalCostIdr = 0;
-
-  for (const entry of map.values()) {
-    const { ingredient, totalQuantityNeeded, usedInRecipes } = entry;
-    const packsToBuy =
-      ingredient.packSize > 0
-        ? Math.ceil(totalQuantityNeeded / ingredient.packSize)
-        : 1;
-    const estimatedTotalIdr = packsToBuy * ingredient.priceIdr;
-    const proportionCostIdr =
-      ingredient.packSize > 0
-        ? Math.round((totalQuantityNeeded / ingredient.packSize) * ingredient.priceIdr)
-        : ingredient.priceIdr;
-
-    totalPackCostIdr += estimatedTotalIdr;
-    totalProportionalCostIdr += proportionCostIdr;
-
-    items.push({
-      ingredientId: ingredient.id,
-      slug: ingredient.slug,
-      name: ingredient.name,
-      category: ingredient.category,
-      unit: ingredient.unit,
-      totalQuantityNeeded: Math.round(totalQuantityNeeded * 10) / 10,
-      packSize: ingredient.packSize,
-      packLabel: ingredient.packLabel,
-      packsToBuy,
-      unitPriceIdr: ingredient.priceIdr,
-      estimatedTotalIdr,
-      proportionCostIdr,
-      priceSourceName: ingredient.priceSourceName,
-      priceSourceUrl: ingredient.priceSourceUrl,
-      isVerifiedPrice: ingredient.isVerifiedPrice,
-      isShrimpDerivative: ingredient.isShrimpDerivative,
-      usedInRecipes: Array.from(usedInRecipes),
-      checked: checkedMap.get(ingredient.id) ?? false,
-    });
-  }
-
-  const categoryOrder: Record<string, number> = {
-    Protein: 1,
-    "Sayur & Pelengkap": 2,
-    "Bumbu & Rempah": 3,
-    Sembako: 4,
-  };
-
-  items.sort((a, b) => {
-    const catDiff =
-      (categoryOrder[a.category] ?? 9) - (categoryOrder[b.category] ?? 9);
-    if (catDiff !== 0) return catDiff;
-    return a.name.localeCompare(b.name, "id");
-  });
-
-  return {
-    items,
-    totalPackCostIdr,
-    totalProportionalCostIdr,
   };
 }

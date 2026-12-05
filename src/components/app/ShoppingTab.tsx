@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import {
   Check,
+  ChefHat,
   Copy,
+  PackageCheck,
   RotateCcw,
   ShoppingBasket,
   Wallet,
@@ -10,8 +13,16 @@ import {
 import type { AppStateDTO } from "@/lib/app-types";
 import type { PlannerSettingDTO } from "@/lib/planner";
 import { weeklyBudgetEquivalentIdr } from "@/lib/planner";
-import { buildMenuShopping } from "@/lib/menu-shopping";
+import type { WeeklyShoppingLine } from "@/lib/weekly-shopping";
 import { usePrefs } from "@/lib/prefs";
+
+const SECTION_LABEL: Record<string, { id: string; en: string; essential?: boolean }> = {
+  essential: { id: "Bahan essential", en: "Essentials", essential: true },
+  protein: { id: "Protein", en: "Protein" },
+  sayur: { id: "Sayur & Pelengkap", en: "Vegetables & sides" },
+  bumbu: { id: "Bumbu & Rempah", en: "Spices & aromatics" },
+  sembako: { id: "Sembako", en: "Pantry staples" },
+};
 
 export default function ShoppingTab({
   state,
@@ -20,6 +31,8 @@ export default function ShoppingTab({
   onToggle,
   onReset,
   onCopy,
+  onOpenPantry,
+  onComplete,
 }: {
   state: AppStateDTO;
   settings: PlannerSettingDTO;
@@ -27,28 +40,19 @@ export default function ShoppingTab({
   onToggle: (ingredientId: number, checked: boolean) => void;
   onReset: () => void;
   onCopy: () => void;
+  onOpenPantry: () => void;
+  onComplete: () => Promise<boolean>;
 }) {
   const { L, lang, money, moneyFull } = usePrefs();
-  const checkedMap = new Map(
-    state.shopping.items.map((item) => [item.ingredientId, item.checked])
-  );
-  const rice = settings.includeRiceInBudget
-    ? state.ingredients.find((i) => i.slug === "beras-medium")
-    : undefined;
-  const { sections } = buildMenuShopping(
-    state.mealPlan?.blocks ?? [],
-    checkedMap,
-    rice,
-    state.mealPlan?.totalWeeklyPortions ?? 0,
-    lang
-  );
+  const [view, setView] = useState<"category" | "menu">("category");
+  const [confirming, setConfirming] = useState(false);
+  const [completing, setCompleting] = useState(false);
+
+  const sections = state.shopping.sections;
+  const allLines = sections.flatMap((section) => section.lines);
+  const checkedLines = allLines.filter((line) => line.checked);
   const totalIdr = state.shopping.totalPackCostIdr;
   const minimumSpend = state.shopping.minimumSpendIdr;
-  const allLines = sections.flatMap((section) => section.lines);
-  const uniqueIds = new Set(allLines.map((line) => line.ingredientId));
-  const checkedCount = new Set(
-    allLines.filter((line) => line.checked).map((line) => line.ingredientId)
-  ).size;
   const budget = weeklyBudgetEquivalentIdr(settings);
   const budgetPct = Math.min(
     100,
@@ -57,19 +61,128 @@ export default function ShoppingTab({
   const isOverBudget = totalIdr > budget;
   const isBelowMinimum = minimumSpend > 0 && budget < minimumSpend;
   const portions = state.mealPlan?.totalWeeklyPortions ?? 0;
+  const hasPantry = state.pantry.items.length > 0;
+  const pantryStale =
+    Boolean(hasPantry) &&
+    Boolean(state.mealPlan) &&
+    Boolean(state.pantry.updatedAt) &&
+    (state.mealPlan?.updatedAt ?? "") > (state.pantry.updatedAt ?? "");
+
+  useEffect(() => {
+    if (!state.mealPlan) return;
+    const shouldAsk = !hasPantry || pantryStale;
+    if (!shouldAsk) return;
+    const key = `wc-pantry-ask-${state.user.id}-${state.mealPlan.id}-${state.mealPlan.updatedAt}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // ignore storage failures; still ask
+    }
+    onOpenPantry();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.mealPlan?.id, state.mealPlan?.updatedAt, hasPantry, pantryStale]);
+
+  const menuSections = useMemo(() => {
+    const groups = new Map<string, WeeklyShoppingLine[]>();
+    const essential: WeeklyShoppingLine[] = [];
+    for (const line of allLines) {
+      if (line.isStaple || line.isRice) {
+        essential.push(line);
+        continue;
+      }
+      const key = line.usedInRecipes[0] ?? L("Lainnya", "Other");
+      const list = groups.get(key) ?? [];
+      list.push(line);
+      groups.set(key, list);
+    }
+    const result = [
+      {
+        key: "essential",
+        lines: essential.sort((a, b) => a.name.localeCompare(b.name, "id")),
+        totalIdr: essential.reduce((sum, line) => sum + line.estimatedTotalIdr, 0),
+      },
+      ...Array.from(groups.entries()).map(([title, lines]) => ({
+        key: `menu-${title}`,
+        title,
+        lines: lines.sort((a, b) => a.name.localeCompare(b.name, "id")),
+        totalIdr: lines.reduce((sum, line) => sum + line.estimatedTotalIdr, 0),
+      })),
+    ];
+    return result.filter((section) => section.lines.length > 0);
+  }, [allLines, L]);
+
+  const visibleSections =
+    view === "category"
+      ? sections.map((section) => ({ ...section, title: undefined }))
+      : menuSections;
+
+  function renderLine(line: WeeklyShoppingLine) {
+    const menuHint =
+      !line.isStaple && !line.isRice && line.usedInRecipes.length > 0
+        ? line.usedInRecipes.slice(0, 2).join(" · ") +
+          (line.usedInRecipes.length > 2
+            ? ` +${line.usedInRecipes.length - 2}`
+            : "")
+        : L("Stok dapur mingguan", "Weekly kitchen stock");
+    return (
+      <li key={`${line.ingredientId}-${line.usedInRecipes[0] ?? "x"}`} className="flex gap-3 py-3">
+        <button
+          type="button"
+          onClick={() => onToggle(line.ingredientId, !line.checked)}
+          aria-pressed={line.checked}
+          aria-label={
+            line.checked
+              ? L(`Batalkan centang ${line.name}`, `Uncheck ${line.name}`)
+              : L(`Centang ${line.name}`, `Check ${line.name}`)
+          }
+          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition ${
+            line.checked
+              ? "border-leaf bg-leaf text-white"
+              : "border-stone-200 bg-white text-transparent hover:border-leaf-300"
+          }`}
+        >
+          <Check className="h-3.5 w-3.5" strokeWidth={3} />
+        </button>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <p
+              className={`text-sm font-bold ${
+                line.checked ? "text-stone-400 line-through" : "text-ink"
+              }`}
+            >
+              {line.name}
+            </p>
+            <p className="shrink-0 text-xs font-extrabold text-ink">
+              {money(line.estimatedTotalIdr)}
+            </p>
+          </div>
+          <p className="mt-0.5 text-[11px] font-medium text-stone-500">
+            {L(
+              `Beli ${line.packsToBuy}× ${line.packLabel} · butuh ${line.quantityNeeded} ${line.unit}`,
+              `Buy ${line.packsToBuy}× ${line.packLabel} · need ${line.quantityNeeded} ${line.unit}`
+            )}
+          </p>
+          <p className="mt-0.5 line-clamp-1 text-[10px] text-stone-400">
+            {menuHint}
+          </p>
+        </div>
+      </li>
+    );
+  }
 
   return (
-    <div className="animate-fade-up px-5 pb-6 pt-6">
+    <div className="animate-fade-up px-5 pb-28 pt-6">
       <p className="text-[11px] font-bold uppercase tracking-widest text-brand">
-        {L("Daftar belanja", "Shopping list")}
+        {L("Belanja mingguan", "Weekly groceries")}
       </p>
       <h1 className="mt-1 text-[26px] font-extrabold leading-tight tracking-tight text-ink">
-        {L("Belanja per menu", "Groceries per menu")}
+        {L("Satu daftar untuk seminggu", "One list for the week")}
       </h1>
       <p className="mt-0.5 text-sm font-medium text-stone-500">
         {L(
-          `${checkedCount}/${uniqueIds.size} bahan sudah dibeli`,
-          `${checkedCount}/${uniqueIds.size} items bought`
+          `${checkedLines.length}/${allLines.length} bahan sudah dibeli · dihitung sekali`,
+          `${checkedLines.length}/${allLines.length} items bought · counted once`
         )}
       </p>
 
@@ -81,10 +194,13 @@ export default function ShoppingTab({
             </p>
             <p className="text-[10px] font-semibold text-stone-400">
               {L(
-                "Bahan sama dihitung sekali",
-                "Same ingredient counted once"
+                `Essential ${money(state.shopping.essentialTotalIdr)} · bahan menu ${money(
+                  state.shopping.recipeTotalIdr
+                )}`,
+                `Essentials ${money(state.shopping.essentialTotalIdr)} · menu items ${money(
+                  state.shopping.recipeTotalIdr
+                )}`
               )}
-              {settings.includeRiceInBudget ? "" : L(" · tanpa beras", " · rice excluded")}
             </p>
             <p
               className={`mt-1 text-2xl font-extrabold tracking-tight ${
@@ -97,7 +213,7 @@ export default function ShoppingTab({
           <div className="text-right">
             <p className="flex items-center justify-end gap-1 text-[11px] font-bold uppercase tracking-wide text-stone-400">
               <Wallet className="h-3.5 w-3.5" />
-              {L("Budget", "Budget")}
+              Budget
             </p>
             <p className="mt-1 text-sm font-extrabold text-ink">
               {money(settings.weeklyBudgetIdr)}
@@ -183,6 +299,81 @@ export default function ShoppingTab({
         </button>
       </div>
 
+      <button
+        type="button"
+        onClick={onOpenPantry}
+        className="mt-3 flex w-full items-start gap-3 rounded-2xl bg-white p-4 text-left shadow-soft ring-1 ring-stone-100 transition hover:bg-stone-50"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand">
+          <ChefHat className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-extrabold text-ink">
+            {hasPantry
+              ? L("Cek ulang stok dapur", "Re-check your kitchen")
+              : L("Cek stok dapur dulu", "Check your kitchen first")}
+          </span>
+          <span className="mt-0.5 block text-[11px] leading-relaxed text-stone-500">
+            {hasPantry
+              ? L(
+                  `${state.pantry.items.filter((item) => item.status === "HAVE").length} bahan tercatat masih ada. Perbarui agar daftar belanja makin akurat.`,
+                  `${state.pantry.items.filter((item) => item.status === "HAVE").length} items recorded at home. Update so the list stays accurate.`
+                )
+              : L(
+                  "Beri tahu bahan yang masih ada di rumah. Essential ditanya dulu, lalu bahan menu minggu ini.",
+                  "Tell us what you already have at home. Essentials come first, then this week's menu items."
+                )}
+          </span>
+        </span>
+      </button>
+
+      {pantryStale && (
+        <div className="mt-3 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-100">
+          <p className="text-xs font-extrabold text-amber-900">
+            {L("Menu sudah berubah", "The menu has changed")}
+          </p>
+          <p className="mt-1 text-[11px] leading-relaxed text-amber-900/80">
+            {L(
+              "Masih ada bahan dari belanja sebelumnya? Cek ulang sebentar supaya bahan yang sudah di rumah tidak ikut dibeli lagi.",
+              "Still have ingredients from your last shop? Re-check quickly so groceries at home aren't bought twice."
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={onOpenPantry}
+            className="mt-2.5 rounded-xl bg-amber-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-amber-700"
+          >
+            {L("Perbarui stok dapur", "Update kitchen stock")}
+          </button>
+        </div>
+      )}
+
+      {checkedLines.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          disabled={busy}
+          className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3.5 text-left text-white shadow-soft transition hover:bg-stone-800 disabled:opacity-60"
+        >
+          <span className="flex items-center gap-2">
+            <PackageCheck className="h-4 w-4" />
+            <span className="text-xs font-extrabold">
+              {L("Selesaikan belanja", "Finish shopping")}
+            </span>
+          </span>
+          <span className="text-[11px] font-bold text-white/80">
+            {L(
+              `${checkedLines.length} bahan · ${moneyFull(
+                checkedLines.reduce((sum, line) => sum + line.estimatedTotalIdr, 0)
+              )}`,
+              `${checkedLines.length} items · ${moneyFull(
+                checkedLines.reduce((sum, line) => sum + line.estimatedTotalIdr, 0)
+              )}`
+            )}
+          </span>
+        </button>
+      )}
+
       {sections.length === 0 ? (
         <div className="mt-5 rounded-[1.5rem] border border-dashed border-stone-300 bg-white/60 p-6 text-center">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-leaf-50 text-leaf-600">
@@ -199,98 +390,163 @@ export default function ShoppingTab({
           </p>
         </div>
       ) : (
-        <div className="mt-5 space-y-3">
-          {sections.map((section) => (
-            <section
-              key={section.key}
-              className="overflow-hidden rounded-[1.5rem] bg-white shadow-soft ring-1 ring-stone-100"
-            >
-              <div className="flex items-start justify-between gap-3 border-b border-stone-100 px-4 py-3">
-                <div className="min-w-0">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wide text-brand">
-                    {section.label}
-                  </p>
-                  <h2 className="mt-0.5 line-clamp-2 text-sm font-extrabold leading-snug text-ink">
-                    {section.title}
-                  </h2>
-                  <p className="mt-0.5 text-[10px] font-semibold text-stone-400">
-                    {L(
-                      `${section.servingsCount} porsi`,
-                      `${section.servingsCount} servings`
-                    )}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-[10px] font-bold text-stone-600">
-                  ±{money(section.totalIdr)}
-                </span>
-              </div>
-              <ul className="divide-y divide-stone-100 px-4">
-                {section.lines.map((line) => (
-                  <li
-                    key={`${section.key}-${line.ingredientId}`}
-                    className="flex gap-3 py-3"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onToggle(line.ingredientId, !line.checked)
-                      }
-                      aria-pressed={line.checked}
-                      aria-label={
-                        line.checked
-                          ? L(
-                              `Batalkan centang ${line.name}`,
-                              `Uncheck ${line.name}`
-                            )
-                          : L(`Centang ${line.name}`, `Check ${line.name}`)
-                      }
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition ${
-                        line.checked
-                          ? "border-leaf bg-leaf text-white"
-                          : "border-stone-200 bg-white text-transparent hover:border-leaf-300"
-                      }`}
-                    >
-                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                    </button>
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className={`text-sm font-bold ${
-                          line.checked
-                            ? "text-stone-400 line-through"
-                            : "text-ink"
-                        }`}
-                      >
-                        {line.name}
+        <div className="mt-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-stone-400">
+              {L("Urutkan", "Sort by")}
+            </p>
+            <div className="flex rounded-full bg-stone-100 p-0.5">
+              <button
+                type="button"
+                onClick={() => setView("category")}
+                className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${
+                  view === "category"
+                    ? "bg-white text-ink shadow-sm"
+                    : "text-stone-500"
+                }`}
+              >
+                {L("Kategori", "Category")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("menu")}
+                className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${
+                  view === "menu" ? "bg-white text-ink shadow-sm" : "text-stone-500"
+                }`}
+              >
+                {L("Menu", "Menu")}
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-3 space-y-3">
+            {visibleSections.map((section) => {
+              const meta = SECTION_LABEL[section.key];
+              const title =
+                view === "menu" && "title" in section && section.title
+                  ? section.title
+                  : meta
+                  ? L(meta.id, meta.en)
+                  : L("Menu", "Menu");
+              return (
+                <section
+                  key={section.key}
+                  className="overflow-hidden rounded-[1.5rem] bg-white shadow-soft ring-1 ring-stone-100"
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-stone-100 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-extrabold uppercase tracking-wide text-brand">
+                        {view === "menu" && "title" in section && section.title
+                          ? L("Menu", "Menu")
+                          : meta?.essential
+                          ? L("Beli 1× per minggu", "Once a week")
+                          : L("Bahan masakan", "Recipe items")}
                       </p>
-                      <p className="mt-0.5 text-[11px] font-medium text-stone-500">
-                        {L(
-                          `Beli ${line.packsToBuy}× (${line.packLabel})`,
-                          `Buy ${line.packsToBuy}× (${line.packLabel})`
-                        )}
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-stone-400">
-                        {L(
-                          `Butuh ${line.quantity} ${line.unit}`,
-                          `Need ${line.quantity} ${line.unit}`
-                        )}
-                      </p>
+                      <h2 className="mt-0.5 line-clamp-2 text-sm font-extrabold leading-snug text-ink">
+                        {title}
+                      </h2>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <p className="text-xs font-extrabold text-ink">
-                        {money(line.estimatedTotalIdr)}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-          <p className="px-1 text-center text-[10px] leading-relaxed text-stone-400">
+                    <span className="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-[10px] font-bold text-stone-600">
+                      ±{money(section.totalIdr)}
+                    </span>
+                  </div>
+                  <ul className="divide-y divide-stone-100 px-4">
+                    {section.lines.map(renderLine)}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+
+          <p className="mt-3 px-1 text-center text-[10px] leading-relaxed text-stone-400">
             {L(
-              "Dihitung per menu, jadi bahan yang sama bisa muncul di menu berbeda. Centang berlaku untuk bahan tersebut di semua menu.",
-              "Counted per menu, so the same ingredient can appear under different menus. Checking applies to that ingredient across all menus."
+              "Semua menu digabung: bahan yang sama dihitung sekali. Centang berlaku untuk bahan tersebut di seluruh menu.",
+              "All menus combined: the same ingredient is counted once. Checking applies to that ingredient across every menu."
             )}
           </p>
+        </div>
+      )}
+
+      {state.shopping.haveLines.length > 0 && (
+        <div className="mt-4 rounded-[1.5rem] bg-white p-4 shadow-soft ring-1 ring-stone-100">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-extrabold uppercase tracking-wide text-stone-400">
+              {L(
+                `Sudah ada di dapur (${state.shopping.haveLines.length})`,
+                `Already at home (${state.shopping.haveLines.length})`
+              )}
+            </p>
+            <button
+              type="button"
+              onClick={onOpenPantry}
+              className="text-[10px] font-bold text-brand"
+            >
+              {L("Ubah", "Change")}
+            </button>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {state.shopping.haveLines.map((line) => (
+              <span
+                key={line.ingredientId}
+                className="rounded-full bg-stone-100 px-2.5 py-1 text-[10px] font-semibold text-stone-600"
+              >
+                {line.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {confirming && (
+        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/45 p-5 backdrop-blur-sm">
+          <div className="animate-fade-up w-full max-w-sm rounded-[1.75rem] bg-cream p-5 shadow-hero ring-1 ring-stone-200">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-leaf-50 text-leaf-600 ring-1 ring-leaf-100">
+              <PackageCheck className="h-5 w-5" />
+            </span>
+            <h3 className="mt-3 text-lg font-extrabold tracking-tight text-ink">
+              {L("Selesaikan belanja?", "Finish shopping?")}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-stone-500">
+              {L(
+                `${checkedLines.length} bahan (${moneyFull(
+                  checkedLines.reduce(
+                    (sum, line) => sum + line.estimatedTotalIdr,
+                    0
+                  )
+                )}) dicatat sebagai sudah dibeli dan ditandai tersedia di dapur. Saat menu berubah, kami akan tanya lagi apakah stoknya masih ada.`,
+                `${checkedLines.length} items (${moneyFull(
+                  checkedLines.reduce(
+                    (sum, line) => sum + line.estimatedTotalIdr,
+                    0
+                  )
+                )}) are recorded as bought and marked available at home. When the menu changes, we'll ask whether they're still around.`
+              )}
+            </p>
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirming(false)}
+                disabled={completing}
+                className="flex-1 rounded-xl bg-stone-100 py-3 text-xs font-bold text-stone-600 transition hover:bg-stone-200 disabled:opacity-50"
+              >
+                {L("Batal", "Cancel")}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  setCompleting(true);
+                  await onComplete();
+                  setCompleting(false);
+                  setConfirming(false);
+                }}
+                disabled={completing || busy}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-leaf py-3 text-xs font-bold text-white transition hover:bg-leaf-600 disabled:opacity-50"
+              >
+                <Check className="h-3.5 w-3.5" />
+                {L("Ya, selesai", "Yes, finish")}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

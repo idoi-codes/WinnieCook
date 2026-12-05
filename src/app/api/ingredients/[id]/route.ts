@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { getAppState } from "@/lib/server-data";
+import { getAppState, invalidateCatalogCache } from "@/lib/server-data";
 
 export async function PATCH(
   req: NextRequest,
@@ -65,6 +65,7 @@ export async function PATCH(
       where: { id: ingredientId },
       data: updateData,
     });
+    invalidateCatalogCache("all");
 
     return NextResponse.json(await getAppState(user.id));
   } catch (err) {
