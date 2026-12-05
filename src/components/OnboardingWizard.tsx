@@ -93,6 +93,9 @@ export default function OnboardingWizard({
   const [hasFridge, setHasFridge] = useState(
     initialSettings ? !initialSettings.noFridgeMode : true
   );
+  const [mainMealsOnly, setMainMealsOnly] = useState(
+    initialSettings?.mainMealsOnly ?? true
+  );
   const [tools, setTools] = useState<string[]>(
     initialSettings?.kitchenTools?.length
       ? initialSettings.kitchenTools
@@ -189,6 +192,7 @@ export default function OnboardingWizard({
           dislikedIngredients: disliked,
           avoidAllergens: allergens,
           noFridgeMode: !hasFridge,
+          mainMealsOnly,
           onboardingDone: true,
           lang,
           regenerate: true,
@@ -442,6 +446,50 @@ export default function OnboardingWizard({
                     "Pick every tool you own. Menus that need other tools are skipped automatically."
                   )}
                 </p>
+
+                <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-stone-400">
+                  {L("Jenis menu", "Menu type")}
+                </p>
+                <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                  {[
+                    {
+                      value: true,
+                      emoji: "🍛",
+                      title: "Makan besar",
+                      desc: "Hanya lauk berprotein, tanpa camilan atau sayur",
+                    },
+                    {
+                      value: false,
+                      emoji: "🥟",
+                      title: "Bebas",
+                      desc: "Camilan & sayur boleh ikut jadi menu",
+                    },
+                  ].map((option) => {
+                    const active = mainMealsOnly === option.value;
+                    return (
+                      <button
+                        key={option.title}
+                        type="button"
+                        onClick={() => setMainMealsOnly(option.value)}
+                        aria-pressed={active}
+                        className={`rounded-2xl border px-3.5 py-3.5 text-left transition active:scale-[0.98] ${
+                          active
+                            ? "border-brand bg-brand-50 ring-1 ring-brand-200"
+                            : "border-stone-200 bg-white hover:border-stone-300"
+                        }`}
+                      >
+                        <span className="text-xl">{option.emoji}</span>
+                        <span className="mt-1.5 flex items-center gap-1.5 text-sm font-extrabold text-ink">
+                          {T(option.title)}
+                          {active && <Check className="h-4 w-4 text-brand" />}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] font-medium leading-snug text-stone-500">
+                          {T(option.desc)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
                 <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-stone-400">
                   {L("Kulkas di dapur", "Fridge in the kitchen")}

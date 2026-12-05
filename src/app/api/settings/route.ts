@@ -126,6 +126,9 @@ export async function PATCH(req: NextRequest) {
     if (typeof body.noFridgeMode === "boolean") {
       data.noFridgeMode = body.noFridgeMode;
     }
+    if (typeof body.mainMealsOnly === "boolean") {
+      data.mainMealsOnly = body.mainMealsOnly;
+    }
     if (typeof body.onboardingDone === "boolean") {
       data.onboardingDone = body.onboardingDone;
     }
@@ -157,6 +160,7 @@ export async function PATCH(req: NextRequest) {
       "avoidAllergensJson",
       "halalPreference",
       "noFridgeMode",
+      "mainMealsOnly",
       "onboardingDone",
     ];
     const planAffecting = planAffectingKeys.some((key) => key in data);

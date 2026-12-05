@@ -134,10 +134,18 @@ export default function RecipesTab({
                   <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-extrabold text-stone-600 backdrop-blur">
                     {recipe.proteinType}
                   </span>
-                  {blockedReason && (
-                    <span className="absolute right-2 top-2 rounded-full bg-rose-500/90 px-2 py-0.5 text-[9px] font-bold text-white">
-                      {L("Tidak sesuai", "Not matching")}
+                  {recipe.mealType !== "MAIN" ? (
+                    <span className="absolute right-2 top-2 rounded-full bg-stone-900/80 px-2 py-0.5 text-[9px] font-bold text-white">
+                      {recipe.mealType === "SNACK"
+                        ? L("Camilan", "Snack")
+                        : L("Sayur", "Side")}
                     </span>
+                  ) : (
+                    blockedReason && (
+                      <span className="absolute right-2 top-2 rounded-full bg-rose-500/90 px-2 py-0.5 text-[9px] font-bold text-white">
+                        {L("Tidak sesuai", "Not matching")}
+                      </span>
+                    )
                   )}
                 </div>
                 <div className="p-2.5">

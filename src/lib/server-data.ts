@@ -139,8 +139,13 @@ function pickEligibleRecipes(
   mappedRecipes: RecipeDTO[],
   setting: PlannerSettingDTO
 ): RecipeDTO[] {
+  const mainPool = setting.mainMealsOnly
+    ? mappedRecipes.filter((r) => r.mealType === "MAIN")
+    : mappedRecipes;
+  const pool = mainPool.length > 0 ? mainPool : mappedRecipes;
+
   const pickPool = (candidate: PlannerSettingDTO) =>
-    mappedRecipes
+    pool
       .filter(
         (r) =>
           candidate.countryScope === "Terbuka" || r.cuisine === "Indonesia"
@@ -163,17 +168,17 @@ function pickEligibleRecipes(
     });
   }
   if (eligible.length === 0 && setting.halalPreference === "Non-halal") {
-    eligible = mappedRecipes.filter((r) => r.isNonHalal);
+    eligible = pool.filter((r) => r.isNonHalal);
   }
   if (eligible.length === 0) {
     const halalOk = (r: RecipeDTO) =>
       setting.halalPreference !== "Halal" || !r.isNonHalal;
-    eligible = mappedRecipes.filter(
+    eligible = pool.filter(
       (r) => halalOk(r) && r.eatingStyles.includes(setting.eatingPreference)
     );
   }
   if (eligible.length === 0) {
-    eligible = mappedRecipes.filter(
+    eligible = pool.filter(
       (r) => setting.halalPreference !== "Halal" || !r.isNonHalal
     );
   }
@@ -205,6 +210,7 @@ export async function generatePlanForUser(userId: number) {
     avoidAllergens: safeJsonArray(rawSetting.avoidAllergensJson),
     halalPreference: rawSetting.halalPreference,
     noFridgeMode: rawSetting.noFridgeMode,
+    mainMealsOnly: rawSetting.mainMealsOnly,
     locationLabel: rawSetting.locationLabel,
     preferredStore: rawSetting.preferredStore,
   };
@@ -234,6 +240,7 @@ export async function generatePlanForUser(userId: number) {
       cuisine: r.cuisine,
       isPublished: r.isPublished,
       proteinType: r.proteinType,
+      mealType: r.mealType,
       baseServings: r.baseServings,
       prepMinutes: r.prepMinutes,
       cookMinutes: r.cookMinutes,
@@ -371,19 +378,14 @@ export async function generatePlanForUser(userId: number) {
         result.push(affordable[0]);
         continue;
       }
-      // Tidak ada kandidat yang muat budget: pilih acak di antara yang termurah
-      // supaya "acak menu" tetap menghasilkan variasi walau budget ketat.
+      // Tidak ada kandidat yang muat budget: pilih yang termurah (acak hanya
+      // di antara harga yang sama) agar kelebihan budget sekecil mungkin.
       const scored = candidates
         .map((r) => ({ r, cost: packCostOf([...result, r]) }))
         .sort((a, b) => a.cost - b.cost);
       const cheapest = scored[0].cost;
-      const maxExtra = Math.max(8000, Math.round(cheapest * 0.1));
-      const shortlist = scored
-        .filter((entry) => entry.cost <= cheapest + maxExtra)
-        .slice(0, 5);
-      result.push(
-        shortlist[Math.floor(Math.random() * shortlist.length)].r
-      );
+      const tied = scored.filter((entry) => entry.cost === cheapest).slice(0, 5);
+      result.push(tied[Math.floor(Math.random() * tied.length)].r);
     }
     return result;
   };
@@ -557,6 +559,7 @@ export async function getAppState(userId: number) {
         avoidAllergens: safeJsonArray(rawSetting.avoidAllergensJson),
         halalPreference: rawSetting.halalPreference,
         noFridgeMode: rawSetting.noFridgeMode,
+        mainMealsOnly: rawSetting.mainMealsOnly,
         locationLabel: rawSetting.locationLabel,
         preferredStore: rawSetting.preferredStore,
       }
@@ -626,6 +629,7 @@ export async function getAppState(userId: number) {
       cuisine: r.cuisine,
       isPublished: r.isPublished,
       proteinType: r.proteinType,
+      mealType: r.mealType,
       baseServings: r.baseServings,
       prepMinutes: r.prepMinutes,
       cookMinutes: r.cookMinutes,

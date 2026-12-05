@@ -1779,10 +1779,32 @@ async function main() {
     ...extraRecipes.map(withRecipeDefaults),
   ];
 
+  const SNACK_TITLE_RE =
+    /\b(cilok|cilung|cimol|cireng|cilor|cibay|maklor|batagor|siomay|somay|risol|risoles|pastel|bakwan|perkedel|mendoan|kroket|lumpia|martabak|terang bulan|pempek|tekwan|otak-otak|dimsum|dim sum|nugget|bola-bola|bola bola|tahu isi|telur gulung|embes|roti goreng|roti john|seblak|combro|misro|surabi|serabi|stick tempe|kue|donat|puding|keripik)\b/;
+  const FULL_VEG_MEALS = [
+    "chickpea fajitas",
+    "kumpir",
+    "ribollita",
+    "vietnamese-style veggie hotpot",
+    "yaki udon",
+  ];
+  const classifyMealType = (title: string, proteinType: string) => {
+    const t = title.toLowerCase();
+    if (SNACK_TITLE_RE.test(t)) return "SNACK";
+    if (
+      proteinType === "Sayur" &&
+      !FULL_VEG_MEALS.some((meal) => t.includes(meal))
+    ) {
+      return "SIDE";
+    }
+    return "MAIN";
+  };
+
   const recipeMap = new Map<string, number>();
   for (const r of recipesData) {
     const cuisine = "cuisine" in r ? r.cuisine : "Indonesia";
     const sourceInspiration = sourceBySlug[r.slug] ?? r.sourceInspiration;
+    const mealType = classifyMealType(r.title, r.proteinType);
     const recipe = await prisma.recipe.upsert({
       where: { slug: r.slug },
       update: {
@@ -1792,6 +1814,7 @@ async function main() {
         cuisine,
         isPublished: true,
         proteinType: r.proteinType,
+        mealType,
         baseServings: r.baseServings,
         prepMinutes: r.prepMinutes,
         cookMinutes: r.cookMinutes,
@@ -1816,6 +1839,7 @@ async function main() {
         cuisine,
         isPublished: true,
         proteinType: r.proteinType,
+        mealType,
         baseServings: r.baseServings,
         prepMinutes: r.prepMinutes,
         cookMinutes: r.cookMinutes,

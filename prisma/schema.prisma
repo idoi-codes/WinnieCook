@@ -52,6 +52,7 @@ model PlannerSetting {
   excludeShrimpMeat       Boolean  @default(true)
   allowShrimpDerivatives  Boolean  @default(true)
   noFridgeMode            Boolean  @default(true)
+  mainMealsOnly           Boolean  @default(true)
   locationLabel           String   @default("Condongcatur, Sleman, DIY")
   preferredStore          String   @default("Kedai Sesay 24 Jam (GrabMart)")
   updatedAt               DateTime @updatedAt
@@ -86,6 +87,7 @@ model Recipe {
   cuisine             String             @default("Indonesia")
   isPublished         Boolean            @default(true)
   proteinType         String
+  mealType            String             @default("MAIN")
   baseServings        Int                @default(8)
   prepMinutes         Int
   cookMinutes         Int

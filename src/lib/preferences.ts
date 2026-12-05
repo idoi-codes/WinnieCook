@@ -411,7 +411,7 @@ function getBaseArt(text: string): Omit<RecipeArt, "fallbackImage"> {
   };
 }
 
-export const BRAND_LOGO = "/images/brand/winniecook-logo.jpg";
+export const BRAND_LOGO = "/images/brand/winniecook-logo.png";
 
 export function getRecipeArt(recipe: {
   title: string;

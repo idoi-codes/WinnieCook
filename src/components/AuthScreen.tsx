@@ -9,7 +9,6 @@ import {
   Loader2,
   Lock,
   Smile,
-  Sparkles,
   UserRound,
 } from "lucide-react";
 import { BRAND_LOGO } from "@/lib/preferences";
@@ -107,65 +106,19 @@ export default function AuthScreen() {
       </div>
 
       <div className="w-full max-w-md animate-fade-up">
-        <div className="mb-5 flex items-center justify-center gap-2.5">
-          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-hero ring-1 ring-stone-100">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={BRAND_LOGO}
-              alt="Logo WinnieCook"
-              className="h-full w-full object-contain p-1"
-            />
-          </div>
-          <div>
-            <p className="text-xl font-extrabold tracking-tight text-ink">
-              WinnieCook
-            </p>
-            <p className="text-[11px] font-medium text-stone-500">
-              {L(
-                "Meal planner hemat untuk sehari-hari",
-                "Budget meal planner for every day"
-              )}
-            </p>
-          </div>
+        <div className="mb-6 flex flex-col items-center justify-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={BRAND_LOGO}
+            alt="Logo WinnieCook"
+            className="h-28 w-28 object-contain drop-shadow-sm"
+          />
+          <p className="text-3xl font-extrabold tracking-tight text-ink">
+            WinnieCook
+          </p>
         </div>
 
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 p-6 text-white shadow-hero">
-          <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/10" />
-          <div className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-black/10" />
-          <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" />
-              {L(
-                "Masak 2 hari sekali, hemat waktu & uang",
-                "Cook every 2 days, save time & money"
-              )}
-            </span>
-            <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-tight">
-              {L("Masak hemat,", "Cook on a budget,")}
-              <br />
-              {L("makan tetap enak.", "still eat well.")}
-            </h1>
-            <p className="mt-2 max-w-[19rem] text-sm text-white/85">
-              {L(
-                "Menu mingguan, daftar belanja, dan resep yang disesuaikan dengan selera, alat dapur, dan budget kamu.",
-                "Weekly menus, shopping lists, and recipes tailored to your taste, kitchen tools, and budget."
-              )}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-[11px] font-semibold text-white/90">
-              <span className="rounded-full bg-white/15 px-3 py-1.5">
-                {L("🍱 Porsi fleksibel", "🍱 Flexible servings")}
-              </span>
-              <span className="rounded-full bg-white/15 px-3 py-1.5">
-                {L("🧺 Daftar belanja otomatis", "🧺 Auto shopping list")}
-              </span>
-              <span className="rounded-full bg-white/15 px-3 py-1.5">
-                {L("🥗 Sesuai selera", "🥗 Fits your taste")}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative -mt-4 rounded-[2rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-6">
+        <div className="rounded-[2rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-6">
           <div className="grid grid-cols-2 gap-1 rounded-2xl bg-stone-100 p-1">
             <button
               type="button"

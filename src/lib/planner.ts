@@ -35,6 +35,7 @@ export interface RecipeDTO {
   cuisine: string;
   isPublished: boolean;
   proteinType: string;
+  mealType: string;
   baseServings: number;
   prepMinutes: number;
   cookMinutes: number;
@@ -75,6 +76,7 @@ export interface PlannerSettingDTO {
   avoidAllergens: string[];
   halalPreference: string;
   noFridgeMode: boolean;
+  mainMealsOnly: boolean;
   locationLabel: string;
   preferredStore: string;
 }
@@ -173,6 +175,7 @@ export function isRecipeBlockedReason(
     RecipeDTO,
     | "title"
     | "description"
+    | "mealType"
     | "isNonHalal"
     | "noFridgeSafe"
     | "eatingStyles"
@@ -185,6 +188,12 @@ export function isRecipeBlockedReason(
 ): string | null {
   if (!settings) return null;
   const en = lang === "en";
+
+  if (settings.mainMealsOnly && recipe.mealType !== "MAIN") {
+    return en
+      ? "Snack or side dish, not a main meal"
+      : "Camilan/sayur, bukan makan besar";
+  }
 
   if (settings.halalPreference === "Halal" && recipe.isNonHalal) {
     return en ? "Contains non-halal ingredients" : "Mengandung bahan non-halal";

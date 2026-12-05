@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   Check,
+  ChefHat,
   ChevronRight,
   Globe2,
   Heart,
@@ -221,6 +222,15 @@ export default function ProfileTab({
             `${settings.mealsPerDay}× sehari`,
             `${settings.mealsPerDay}× a day`
           )}
+        />
+        <InfoRow
+          icon={<ChefHat className="h-4 w-4" />}
+          label={L("Jenis menu", "Menu type")}
+          value={
+            settings.mainMealsOnly
+              ? L("Makan besar berprotein", "Protein main meals only")
+              : L("Boleh camilan & sayur", "Snacks & sides allowed")
+          }
         />
         <InfoRow
           icon={<Heart className="h-4 w-4" />}
