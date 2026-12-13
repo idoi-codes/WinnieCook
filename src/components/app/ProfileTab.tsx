@@ -1,15 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   Check,
   ChefHat,
   ChevronRight,
+  ExternalLink,
+  FileText,
   Globe2,
   Heart,
   Languages,
   LogOut,
+  MessageCircle,
   Monitor,
   Moon,
   Pencil,
@@ -27,6 +31,7 @@ import {
 import type { AppStateDTO } from "@/lib/app-types";
 import type { IngredientDTO, PlannerSettingDTO } from "@/lib/planner";
 import { dailyBudgetIdr, weeklyBudgetEquivalentIdr } from "@/lib/planner";
+import { FEEDBACK_IS_FORM, FEEDBACK_URL } from "@/lib/launch";
 import {
   BUDGET_PERIODS,
   allergenLabel,
@@ -151,7 +156,7 @@ export default function ProfileTab({
   }
 
   return (
-    <div className="animate-fade-up px-5 pb-6 pt-6">
+    <div className="animate-fade-up px-5 pb-6 pt-6 lg:mx-auto lg:max-w-4xl lg:px-8 lg:pb-10 lg:pt-9">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-widest text-brand">
@@ -172,7 +177,7 @@ export default function ProfileTab({
         </button>
       </div>
 
-      <div className="profile-hero mt-5 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand via-brand-600 to-brand-700 p-5 text-white shadow-hero">
+      <div className="profile-hero mt-5 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand via-brand-600 to-brand-700 p-5 text-white shadow-hero lg:mt-6 lg:p-6">
         <div className="flex items-center gap-3.5">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-2xl font-extrabold ring-1 ring-white/30">
             {initial}
@@ -540,6 +545,61 @@ export default function ProfileTab({
         </p>
       </div>
 
+      <SectionTitle title={L("Bantuan & masukan", "Help & feedback")} />
+      <div className="divide-y divide-stone-100 overflow-hidden rounded-[1.5rem] bg-white shadow-soft ring-1 ring-stone-100">
+        <a
+          href={FEEDBACK_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-stone-50"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand">
+            <MessageCircle className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-extrabold text-ink">
+              {L("Lapor bug / kirim masukan", "Report a bug / send feedback")}
+            </span>
+            <span className="block text-[10px] font-medium text-stone-400">
+              {FEEDBACK_IS_FORM
+                ? L(
+                    "Buka formulir Google di tab baru",
+                    "Opens a Google Form in a new tab"
+                  )
+                : L(
+                    "Kirim email ke tim WinnieCook",
+                    "Sends an email to the WinnieCook team"
+                  )}
+            </span>
+          </span>
+          <ExternalLink className="h-3.5 w-3.5 shrink-0 text-stone-400" />
+        </a>
+        <Link
+          href="/privacy"
+          className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-stone-50"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-leaf-50 text-leaf-600">
+            <ShieldCheck className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1 text-xs font-extrabold text-ink">
+            {L("Kebijakan Privasi", "Privacy Policy")}
+          </span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-stone-400" />
+        </Link>
+        <Link
+          href="/terms"
+          className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-stone-50"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-stone-50 text-stone-500">
+            <FileText className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1 text-xs font-extrabold text-ink">
+            {L("Syarat & Ketentuan", "Terms of Service")}
+          </span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-stone-400" />
+        </Link>
+      </div>
+
       {isAdmin ? (
         <>
           <SectionTitle title={L("Harga bahan", "Ingredient prices")} />
@@ -557,7 +617,7 @@ export default function ProfileTab({
             />
           </div>
 
-          <div className="mt-3 space-y-2">
+          <div className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-2 lg:space-y-0">
             {filteredIngredients.map((item) => (
               <div
                 key={item.id}

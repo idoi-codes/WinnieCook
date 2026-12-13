@@ -1888,52 +1888,137 @@ async function main() {
     }
   }
 
-  // Akun demo default ("winnie" / "winnie123")
-  const demoUser = await prisma.user.upsert({
-    where: { username: "winnie" },
-    update: {},
-    create: {
-      username: "winnie",
-      displayName: "Winnie & Pasangan",
-      passwordHash: hashPassword("winnie123"),
-    },
-  });
+  // Akun demo hanya untuk pengembangan lokal: SEED_DEMO=1 npm run db:seed
+  if (process.env.SEED_DEMO === "1") {
+    const demoUser = await prisma.user.upsert({
+      where: { username: "winnie" },
+      update: {},
+      create: {
+        username: "winnie",
+        displayName: "Winnie & Pasangan",
+        passwordHash: hashPassword("winnie123"),
+      },
+    });
 
-  await prisma.plannerSetting.upsert({
-    where: { userId: demoUser.id },
-    update: {},
-    create: {
-      userId: demoUser.id,
-      onboardingDone: true,
-      peopleCount: 2,
-      mealsPerDay: 2,
-      batchDays: 2,
-      weeklyBudgetIdr: 350000,
-      eatingPreference: "Meat-based",
-      dietType: "Hemat Anak Kos",
-      countryScope: "Indonesia",
-      kitchenToolsJson: JSON.stringify(["Kompor & Wajan", "Rice Cooker"]),
-      likedIngredientsJson: JSON.stringify(["Ayam", "Telur", "Tempe"]),
-      dislikedIngredientsJson: JSON.stringify(["Udang", "Jengkol", "Pete"]),
-      excludeShrimpMeat: true,
-      allowShrimpDerivatives: true,
-      noFridgeMode: true,
-      locationLabel: "Condongcatur, Sleman, DIY",
-      preferredStore: "Kedai Sesay 24 Jam (GrabMart)",
-    },
-  });
+    await prisma.plannerSetting.upsert({
+      where: { userId: demoUser.id },
+      update: {},
+      create: {
+        userId: demoUser.id,
+        onboardingDone: true,
+        peopleCount: 2,
+        mealsPerDay: 2,
+        batchDays: 2,
+        weeklyBudgetIdr: 350000,
+        eatingPreference: "Meat-based",
+        dietType: "Hemat Anak Kos",
+        countryScope: "Indonesia",
+        kitchenToolsJson: JSON.stringify(["Kompor & Wajan", "Rice Cooker"]),
+        likedIngredientsJson: JSON.stringify(["Ayam", "Telur", "Tempe"]),
+        dislikedIngredientsJson: JSON.stringify(["Udang", "Jengkol", "Pete"]),
+        excludeShrimpMeat: true,
+        allowShrimpDerivatives: true,
+        noFridgeMode: true,
+        locationLabel: "Condongcatur, Sleman, DIY",
+        preferredStore: "Kedai Sesay 24 Jam (GrabMart)",
+      },
+    });
 
-  // Akun admin untuk mengelola menu & harga ("admin" / "admin123")
-  const adminUser = await prisma.user.upsert({
-    where: { username: "admin" },
-    update: { role: "ADMIN" },
-    create: {
-      username: "admin",
-      displayName: "Admin WinnieCook",
-      passwordHash: hashPassword("admin123"),
-      role: "ADMIN",
-    },
-  });
+    const existingPlan = await prisma.mealPlan.findFirst({
+      where: { userId: demoUser.id, isActive: true },
+    });
+    if (!existingPlan) {
+      const plan = await prisma.mealPlan.create({
+        data: {
+          userId: demoUser.id,
+          title: "Rencana Batch Mingguan",
+          isActive: true,
+        },
+      });
+
+      const defaultBlocks = [
+        {
+          blockOrder: 1,
+          label: "Senin – Selasa",
+          daysCount: 2,
+          servingsCount: 8,
+          slug: "ayam-ungkep-bumbu-kuning",
+          notes: "Masak Senin, goreng separuh untuk hari ke-1 & separuh lagi ke hari ke-2.",
+        },
+        {
+          blockOrder: 2,
+          label: "Rabu – Kamis",
+          daysCount: 2,
+          servingsCount: 8,
+          slug: "orek-tempe-kacang-kering",
+          notes: "Masak Rabu, tahan renyah di wadah kedap udara ruang AC.",
+        },
+        {
+          blockOrder: 3,
+          label: "Jumat – Sabtu",
+          daysCount: 2,
+          servingsCount: 8,
+          slug: "telur-balado-kulit-kering",
+          notes: "Masak Jumat, panaskan ulang sambal sampai mendidih tiap makan.",
+        },
+        {
+          blockOrder: 4,
+          label: "Minggu",
+          daysCount: 1,
+          servingsCount: 4,
+          slug: "tongkol-suwir-balado-kering",
+          notes: "Stok 1 hari Minggu (atau ubah jadi 2 hari lanjut Senin).",
+        },
+      ];
+
+      for (const b of defaultBlocks) {
+        const recipeId = recipeMap.get(b.slug);
+        if (!recipeId) continue;
+        await prisma.mealPlanBlock.create({
+          data: {
+            mealPlanId: plan.id,
+            blockOrder: b.blockOrder,
+            label: b.label,
+            daysCount: b.daysCount,
+            servingsCount: b.servingsCount,
+            recipeId,
+            notes: b.notes,
+          },
+        });
+      }
+    }
+  } else {
+    console.log("Akun demo dilewati (set SEED_DEMO=1 untuk membuatnya).");
+  }
+
+  // Akun admin dibuat dari variabel lingkungan, tanpa sandi default.
+  const adminUsername = process.env.SEED_ADMIN_USERNAME;
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  const adminUser =
+    adminUsername && adminPassword
+      ? await prisma.user.upsert({
+          where: { username: adminUsername },
+          update: { role: "ADMIN" },
+          create: {
+            username: adminUsername,
+            displayName: "Admin WinnieCook",
+            passwordHash: hashPassword(adminPassword),
+            role: "ADMIN",
+          },
+        })
+      : null;
+  if (adminUser) {
+    console.log(`Akun admin "${adminUser.username}" siap.`);
+  } else {
+    console.warn(
+      "SEED_ADMIN_USERNAME/SEED_ADMIN_PASSWORD tidak diisi — akun admin tidak dibuat."
+    );
+  }
+
+  if (!adminUser) {
+    console.log("Seed WinnieCook selesai (tanpa admin).");
+    return;
+  }
 
   await prisma.plannerSetting.upsert({
     where: { userId: adminUser.id },
@@ -1963,70 +2048,6 @@ async function main() {
       preferredStore: "Kedai Sesay 24 Jam (GrabMart)",
     },
   });
-
-  const existingPlan = await prisma.mealPlan.findFirst({
-    where: { userId: demoUser.id, isActive: true },
-  });
-  if (!existingPlan) {
-    const plan = await prisma.mealPlan.create({
-      data: {
-        userId: demoUser.id,
-        title: "Rencana Batch Mingguan",
-        isActive: true,
-      },
-    });
-
-    const defaultBlocks = [
-      {
-        blockOrder: 1,
-        label: "Senin – Selasa",
-        daysCount: 2,
-        servingsCount: 8,
-        slug: "ayam-ungkep-bumbu-kuning",
-        notes: "Masak Senin, goreng separuh untuk hari ke-1 & separuh lagi hari ke-2.",
-      },
-      {
-        blockOrder: 2,
-        label: "Rabu – Kamis",
-        daysCount: 2,
-        servingsCount: 8,
-        slug: "orek-tempe-kacang-kering",
-        notes: "Masak Rabu, tahan renyah di wadah kedap udara ruang AC.",
-      },
-      {
-        blockOrder: 3,
-        label: "Jumat – Sabtu",
-        daysCount: 2,
-        servingsCount: 8,
-        slug: "telur-balado-kulit-kering",
-        notes: "Masak Jumat, panaskan ulang sambal sampai mendidih tiap makan.",
-      },
-      {
-        blockOrder: 4,
-        label: "Minggu",
-        daysCount: 1,
-        servingsCount: 4,
-        slug: "tongkol-suwir-balado-kering",
-        notes: "Stok 1 hari Minggu (atau ubah jadi 2 hari lanjut Senin).",
-      },
-    ];
-
-    for (const b of defaultBlocks) {
-      const recipeId = recipeMap.get(b.slug);
-      if (!recipeId) continue;
-      await prisma.mealPlanBlock.create({
-        data: {
-          mealPlanId: plan.id,
-          blockOrder: b.blockOrder,
-          label: b.label,
-          daysCount: b.daysCount,
-          servingsCount: b.servingsCount,
-          recipeId,
-          notes: b.notes,
-        },
-      });
-    }
-  }
 
   console.log("Seed WinnieCook selesai!");
 }

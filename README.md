@@ -101,11 +101,28 @@ npm run build   # menjalankan prisma generate lalu next build
 npm start
 ```
 
-### Akun demo (dari seed)
-- User: `winnie` / `winnie123`
-- Admin: `admin` / `admin123`
+### Akun & pra-rilis
 
-Ganti password akun demo sebelum dipakai publik.
+Seed **tidak lagi membuat akun bersandi default**. Isi `.env` sebelum seeding:
+
+```
+SEED_ADMIN_USERNAME=admin
+SEED_ADMIN_PASSWORD=sandi-panjang-kamu
+```
+
+Akun demo (`winnie` / `winnie123`) hanya dibuat di lokal dengan `SEED_DEMO=1 npm run db:seed`.
+
+Sebelum rilis publik:
+
+1. Hapus akun demo lama & pastikan sandi admin baru:
+   ```bash
+   npx tsx --env-file=.env prisma/secure-accounts.ts --delete-demo --admin-password "sandi-panjang-baru"
+   ```
+2. Isi variabel lingkungan di Vercel:
+   - `NEXT_PUBLIC_FEEDBACK_FORM_URL` — link Google Form untuk laporan bug.
+   - `NEXT_PUBLIC_CONTACT_EMAIL` — email kontak di halaman Privasi/Ketentuan (default: `winnieopscompany@gmail.com`).
+   - `NEXT_PUBLIC_SITE_URL` — `https://winnie-cook.vercel.app`.
+3. Aktifkan **Analytics** pada project Vercel (tab Analytics → Enable).
 
 ### Import resep tambahan (opsional, offline)
 Script import mengambil data sekali dan menyimpannya ke database + `public/images/recipes`; aplikasi **tidak** memanggil API eksternal saat runtime.
