@@ -1,38 +1,133 @@
-# WinnieCook (MVP)
+# WinnieCook 🍳
 
-Aplikasi web *meal planner* mingguan & daftar belanja hemat sesuai budget (IDR) untuk pasar Indonesia — disesuaikan untuk **masak batch 2 hari (8 porsi per masak untuk 2 orang)**, **aman tanpa kulkas (ruang AC)**, dan **filter alergi udang**.
+Meal planner mingguan + daftar belanja hemat untuk pasar Indonesia. Susun menu sesuai budget (IDR), gabungkan belanja seminggu jadi satu daftar yang akurat, dan catat stok dapur supaya tidak beli barang yang sudah ada.
 
-## Fitur Utama MVP
-- **Jadwal Batch 2 Hari (7 Hari Mingguan):** Otomatis mengelompokkan jadwal masak menjadi 4 blok sehingga cukup masak 1 menu setiap 2 hari (8 porsi per sesi masak untuk makan siang & malam berdua), dengan opsi tombol **Acak Menu Hemat**.
-- **Mode Ruang AC Tanpa Kulkas:** Memprioritaskan lauk tahan suhu ruang ber-AC (ungkep goreng bertahap, bacem, orek kering, suwir kering, balado kesat, pindang kecap) lengkap dengan **panduan simpan & pemanasan ulang hari ke-2**.
-- **Filter Alergi Udang:** Memblokir resep dengan udang utuh/asli, sementara bumbu turunan seperti terasi atau saus tiram tetap diizinkan dan diberi label.
-- **Daftar Belanja Otomatis & Salin ke WhatsApp:** Menghitung kebutuhan total bahan + stok beras mingguan, membulatkan ke kemasan beli, dan menyimpan centang belanja di SQLite.
-- **Harga Bahan & Sumber Transparan:** Menggunakan referensi harga resmi Sleman/Bapanas (`hargapangan.slemankab.go.id`) serta fitur edit langsung untuk menyesuaikan harga **Kedai Sesay 24 Jam (GrabMart Condongcatur)**.
+**Live:** https://winnie-cook.vercel.app
+
+> Catatan: repo ini berisi konten berbahasa Indonesia (resep, bahan, kategori). Antarmuka aplikasi tersedia dalam **Bahasa Indonesia & English**.
+
+---
+
+## Fitur
+
+### Perencanaan menu
+- **Onboarding 11 langkah**: jumlah orang, frekuensi makan, gaya makan, diet, cakupan negara, kehalalan, alat dapur, bahan favorit, alergi, bahan yang dihindari, dan budget (per 3/7/14/30 hari, dinormalkan ke total mingguan saat menghitung).
+- **Generate menu mingguan otomatis** dengan pembagian blok batch (mis. masak tiap 2 hari), lalu bisa diacak ulang. Ada perbaikan otomatis (tukar slot) bila kombinasi awal melewati budget.
+- **Budget guard**: semua perhitungan memakai total belanja kemasan (bukan estimasi per porsi), dan tukar-menu hanya menampilkan opsi yang tidak membuat total belanja melewati budget — atau tidak menambah kebocoran bila budget memang sudah terlampaui.
+- **Ganti menu per blok** dengan daftar kandidat yang sudah difilter budget, alergi, alat dapur, dan preferensi.
+- **Filter resep**: alergi (susu, telur, seafood, ikan, kacang, gluten, kedelai, wijen), halal/non-halal, tanpa kulkas, alat dapur, bahan yang tidak disukai, khusus makan besar (bukan camilan/sayur).
+- **Detail resep**: bahan & takaran, langkah masak, panduan simpan (termasuk mode tanpa kulkas), cara reheat, dan estimasi biaya per porsi.
+
+### Daftar belanja mingguan
+- **Satu daftar gabungan untuk semua menu** — bahan yang sama di beberapa menu dijumlahkan, bukan dibuat per menu.
+- **Kuantitas asli resep** diskalakan sesuai porsi blok, lalu dibulatkan ke kemasan beli (`ceil(qty / packSize)`), sehingga tidak ada pembelian ganda untuk bahan yang sama.
+- **Bahan essential** (minyak, beras, garam, gula, kecap, bawang, lada) otomatis masuk **sekali per minggu**, bukan per menu.
+- **Sortir Kategori / Menu**, plus keterangan menu mana saja yang memakai tiap bahan.
+- **Cek stok dapur sebelum belanja** (alur 3 langkah seperti onboarding): bahan essential → bahan menu (dengan pencarian) → review. Bahan yang ditandai "masih ada" dikeluarkan dari daftar dan total.
+- **Selesaikan belanja**: mencatat riwayat belanja (item, total, waktu) dan otomatis menandai bahan yang dibeli sebagai stok dapur.
+- **Tanya ulang saat menu berubah**: jika rencana diubah setelah belanja terakhir, aplikasi menawarkan pengecekan stok lagi (sekali per revisi rencana).
+- **Peringatan biaya minimum**: menghitung biaya bahan termurah yang mungkin untuk pengaturan saat ini, jadi jelas kalau budget berada di bawah batas realistis.
+- Salin daftar belanja ke clipboard (siap tempel ke WhatsApp), reset centang, dan penyimpanan centang per pengguna.
+
+### Lainnya
+- **Akun & sesi** (registrasi/login, sesi disimpan di database).
+- **Admin**: publikasi/non-publikasi resep dan edit harga, isi kemasan, serta sumber harga bahan.
+- **Preferensi per perangkat** (localStorage): bahasa ID/EN, tema terang/gelap/sistem, format harga ringkas, estimasi per porsi, konfirmasi sebelum acak menu.
+- **Responsif** untuk HP, dengan bottom navigation.
+
+---
 
 ## Tech Stack
-- **Framework:** Next.js 15 (App Router) + React 19 + TypeScript
-- **Styling:** Tailwind CSS
-- **Database & ORM:** SQLite + Prisma 6
 
-## Cara Menjalankan Secara Lokal
+| Bagian | Teknologi |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 3, lucide-react |
+| Database | PostgreSQL (Neon) |
+| ORM | Prisma 6 + `@prisma/adapter-neon` (driver adapter, serverless-friendly) |
+| Deploy | Vercel |
 
-1. Pastikan **Node.js LTS** sudah terinstall (`node -v`).
-2. Jika baru clone atau belum ada `node_modules`:
-   ```powershell
+---
+
+## Struktur Singkat
+
+```
+prisma/
+  schema.prisma        # User, PlannerSetting, Ingredient, Recipe, MealPlan, Pantry, ShoppingRun
+  seed.ts              # Data awal: bahan, resep, akun demo
+  recipes-extra.ts     # Resep tambahan (lokal)
+  import-mealdb.ts     # Import offline dari TheMealDB (opsional)
+  import-idrecipes.ts  # Import resep Indonesia (opsional)
+src/
+  app/                 # Halaman + API routes (auth, plan, settings, pantry, shopping)
+  components/app/      # Home, Plan, Shopping, Recipes, Profile, sheet-sheet
+  lib/
+    planner.ts         # Filter kelayakan resep, biaya, budget
+    weekly-shopping.ts # Agregasi belanja mingguan + essentials + pantry
+    server-data.ts     # State builder, generate & repair menu
+    prefs.tsx          # i18n & preferensi perangkat
+public/images/         # Foto menu (bukan AI) + CREDITS
+```
+
+---
+
+## Menjalankan Lokal
+
+Butuh **Node.js 20+** dan database **PostgreSQL** (Neon gratis juga bisa).
+
+1. Install dependency:
+   ```bash
    npm install
    ```
-3. Siapkan database SQLite & isi data awal (cukup sekali di awal):
-   ```powershell
+2. Buat `.env` di root berisi koneksi Postgres:
+   ```
+   DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
+   ```
+   Gunakan connection string murni `postgresql://...` (bukan URL `postgres://` yang ditempel dari dashboard Neon dengan parameter tambahan yang tidak valid).
+3. Siapkan skema & data awal:
+   ```bash
    npx prisma db push
    npm run db:seed
    ```
-4. Jalankan server lokal:
-   ```powershell
+4. Jalankan:
+   ```bash
    npm run dev
    ```
-5. Buka di browser: `http://localhost:3000`
+5. Buka http://localhost:3000
 
-*(Opsional)* Buka Prisma Studio untuk melihat/edit isi database SQLite lewat browser:
-```powershell
-npx prisma studio
+Build produksi:
+```bash
+npm run build   # menjalankan prisma generate lalu next build
+npm start
 ```
+
+### Akun demo (dari seed)
+- User: `winnie` / `winnie123`
+- Admin: `admin` / `admin123`
+
+Ganti password akun demo sebelum dipakai publik.
+
+### Import resep tambahan (opsional, offline)
+Script import mengambil data sekali dan menyimpannya ke database + `public/images/recipes`; aplikasi **tidak** memanggil API eksternal saat runtime.
+```bash
+npx tsx prisma/import-mealdb.ts --write
+npx tsx prisma/import-idrecipes.ts --write
+```
+
+---
+
+## Cara Perhitungan Belanja
+
+1. Untuk setiap blok menu: `kuantitas = qty resep × (porsi blok / base servings)`.
+2. Semua blok dijumlahkan per bahan (satu baris per bahan).
+3. Bahan essential ditambahkan minimal satu kemasan per minggu.
+4. Beras dihitung 125 g × total porsi mingguan (bisa dikecualikan lewat preferensi "tanpa beras").
+5. Bahan yang sudah ada di stok dapur dikeluarkan dari total.
+6. Biaya = `ceil(qty / packSize) × harga kemasan`; total ini yang dipakai untuk cek budget, tukar menu, dan peringatan biaya minimum.
+
+---
+
+## Lisensi & Kredit
+
+- Foto makanan berasal dari **Wikimedia Commons** dan **TheMealDB** — bukan hasil AI. Detail sumber & lisensi ada di [`public/images/CREDITS.txt`](public/images/CREDITS.txt) dan `public/images/recipes/CREDITS.txt`.
+- Data resep internasional diimpor dari [TheMealDB](https://www.themealdb.com/api.php).
