@@ -6,11 +6,37 @@ export const CONTACT_EMAIL =
   (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim() ||
   "winnieopscompany@gmail.com";
 
-export const FEEDBACK_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-  "Laporan bug WinnieCook"
-)}`;
+export function gmailComposeUrl({
+  subject,
+  body,
+}: {
+  subject?: string;
+  body?: string;
+} = {}): string {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: CONTACT_EMAIL });
+  if (subject) params.set("su", subject);
+  if (body) params.set("body", body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
 
-export const FEEDBACK_URL = FEEDBACK_FORM_URL || FEEDBACK_MAILTO;
+const FEEDBACK_BODY = [
+  "Halo tim WinnieCook,",
+  "",
+  "Apa yang terjadi:",
+  "",
+  "",
+  "Langkah untuk mengulang:",
+  "",
+  "",
+  "Perangkat/browser:",
+].join("\n");
+
+export const FEEDBACK_URL =
+  FEEDBACK_FORM_URL ||
+  gmailComposeUrl({
+    subject: "Laporan bug WinnieCook",
+    body: FEEDBACK_BODY,
+  });
 
 export const FEEDBACK_IS_FORM = Boolean(FEEDBACK_FORM_URL);
 

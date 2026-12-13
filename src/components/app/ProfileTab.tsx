@@ -567,8 +567,8 @@ export default function ProfileTab({
                     "Opens a Google Form in a new tab"
                   )
                 : L(
-                    "Kirim email ke tim WinnieCook",
-                    "Sends an email to the WinnieCook team"
+                    "Tulis email ke tim di Gmail",
+                    "Compose an email to the team in Gmail"
                   )}
             </span>
           </span>

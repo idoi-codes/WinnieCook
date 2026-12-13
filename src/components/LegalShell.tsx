@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL } from "@/lib/launch";
+import { CONTACT_EMAIL, gmailComposeUrl } from "@/lib/launch";
 import { usePrefs } from "@/lib/prefs";
 
 export function LegalContact() {
   return (
     <a
-      href={`mailto:${CONTACT_EMAIL}`}
+      href={gmailComposeUrl({ subject: "Halo WinnieCook" })}
+      target="_blank"
+      rel="noreferrer"
       className="font-bold text-brand hover:text-brand-600"
     >
       {CONTACT_EMAIL}
