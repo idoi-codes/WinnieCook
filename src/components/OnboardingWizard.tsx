@@ -228,8 +228,98 @@ export default function OnboardingWizard({
 
   return (
     <div className="app-canvas flex h-[100dvh] justify-center overflow-hidden sm:py-6">
-      <div className="relative flex h-full w-full max-w-md flex-col overflow-hidden bg-cream shadow-card sm:h-[calc(100dvh-3rem)] sm:rounded-[2.5rem]">
-        <header className="px-5 pb-3 pt-5">
+      <div className="relative flex h-full w-full max-w-md flex-col overflow-hidden bg-cream shadow-card sm:h-[calc(100dvh-3rem)] sm:rounded-[2.5rem] lg:max-w-6xl lg:flex-row">
+        <aside className="hidden w-[300px] shrink-0 flex-col justify-between border-r border-stone-200/70 bg-white/60 p-6 lg:flex">
+          <div className="min-h-0">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-stone-100">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={BRAND_LOGO}
+                  alt="Logo WinnieCook"
+                  className="h-full w-full object-contain p-1"
+                />
+              </span>
+              <span className="text-base font-extrabold tracking-tight text-ink">
+                WinnieCook
+              </span>
+            </div>
+            <p className="mt-7 text-[11px] font-bold uppercase tracking-widest text-brand">
+              {L("Persiapan dapur", "Kitchen setup")}
+            </p>
+            <h1 className="mt-1.5 text-2xl font-extrabold leading-tight tracking-tight text-ink">
+              {L("Kenalan dulu, yuk.", "Let's get to know you.")}
+            </h1>
+            <p className="mt-2 text-xs leading-relaxed text-stone-500">
+              {L(
+                "Jawab 11 pertanyaan singkat. Menu dan daftar belanja disusun otomatis dari jawabanmu.",
+                "Answer 11 quick questions. Your menu and shopping list build themselves from your answers."
+              )}
+            </p>
+
+            <ol className="no-scrollbar mt-5 max-h-[calc(100dvh-22rem)] space-y-0.5 overflow-y-auto pr-1">
+              {STEPS.map((entry, index) => {
+                const active = index === stepIndex;
+                const done = index < stepIndex;
+                return (
+                  <li key={entry.key}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (index <= stepIndex) setStepIndex(index);
+                      }}
+                      disabled={index > stepIndex}
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition ${
+                        active
+                          ? "bg-white shadow-soft ring-1 ring-stone-100"
+                          : index <= stepIndex
+                          ? "text-stone-500 hover:bg-white/70"
+                          : "text-stone-300"
+                      }`}
+                    >
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                          done
+                            ? "bg-leaf text-white"
+                            : active
+                            ? "bg-brand text-white"
+                            : "bg-stone-100 text-stone-400"
+                        }`}
+                      >
+                        {done ? <Check className="h-3 w-3" /> : index + 1}
+                      </span>
+                      <span
+                        className={`text-[11px] font-bold leading-tight ${
+                          active ? "text-ink" : ""
+                        }`}
+                      >
+                        {lang === "en" ? entry.titleEn : entry.title}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div className="pt-4">
+            <div className="flex items-center justify-between text-[10px] font-bold text-stone-400">
+              <span>
+                {L("Progres", "Progress")} {stepIndex + 1}/{STEPS.length}
+              </span>
+              <span>{Math.round(progress)}%</span>
+            </div>
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-200/80">
+              <div
+                className="h-full rounded-full bg-brand transition-all duration-300"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        </aside>
+
+        <div className="relative flex min-h-0 flex-1 flex-col">
+        <header className="px-5 pb-3 pt-5 lg:px-8 lg:pt-7">
           <div className="flex items-center justify-between">
             <button
               type="button"
@@ -240,7 +330,7 @@ export default function OnboardingWizard({
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 lg:hidden">
               <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-stone-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -268,7 +358,7 @@ export default function OnboardingWizard({
 
         <main
           key={step.key}
-          className="no-scrollbar flex-1 animate-fade-up overflow-y-auto px-5 pb-32 pt-3"
+          className="no-scrollbar flex-1 animate-fade-up overflow-y-auto px-5 pb-32 pt-3 lg:px-8 lg:pb-10"
         >
           <p className="text-[11px] font-bold uppercase tracking-widest text-brand">
             {L(
@@ -797,7 +887,7 @@ export default function OnboardingWizard({
           )}
         </main>
 
-        <div className="safe-bottom absolute inset-x-0 bottom-0 border-t border-stone-200/60 bg-cream/95 px-5 pb-5 pt-3 backdrop-blur">
+        <div className="safe-bottom absolute inset-x-0 bottom-0 border-t border-stone-200/60 bg-cream/95 px-5 pb-5 pt-3 backdrop-blur lg:static lg:px-8 lg:pb-6">
           <button
             type="button"
             onClick={goNext}
@@ -840,6 +930,7 @@ export default function OnboardingWizard({
             </p>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

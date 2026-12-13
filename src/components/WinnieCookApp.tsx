@@ -9,7 +9,9 @@ import { isRecipeBlockedReason, weeklyBudgetEquivalentIdr } from "@/lib/planner"
 import { usePrefs } from "@/lib/prefs";
 import { ingredientChoices } from "@/lib/preferences";
 import { buildWeeklyShopping } from "@/lib/weekly-shopping";
+import { useMediaQuery } from "@/lib/use-media-query";
 import BottomNav from "@/components/app/BottomNav";
+import DesktopShell from "@/components/desktop/DesktopShell";
 import HomeTab from "@/components/app/HomeTab";
 import PlanTab from "@/components/app/PlanTab";
 import ShoppingTab from "@/components/app/ShoppingTab";
@@ -29,6 +31,7 @@ export default function WinnieCookApp({
 }) {
   const router = useRouter();
   const { L, lang, prefs, moneyFull } = usePrefs();
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const [state, setState] = useState<AppStateDTO>(initialState);
   const [tab, setTab] = useState<TabKey>("home");
   const [busy, setBusy] = useState(false);
@@ -403,73 +406,99 @@ export default function WinnieCookApp({
     return null;
   }
 
+  const content = (
+    <>
+      {tab === "home" && (
+        <HomeTab
+          state={state}
+          settings={settings}
+          eligibleRecipes={eligibleRecipes}
+          busy={busy}
+          onOpenProfile={() => setTab("profile")}
+          onOpenPlan={() => setTab("plan")}
+          onOpenShopping={() => setTab("shopping")}
+          onOpenRecipes={() => setTab("recipes")}
+          onOpenRecipe={(recipe, servings) => setViewing({ recipe, servings })}
+          onAutoPlan={requestAutoPlan}
+        />
+      )}
+      {tab === "plan" && (
+        <PlanTab
+          state={state}
+          settings={settings}
+          busy={busy}
+          onAutoPlan={requestAutoPlan}
+          onSwap={setPicking}
+          onOpenRecipe={(recipe, servings) => setViewing({ recipe, servings })}
+          onToggleDays={toggleDays}
+        />
+      )}
+      {tab === "shopping" && (
+        <ShoppingTab
+          state={state}
+          settings={settings}
+          busy={busy}
+          onToggle={toggleShopping}
+          onReset={resetChecks}
+          onCopy={copyShoppingList}
+          onOpenPantry={() => setPantryOpen(true)}
+          onComplete={completeShopping}
+        />
+      )}
+      {tab === "recipes" && (
+        <RecipesTab
+          state={state}
+          settings={settings}
+          onOpenRecipe={(recipe, blockedReason) =>
+            setViewing({ recipe, blockedReason })
+          }
+        />
+      )}
+      {tab === "profile" && (
+        <ProfileTab
+          state={state}
+          settings={settings}
+          onEditPreferences={() => setEditingPrefs(true)}
+          onPatchSettings={patchSettings}
+          onSaveIngredient={saveIngredient}
+          onLogout={logout}
+        />
+      )}
+    </>
+  );
+
   return (
-    <div className="app-canvas flex h-[100dvh] justify-center overflow-hidden sm:py-6">
-      <div className="relative flex h-full w-full max-w-md flex-col overflow-hidden bg-cream shadow-card sm:h-[calc(100dvh-3rem)] sm:rounded-[2.5rem]">
-        <main ref={scrollRef} className="no-scrollbar flex-1 overflow-y-auto">
-          {tab === "home" && (
-            <HomeTab
-              state={state}
-              settings={settings}
-              eligibleRecipes={eligibleRecipes}
-              busy={busy}
-              onOpenProfile={() => setTab("profile")}
-              onOpenPlan={() => setTab("plan")}
-              onOpenShopping={() => setTab("shopping")}
-              onOpenRecipes={() => setTab("recipes")}
-              onOpenRecipe={(recipe, servings) =>
-                setViewing({ recipe, servings })
-              }
-              onAutoPlan={requestAutoPlan}
-            />
-          )}
-          {tab === "plan" && (
-            <PlanTab
-              state={state}
-              settings={settings}
-              busy={busy}
-              onAutoPlan={requestAutoPlan}
-              onSwap={setPicking}
-              onOpenRecipe={(recipe, servings) =>
-                setViewing({ recipe, servings })
-              }
-              onToggleDays={toggleDays}
-            />
-          )}
-          {tab === "shopping" && (
-            <ShoppingTab
-              state={state}
-              settings={settings}
-              busy={busy}
-              onToggle={toggleShopping}
-              onReset={resetChecks}
-              onCopy={copyShoppingList}
-              onOpenPantry={() => setPantryOpen(true)}
-              onComplete={completeShopping}
-            />
-          )}
-          {tab === "recipes" && (
-            <RecipesTab
-              state={state}
-              settings={settings}
-              onOpenRecipe={(recipe, blockedReason) =>
-                setViewing({ recipe, blockedReason })
-              }
-            />
-          )}
-          {tab === "profile" && (
-            <ProfileTab
-              state={state}
-              settings={settings}
-              onEditPreferences={() => setEditingPrefs(true)}
-              onPatchSettings={patchSettings}
-              onSaveIngredient={saveIngredient}
-              onLogout={logout}
-            />
-          )}
-        </main>
-        <BottomNav active={tab} onChange={setTab} />
-      </div>
+    <div className="app-canvas h-[100dvh] overflow-hidden">
+      {isDesktop ? (
+        <DesktopShell
+          tab={tab}
+          onChangeTab={setTab}
+          state={state}
+          settings={settings}
+          busy={busy}
+          onAutoPlan={requestAutoPlan}
+          onLogout={logout}
+        >
+          <main
+            ref={scrollRef}
+            className="no-scrollbar h-full overflow-y-auto"
+          >
+            {content}
+          </main>
+        </DesktopShell>
+      ) : (
+        <div className="flex h-full justify-center sm:py-6">
+          <div className="relative flex h-full w-full max-w-md flex-col overflow-hidden bg-cream shadow-card sm:h-[calc(100dvh-3rem)] sm:rounded-[2.5rem]">
+            <main
+              ref={scrollRef}
+              className="no-scrollbar flex-1 overflow-y-auto"
+            >
+              {content}
+            </main>
+            <BottomNav active={tab} onChange={setTab} />
+          </div>
+        </div>
+      )}
 
       {viewing && (
         <RecipeDetailSheet

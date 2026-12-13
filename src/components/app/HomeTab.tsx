@@ -65,10 +65,10 @@ export default function HomeTab({
     : L(" (tanpa beras)", " (rice excluded)");
 
   return (
-    <div className="animate-fade-up px-5 pb-6 pt-6">
+    <div className="animate-fade-up px-5 pb-6 pt-6 lg:mx-auto lg:max-w-5xl lg:px-8 lg:pb-10 lg:pt-9">
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2.5">
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-stone-100">
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-stone-100 lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={BRAND_LOGO}
@@ -83,7 +83,7 @@ export default function HomeTab({
             >
               {todayLabel(lang)}
             </p>
-            <h1 className="mt-1 text-[26px] font-extrabold leading-tight tracking-tight text-ink">
+            <h1 className="mt-1 text-[26px] font-extrabold leading-tight tracking-tight text-ink lg:text-3xl">
               {L(`Halo, ${firstName} 👋`, `Hi, ${firstName} 👋`)}
             </h1>
             <p className="mt-0.5 text-sm font-medium text-stone-500">
@@ -98,15 +98,15 @@ export default function HomeTab({
           type="button"
           onClick={onOpenProfile}
           aria-label={L("Buka profil", "Open profile")}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 text-base font-extrabold text-white shadow-hero"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 text-base font-extrabold text-white shadow-hero lg:hidden"
         >
           {firstName.charAt(0).toUpperCase()}
         </button>
       </header>
 
-      <section className="relative mt-5 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#1F3D2B] via-[#265833] to-[#2E6F40] p-5 text-white shadow-card">
-        <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/10" />
-        <div className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-black/10" />
+      <section className="relative mt-5 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#1F3D2B] via-[#265833] to-[#2E6F40] p-5 text-white shadow-card lg:mt-6 lg:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/10 lg:h-56 lg:w-56" />
+        <div className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-black/10 lg:h-60 lg:w-60" />
         <div className="relative">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -116,7 +116,7 @@ export default function HomeTab({
                   `${settings.budgetPeriodDays}-day budget`
                 )}
               </p>
-              <p className="mt-1 text-3xl font-extrabold tracking-tight">
+              <p className="mt-1 text-3xl font-extrabold tracking-tight lg:text-4xl">
                 {money(budget)}
               </p>
               <p className="mt-1 text-[11px] font-semibold text-white/60">
@@ -254,143 +254,150 @@ export default function HomeTab({
         />
       </div>
 
-      <section className="mt-6">
-        <SectionHeader
-          title={L("Menu andalan", "Featured menu")}
-          actionLabel={L("Rencana", "Plan")}
-          onAction={onOpenPlan}
-        />
-        {today ? (
-          <button
-            type="button"
-            onClick={() => onOpenRecipe(today.recipe, today.servingsCount)}
-            className="mt-3 flex w-full items-center gap-3 rounded-[1.5rem] bg-white p-3 text-left shadow-soft ring-1 ring-stone-100 transition hover:ring-brand-200"
-          >
-            <RecipeCover
-              recipe={today.recipe}
-              className="h-20 w-20 shrink-0"
+      <div className="lg:mt-8 lg:grid lg:grid-cols-3 lg:items-start lg:gap-6">
+        <div className="lg:col-span-2 lg:space-y-6">
+          <section className="mt-6 lg:mt-0">
+            <SectionHeader
+              title={L("Menu andalan", "Featured menu")}
+              actionLabel={L("Rencana", "Plan")}
+              onAction={onOpenPlan}
             />
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-brand">
-                {blockLabel(today.label)}
-              </p>
-              <p className="mt-0.5 line-clamp-2 text-sm font-extrabold leading-snug text-ink">
-                {today.recipe.title}
-              </p>
-              <p className="mt-1 text-[11px] font-medium text-stone-500">
-                {L(
-                  `${today.servingsCount} porsi`,
-                  `${today.servingsCount} servings`
-                )}
-                {showPerServing
-                  ? ` · ±${money(today.estimatedPerServingIdr)}${L(
-                      "/porsi",
-                      "/serving"
-                    )}`
-                  : ""}
-              </p>
-            </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-stone-300" />
-          </button>
-        ) : (
-          <div className="mt-3 rounded-[1.5rem] border border-dashed border-stone-300 bg-white/60 p-5 text-center">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand">
-              <Sparkles className="h-6 w-6" />
-            </span>
-            <p className="mt-3 text-sm font-extrabold text-ink">
-              {L("Rencana makan belum dibuat", "No meal plan yet")}
-            </p>
-            <p className="mt-1 text-xs text-stone-500">
-              {L(
-                "Susun menu mingguan yang sesuai budget & seleramu.",
-                "Build a weekly menu that fits your budget and taste."
-              )}
-            </p>
-            <button
-              type="button"
-              onClick={onAutoPlan}
-              disabled={busy}
-              className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
-            >
-              {L("Susun sekarang", "Build now")}
-            </button>
-          </div>
-        )}
-      </section>
-
-      {blocks.length > 0 && (
-        <section className="mt-6">
-          <SectionHeader
-            title={L("Rencana minggu ini", "This week's plan")}
-            actionLabel={L("Lihat semua", "See all")}
-            onAction={onOpenPlan}
-          />
-          <div className="no-scrollbar -mx-5 mt-3 flex gap-3 overflow-x-auto px-5 pb-1">
-            {blocks.map((block) => (
+            {today ? (
               <button
-                key={block.id}
                 type="button"
-                onClick={() => onOpenPlan()}
-                className="w-[9.5rem] shrink-0 rounded-2xl bg-white p-2.5 text-left shadow-soft ring-1 ring-stone-100 transition hover:ring-brand-200"
+                onClick={() => onOpenRecipe(today.recipe, today.servingsCount)}
+                className="mt-3 flex w-full items-center gap-3 rounded-[1.5rem] bg-white p-3 text-left shadow-soft ring-1 ring-stone-100 transition hover:ring-brand-200 lg:p-4"
               >
                 <RecipeCover
-                  recipe={block.recipe}
-                  className="h-20 w-full"
-                  rounded="rounded-xl"
+                  recipe={today.recipe}
+                  className="h-20 w-20 shrink-0 lg:h-24 lg:w-24"
                 />
-                <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-brand">
-                  {blockLabel(block.label)}
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-brand">
+                    {blockLabel(today.label)}
+                  </p>
+                  <p className="mt-0.5 line-clamp-2 text-sm font-extrabold leading-snug text-ink lg:text-base">
+                    {today.recipe.title}
+                  </p>
+                  <p className="mt-1 text-[11px] font-medium text-stone-500">
+                    {L(
+                      `${today.servingsCount} porsi`,
+                      `${today.servingsCount} servings`
+                    )}
+                    {showPerServing
+                      ? ` · ±${money(today.estimatedPerServingIdr)}${L(
+                          "/porsi",
+                          "/serving"
+                        )}`
+                      : ""}
+                  </p>
+                </div>
+                <ChevronRight className="h-5 w-5 shrink-0 text-stone-300" />
+              </button>
+            ) : (
+              <div className="mt-3 rounded-[1.5rem] border border-dashed border-stone-300 bg-white/60 p-5 text-center">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+                  <Sparkles className="h-6 w-6" />
+                </span>
+                <p className="mt-3 text-sm font-extrabold text-ink">
+                  {L("Rencana makan belum dibuat", "No meal plan yet")}
                 </p>
-                <p className="mt-0.5 line-clamp-2 text-xs font-extrabold leading-snug text-ink">
-                  {block.recipe.title}
+                <p className="mt-1 text-xs text-stone-500">
+                  {L(
+                    "Susun menu mingguan yang sesuai budget & seleramu.",
+                    "Build a weekly menu that fits your budget and taste."
+                  )}
                 </p>
-                <p className="mt-1 text-[10px] font-medium text-stone-400">
-                  {L(`${block.servingsCount} porsi`, `${block.servingsCount} servings`)}
-                </p>
+                <button
+                  type="button"
+                  onClick={onAutoPlan}
+                  disabled={busy}
+                  className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
+                >
+                  {L("Susun sekarang", "Build now")}
+                </button>
+              </div>
+            )}
+          </section>
+
+          {blocks.length > 0 && (
+            <section className="mt-6 lg:mt-0">
+              <SectionHeader
+                title={L("Rencana minggu ini", "This week's plan")}
+                actionLabel={L("Lihat semua", "See all")}
+                onAction={onOpenPlan}
+              />
+              <div className="no-scrollbar -mx-5 mt-3 flex gap-3 overflow-x-auto px-5 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
+                {blocks.map((block) => (
+                  <button
+                    key={block.id}
+                    type="button"
+                    onClick={() => onOpenPlan()}
+                    className="w-[9.5rem] shrink-0 rounded-2xl bg-white p-2.5 text-left shadow-soft ring-1 ring-stone-100 transition hover:ring-brand-200 lg:w-auto"
+                  >
+                    <RecipeCover
+                      recipe={block.recipe}
+                      className="h-20 w-full lg:h-24"
+                      rounded="rounded-xl"
+                    />
+                    <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-brand">
+                      {blockLabel(block.label)}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-xs font-extrabold leading-snug text-ink">
+                      {block.recipe.title}
+                    </p>
+                    <p className="mt-1 text-[10px] font-medium text-stone-400">
+                      {L(
+                        `${block.servingsCount} porsi`,
+                        `${block.servingsCount} servings`
+                      )}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <section className="mt-6 lg:mt-0">
+          <SectionHeader
+            title={L("Ide masakan", "Meal ideas")}
+            actionLabel={L("Semua resep", "All recipes")}
+            onAction={onOpenRecipes}
+          />
+          <div className="no-scrollbar -mx-5 mt-3 flex gap-3 overflow-x-auto px-5 pb-1 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:overflow-visible lg:px-0">
+            {explore.map((recipe) => (
+              <button
+                key={recipe.id}
+                type="button"
+                onClick={() => onOpenRecipe(recipe)}
+                className="w-40 shrink-0 overflow-hidden rounded-2xl bg-white text-left shadow-soft ring-1 ring-stone-100 transition hover:ring-brand-200 lg:w-auto"
+              >
+                <RecipeCover
+                  recipe={recipe}
+                  className="h-24 w-full"
+                  rounded="rounded-none"
+                />
+                <div className="p-2.5">
+                  <p className="line-clamp-2 text-xs font-extrabold leading-snug text-ink">
+                    {recipe.title}
+                  </p>
+                  <p className="mt-1 text-[10px] font-medium text-stone-400">
+                    {recipe.prepMinutes + recipe.cookMinutes}
+                    {L(" mnt", " min")}
+                    {showPerServing
+                      ? ` · ±${money(recipe.estimatedCostPerServingIdr)}${L(
+                          "/porsi",
+                          "/serving"
+                        )}`
+                      : ""}
+                  </p>
+                </div>
               </button>
             ))}
           </div>
         </section>
-      )}
-
-      <section className="mt-6">
-        <SectionHeader
-          title={L("Ide masakan", "Meal ideas")}
-          actionLabel={L("Semua resep", "All recipes")}
-          onAction={onOpenRecipes}
-        />
-        <div className="no-scrollbar -mx-5 mt-3 flex gap-3 overflow-x-auto px-5 pb-1">
-          {explore.map((recipe) => (
-            <button
-              key={recipe.id}
-              type="button"
-              onClick={() => onOpenRecipe(recipe)}
-              className="w-40 shrink-0 overflow-hidden rounded-2xl bg-white text-left shadow-soft ring-1 ring-stone-100 transition hover:ring-brand-200"
-            >
-              <RecipeCover
-                recipe={recipe}
-                className="h-24 w-full"
-                rounded="rounded-none"
-              />
-              <div className="p-2.5">
-                <p className="line-clamp-2 text-xs font-extrabold leading-snug text-ink">
-                  {recipe.title}
-                </p>
-                <p className="mt-1 text-[10px] font-medium text-stone-400">
-                  {recipe.prepMinutes + recipe.cookMinutes}
-                  {L(" mnt", " min")}
-                  {showPerServing
-                    ? ` · ±${money(recipe.estimatedCostPerServingIdr)}${L(
-                        "/porsi",
-                        "/serving"
-                      )}`
-                    : ""}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
+      </div>
 
       {settings.noFridgeMode && (
         <div className="mt-6 flex items-start gap-2.5 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-100">

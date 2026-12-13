@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -8,8 +9,11 @@ import {
   EyeOff,
   Loader2,
   Lock,
+  ShieldCheck,
+  ShoppingBasket,
   Smile,
   UserRound,
+  Wallet,
 } from "lucide-react";
 import { BRAND_LOGO } from "@/lib/preferences";
 import { usePrefs } from "@/lib/prefs";
@@ -30,20 +34,6 @@ export default function AuthScreen() {
 
   function switchMode(next: Mode) {
     setMode(next);
-    setError(null);
-  }
-
-  function fillDemo() {
-    setMode("login");
-    setUsername("winnie");
-    setPassword("winnie123");
-    setError(null);
-  }
-
-  function fillAdminDemo() {
-    setMode("login");
-    setUsername("admin");
-    setPassword("admin123");
     setError(null);
   }
 
@@ -86,8 +76,8 @@ export default function AuthScreen() {
   }
 
   return (
-    <div className="app-canvas relative flex min-h-dvh items-center justify-center px-4 py-8 sm:px-6">
-      <div className="absolute right-4 top-4 flex overflow-hidden rounded-full bg-white/90 p-0.5 shadow-soft ring-1 ring-stone-100 backdrop-blur">
+    <div className="app-canvas relative flex min-h-dvh items-center justify-center px-4 py-8 sm:px-6 lg:p-8">
+      <div className="absolute right-4 top-4 z-10 flex overflow-hidden rounded-full bg-white/90 p-0.5 shadow-soft ring-1 ring-stone-100 backdrop-blur lg:right-10 lg:top-10">
         {(["id", "en"] as const).map((code) => (
           <button
             key={code}
@@ -105,8 +95,71 @@ export default function AuthScreen() {
         ))}
       </div>
 
-      <div className="w-full max-w-md animate-fade-up">
-        <div className="mb-6 flex flex-col items-center justify-center gap-3">
+      <div className="w-full animate-fade-up lg:grid lg:max-w-5xl lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:overflow-hidden lg:rounded-[2.5rem] lg:bg-white lg:shadow-card lg:ring-1 lg:ring-stone-200/70">
+        <aside className="relative hidden overflow-hidden bg-gradient-to-br from-[#1F3D2B] via-[#265833] to-[#2E6F40] p-10 text-white lg:flex lg:flex-col lg:justify-between">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10" />
+          <div className="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 rounded-full bg-black/10" />
+          <div className="relative">
+            <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white/95 shadow-soft">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={BRAND_LOGO}
+                alt="Logo WinnieCook"
+                className="h-full w-full object-contain p-1.5"
+              />
+            </span>
+            <h2 className="mt-8 text-3xl font-extrabold leading-tight tracking-tight">
+              {L("Masak hemat,", "Cook smart,")}
+              <br />
+              {L("tanpa drama belanja.", "without grocery drama.")}
+            </h2>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">
+              {L(
+                "Menu mingguan yang pas dengan budget, porsi, dan seleramu — satu daftar belanja untuk semuanya.",
+                "A weekly menu that fits your budget, portions, and taste — one shopping list for everything."
+              )}
+            </p>
+          </div>
+          <ul className="relative mt-10 space-y-4 text-sm font-semibold text-white/85">
+            {[
+              {
+                Icon: Wallet,
+                text: L(
+                  "Budget terjaga, bahan dihitung sekali",
+                  "Budget kept in check, ingredients counted once"
+                ),
+              },
+              {
+                Icon: ShoppingBasket,
+                text: L(
+                  "Daftar belanja mingguan yang akurat",
+                  "Accurate weekly shopping lists"
+                ),
+              },
+              {
+                Icon: ShieldCheck,
+                text: L(
+                  "Sesuai selera, alergi, dan alat dapur",
+                  "Matched to taste, allergies, and kitchen tools"
+                ),
+              },
+            ].map(({ Icon, text }) => (
+              <li key={text} className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 ring-1 ring-white/15">
+                  <Icon className="h-4 w-4" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+          <p className="relative mt-10 text-[11px] font-medium text-white/45">
+            WinnieCook ·{" "}
+            {L("meal planner hemat untuk anak kos", "budget meal planner for students")}
+          </p>
+        </aside>
+
+        <div className="p-0 lg:flex lg:flex-col lg:justify-center lg:p-9">
+        <div className="mb-6 flex flex-col items-center justify-center gap-3 lg:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={BRAND_LOGO}
@@ -118,7 +171,7 @@ export default function AuthScreen() {
           </p>
         </div>
 
-        <div className="rounded-[2rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-6">
+        <div className="rounded-[2rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
           <div className="grid grid-cols-2 gap-1 rounded-2xl bg-stone-100 p-1">
             <button
               type="button"
@@ -280,28 +333,25 @@ export default function AuthScreen() {
             </button>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-stone-500">
-            <span className="flex items-center gap-1.5">
-              {L("Coba demo:", "Try demo:")}
-              <button
-                type="button"
-                onClick={fillDemo}
+          {mode === "register" && (
+            <p className="mt-4 text-center text-[11px] leading-relaxed text-stone-500">
+              {L("Dengan mendaftar, kamu menyetujui", "By signing up, you agree to our")}{" "}
+              <Link
+                href="/terms"
                 className="font-bold text-brand hover:text-brand-600"
               >
-                winnie / winnie123
-              </button>
-            </span>
-            <span className="flex items-center gap-1.5">
-              {L("Admin:", "Admin:")}
-              <button
-                type="button"
-                onClick={fillAdminDemo}
-                className="font-bold text-leaf-700 hover:text-leaf-600"
+                {L("Syarat & Ketentuan", "Terms of Service")}
+              </Link>{" "}
+              {L("dan", "and")}{" "}
+              <Link
+                href="/privacy"
+                className="font-bold text-brand hover:text-brand-600"
               >
-                admin / admin123
-              </button>
-            </span>
-          </div>
+                {L("Kebijakan Privasi", "Privacy Policy")}
+              </Link>
+              .
+            </p>
+          )}
         </div>
 
         <p className="mt-4 text-center text-[11px] leading-relaxed text-stone-500">
@@ -310,6 +360,16 @@ export default function AuthScreen() {
             "Your account only stores cooking preferences — no email, no hassle."
           )}
         </p>
+        <div className="mt-2 flex items-center justify-center gap-2 text-[11px] font-semibold text-stone-500">
+          <Link href="/privacy" className="hover:text-ink">
+            {L("Kebijakan Privasi", "Privacy Policy")}
+          </Link>
+          <span className="text-stone-300">·</span>
+          <Link href="/terms" className="hover:text-ink">
+            {L("Syarat & Ketentuan", "Terms of Service")}
+          </Link>
+        </div>
+        </div>
       </div>
     </div>
   );

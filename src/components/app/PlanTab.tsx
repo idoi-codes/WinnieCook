@@ -33,7 +33,7 @@ export default function PlanTab({
   const blocks = state.mealPlan?.blocks ?? [];
 
   return (
-    <div className="animate-fade-up px-5 pb-6 pt-6">
+    <div className="animate-fade-up px-5 pb-6 pt-6 lg:mx-auto lg:max-w-5xl lg:px-8 lg:pb-10 lg:pt-9">
       <p className="text-[11px] font-bold uppercase tracking-widest text-brand">
         {L("Rencana makan", "Meal plan")}
       </p>
@@ -51,7 +51,7 @@ export default function PlanTab({
         type="button"
         onClick={onAutoPlan}
         disabled={busy}
-        className="mt-4 flex w-full items-center gap-3 rounded-[1.5rem] bg-ink p-4 text-left text-white shadow-card transition hover:bg-stone-800 disabled:opacity-60"
+        className="mt-4 flex w-full items-center gap-3 rounded-[1.5rem] bg-ink p-4 text-left text-white shadow-card transition hover:bg-stone-800 disabled:opacity-60 lg:max-w-md"
       >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
           <Sparkles className="h-5 w-5 text-amber-300" />
@@ -83,9 +83,9 @@ export default function PlanTab({
         </div>
       )}
 
-      <div className="mt-5 space-y-3">
+      <div className="mt-5 space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
         {blocks.length === 0 && (
-          <div className="rounded-[1.5rem] border border-dashed border-stone-300 bg-white/60 p-6 text-center">
+          <div className="rounded-[1.5rem] border border-dashed border-stone-300 bg-white/60 p-6 text-center lg:col-span-2">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand">
               <Sparkles className="h-6 w-6" />
             </span>
@@ -106,7 +106,7 @@ export default function PlanTab({
           return (
             <article
               key={block.id}
-              className="rounded-[1.75rem] bg-white p-4 shadow-soft ring-1 ring-stone-100"
+              className="rounded-[1.75rem] bg-white p-4 shadow-soft ring-1 ring-stone-100 lg:p-5"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="rounded-full bg-brand-50 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-brand">

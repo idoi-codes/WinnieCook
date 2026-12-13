@@ -58,7 +58,7 @@ export default function RecipesTab({
   }, [state.recipes, filter, query]);
 
   return (
-    <div className="animate-fade-up px-5 pb-6 pt-6">
+    <div className="animate-fade-up px-5 pb-6 pt-6 lg:mx-auto lg:max-w-6xl lg:px-8 lg:pb-10 lg:pt-9">
       <p className="text-[11px] font-bold uppercase tracking-widest text-brand">
         {L("Koleksi resep", "Recipe collection")}
       </p>
@@ -113,7 +113,7 @@ export default function RecipesTab({
           </p>
         </div>
       ) : (
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4 xl:grid-cols-4">
           {filtered.map((recipe) => {
             const blockedReason = isRecipeBlockedReason(recipe, settings, lang);
             return (
@@ -128,7 +128,7 @@ export default function RecipesTab({
                 <div className="relative">
                   <RecipeCover
                     recipe={recipe}
-                    className="h-28 w-full"
+                    className="h-28 w-full lg:h-36"
                     rounded="rounded-none"
                   />
                   <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-extrabold text-stone-600 backdrop-blur">

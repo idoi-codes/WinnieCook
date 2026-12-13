@@ -172,7 +172,7 @@ export default function ShoppingTab({
   }
 
   return (
-    <div className="animate-fade-up px-5 pb-28 pt-6">
+    <div className="animate-fade-up px-5 pb-28 pt-6 lg:mx-auto lg:max-w-6xl lg:px-8 lg:pb-10 lg:pt-9">
       <p className="text-[11px] font-bold uppercase tracking-widest text-brand">
         {L("Belanja mingguan", "Weekly groceries")}
       </p>
@@ -186,7 +186,9 @@ export default function ShoppingTab({
         )}
       </p>
 
-      <div className="mt-4 rounded-[1.75rem] bg-white p-4 shadow-soft ring-1 ring-stone-100">
+      <div className="lg:mt-6 lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <div className="lg:sticky lg:top-6">
+          <div className="mt-4 rounded-[1.75rem] bg-white p-4 shadow-soft ring-1 ring-stone-100 lg:mt-0 lg:p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wide text-stone-400">
@@ -374,6 +376,9 @@ export default function ShoppingTab({
         </button>
       )}
 
+        </div>
+
+        <div>
       {sections.length === 0 ? (
         <div className="mt-5 rounded-[1.5rem] border border-dashed border-stone-300 bg-white/60 p-6 text-center">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-leaf-50 text-leaf-600">
@@ -419,7 +424,7 @@ export default function ShoppingTab({
             </div>
           </div>
 
-          <div className="mt-3 space-y-3">
+          <div className="mt-3 space-y-3 xl:grid xl:grid-cols-2 xl:items-start xl:gap-3 xl:space-y-0">
             {visibleSections.map((section) => {
               const meta = SECTION_LABEL[section.key];
               const title =
@@ -496,6 +501,9 @@ export default function ShoppingTab({
           </div>
         </div>
       )}
+
+        </div>
+      </div>
 
       {confirming && (
         <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/45 p-5 backdrop-blur-sm">

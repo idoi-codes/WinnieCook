@@ -161,8 +161,8 @@ export default function PantryCheckSheet({
   }
 
   return (
-    <div className="fixed inset-0 z-[75] overflow-hidden bg-canvas">
-      <div className="mx-auto flex h-full w-full max-w-md flex-col bg-cream">
+    <div className="fixed inset-0 z-[75] overflow-hidden bg-canvas lg:flex lg:items-center lg:justify-center lg:bg-black/45 lg:p-6 lg:backdrop-blur-sm">
+      <div className="mx-auto flex h-full w-full max-w-md flex-col bg-cream lg:h-auto lg:max-h-[85dvh] lg:max-w-xl lg:rounded-[2rem] lg:shadow-hero">
         <header className="flex items-center gap-3 px-5 pb-3 pt-5">
           <button
             type="button"

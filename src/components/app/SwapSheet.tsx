@@ -54,7 +54,7 @@ export default function SwapSheet({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/45 backdrop-blur-sm sm:items-center sm:p-6">
-      <div className="animate-sheet-up flex max-h-[86dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-cream sm:rounded-[2.5rem]">
+      <div className="animate-sheet-up flex max-h-[86dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-cream sm:rounded-[2.5rem] lg:max-h-[80dvh] lg:max-w-2xl">
         <div className="shrink-0 border-b border-stone-200/70 px-5 pb-3 pt-5">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -168,7 +168,7 @@ export default function SwapSheet({
               )}
             </p>
           )}
-          <ul className="space-y-2">
+          <ul className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0">
             {filtered.map((recipe) => {
               const estimate = money(
                 recipe.estimatedCostPerServingIdr * block.servingsCount

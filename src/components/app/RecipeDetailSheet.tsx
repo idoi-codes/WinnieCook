@@ -50,8 +50,8 @@ export default function RecipeDetailSheet({
 
   return (
     <div className="fixed inset-0 z-[60] flex justify-center bg-black/45 backdrop-blur-sm sm:py-6">
-      <div className="animate-sheet-up relative flex h-full w-full max-w-md flex-col overflow-hidden bg-cream sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:rounded-[2.5rem]">
-        <div className="relative h-60 shrink-0">
+      <div className="animate-sheet-up relative flex h-full w-full max-w-md flex-col overflow-hidden bg-cream sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:rounded-[2.5rem] lg:h-[min(88dvh,760px)] lg:max-h-none lg:max-w-5xl lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:rounded-[2.5rem]">
+        <div className="relative h-60 shrink-0 lg:col-start-1 lg:row-start-1 lg:h-full">
           <RecipeCover
             recipe={recipe}
             rounded="rounded-none"
@@ -76,7 +76,8 @@ export default function RecipeDetailSheet({
           </div>
         </div>
 
-        <div className="no-scrollbar flex-1 overflow-y-auto px-5 pb-8 pt-5">
+        <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:min-h-0 lg:flex-col">
+        <div className="no-scrollbar flex-1 overflow-y-auto px-5 pb-8 pt-5 lg:px-7">
           <p className="text-sm leading-relaxed text-stone-600">
             {recipe.description}
           </p>
@@ -251,6 +252,7 @@ export default function RecipeDetailSheet({
           >
             {L("Tutup resep", "Close recipe")}
           </button>
+        </div>
         </div>
       </div>
     </div>
