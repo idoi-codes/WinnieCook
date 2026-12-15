@@ -136,6 +136,9 @@ input[type="range"] {
 .dark .bg-cream\/95 {
   background-color: rgb(27 24 21 / 0.95);
 }
+.dark .bg-canvas {
+  background-color: #14120f;
+}
 .dark .bg-ink {
   background-color: #3a342e;
 }
@@ -150,6 +153,9 @@ input[type="range"] {
 }
 .dark .bg-stone-200\/80 {
   background-color: rgb(58 53 47 / 0.8);
+}
+.dark .bg-stone-300 {
+  background-color: #4a443d;
 }
 .dark .bg-brand {
   background-color: #3b342e;
@@ -212,6 +218,9 @@ input[type="range"] {
 }
 .dark .text-amber-600 {
   color: #e7b65c;
+}
+.dark .text-amber-700 {
+  color: #f3cb78;
 }
 .dark .text-amber-800 {
   color: #efd39a;
@@ -284,6 +293,9 @@ input[type="range"] {
 .dark .ring-stone-200 {
   --tw-ring-color: #3a352f;
 }
+.dark .ring-stone-200\/60 {
+  --tw-ring-color: rgb(58 53 47 / 0.6);
+}
 .dark .ring-brand-100 {
   --tw-ring-color: #4a423a;
 }
@@ -309,11 +321,17 @@ input[type="range"] {
 .dark .placeholder\:text-stone-400::placeholder {
   color: #8d847a;
 }
+.dark .focus\:bg-white:focus {
+  background-color: #24201c;
+}
 .dark .focus\:border-brand:focus {
   border-color: #7a6f63;
 }
 .dark .focus\:ring-brand-100:focus {
   --tw-ring-color: #4a423a;
+}
+.dark .hover\:bg-stone-50:hover {
+  background-color: #2b2723;
 }
 .dark .hover\:bg-stone-100:hover {
   background-color: #332e29;
@@ -327,6 +345,9 @@ input[type="range"] {
 .dark .hover\:bg-white:hover {
   background-color: #2b2723;
 }
+.dark .hover\:bg-white\/70:hover {
+  background-color: rgb(36 32 28 / 0.7);
+}
 .dark .hover\:bg-brand-600:hover {
   background-color: #4e463d;
 }
@@ -338,6 +359,9 @@ input[type="range"] {
 }
 .dark .hover\:border-stone-300:hover {
   border-color: #5a534b;
+}
+.dark .hover\:text-ink:hover {
+  color: #f7f4ef;
 }
 .dark .hover\:text-stone-600:hover {
   color: #e1dbd2;
@@ -354,4 +378,16 @@ input[type="range"] {
 .dark .active\:scale-95:active,
 .dark .active\:scale-\[0\.99\]:active {
   transform: scale(0.98);
+}
+
+@media (min-width: 1024px) {
+  .dark .lg\:bg-white {
+    background-color: #24201c;
+  }
+  .dark .lg\:bg-transparent {
+    background-color: transparent;
+  }
+  .dark .lg\:ring-stone-200\/70 {
+    --tw-ring-color: rgb(58 53 47 / 0.7);
+  }
 }
