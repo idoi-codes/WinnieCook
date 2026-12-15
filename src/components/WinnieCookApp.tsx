@@ -606,7 +606,9 @@ export default function WinnieCookApp({
 
       <div
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 top-4 z-[90] flex justify-center px-4"
+        className={`pointer-events-none fixed inset-x-0 z-[90] flex justify-center px-4 ${
+          isDesktop ? "top-4" : "top-1/2 -translate-y-1/2"
+        }`}
       >
         {toast && (
           <div

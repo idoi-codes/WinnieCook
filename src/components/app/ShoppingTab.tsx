@@ -6,6 +6,7 @@ import {
   ChefHat,
   Copy,
   PackageCheck,
+  RefreshCw,
   RotateCcw,
   ShoppingBasket,
   Wallet,
@@ -550,8 +551,14 @@ export default function ShoppingTab({
                 disabled={completing || busy}
                 className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-leaf py-3 text-xs font-bold text-white transition hover:bg-leaf-600 disabled:opacity-50"
               >
-                <Check className="h-3.5 w-3.5" />
-                {L("Ya, selesai", "Yes, finish")}
+                {completing ? (
+                  <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Check className="h-3.5 w-3.5" />
+                )}
+                {completing
+                  ? L("Memproses...", "Processing...")
+                  : L("Ya, selesai", "Yes, finish")}
               </button>
             </div>
           </div>
