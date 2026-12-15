@@ -6,7 +6,7 @@
   --brand: #1c1917;
   --brand-dark: #0c0a09;
   --leaf: #2e6f40;
-  --cream: #fbfaf7;
+  --cream: #fdfaf0;
   --ink: #1c1917;
 }
 
@@ -19,7 +19,7 @@ html {
 }
 
 body {
-  background-color: #ebe6dc;
+  background-color: #f4efe4;
   color: var(--ink);
   font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
@@ -44,7 +44,7 @@ body {
   background:
     radial-gradient(circle at 12% 0%, rgba(228, 87, 46, 0.14), transparent 34%),
     radial-gradient(circle at 92% 12%, rgba(46, 111, 64, 0.12), transparent 32%),
-    #ebe6dc;
+    #f4efe4;
 }
 
 @keyframes fade-up {
@@ -103,65 +103,65 @@ input[type="range"] {
 /* ---------- Tema gelap ---------- */
 
 .dark body {
-  background-color: #12100e;
-  color: #f7f4ef;
+  background-color: #0a0908;
+  color: #e7e2d8;
 }
 
 .dark .app-canvas {
   background:
-    radial-gradient(circle at 12% 0%, rgba(228, 87, 46, 0.1), transparent 34%),
-    radial-gradient(circle at 92% 12%, rgba(46, 111, 64, 0.14), transparent 32%),
-    #14120f;
+    radial-gradient(circle at 12% 0%, rgba(228, 87, 46, 0.08), transparent 34%),
+    radial-gradient(circle at 92% 12%, rgba(46, 111, 64, 0.08), transparent 32%),
+    #0c0a08;
 }
 
 .dark .profile-hero {
-  background-image: linear-gradient(135deg, #3e362e, #2b2520 55%, #24201c);
+  background-image: linear-gradient(135deg, #1f1a16, #16120f 55%, #0f0c0a);
 }
 
 .dark .bg-white {
-  background-color: #24201c;
+  background-color: #1a1815;
 }
 .dark .bg-white\/95 {
-  background-color: rgb(24 21 18 / 0.95);
+  background-color: rgb(26 24 21 / 0.95);
 }
 .dark .bg-white\/90 {
-  background-color: rgb(28 25 22 / 0.9);
+  background-color: rgb(26 24 21 / 0.9);
 }
 .dark .bg-white\/60 {
-  background-color: rgb(36 32 28 / 0.6);
+  background-color: rgb(26 24 21 / 0.6);
 }
 .dark .bg-cream {
-  background-color: #1b1815;
-}
-.dark .bg-cream\/95 {
-  background-color: rgb(27 24 21 / 0.95);
-}
-.dark .bg-canvas {
   background-color: #14120f;
 }
+.dark .bg-cream\/95 {
+  background-color: rgb(20 18 15 / 0.95);
+}
+.dark .bg-canvas {
+  background-color: #0c0a08;
+}
 .dark .bg-ink {
-  background-color: #3a342e;
+  background-color: #24211c;
 }
 .dark .bg-stone-50 {
-  background-color: #262320;
+  background-color: #1a1815;
 }
 .dark .bg-stone-100 {
-  background-color: #2e2a26;
+  background-color: #24211c;
 }
 .dark .bg-stone-200 {
-  background-color: #3a352f;
+  background-color: #2a2621;
 }
 .dark .bg-stone-200\/80 {
-  background-color: rgb(58 53 47 / 0.8);
+  background-color: rgb(42 38 33 / 0.8);
 }
 .dark .bg-stone-300 {
-  background-color: #4a443d;
+  background-color: #3a352f;
 }
 .dark .bg-brand {
-  background-color: #3b342e;
+  background-color: #2a2621;
 }
 .dark .bg-brand-50 {
-  background-color: #2b2723;
+  background-color: #1e1c19;
 }
 .dark .bg-leaf-50 {
   background-color: #17261c;
@@ -180,17 +180,17 @@ input[type="range"] {
 }
 
 .dark .text-ink {
-  color: #f7f4ef;
+  color: #e7e2d8;
 }
 .dark .text-brand {
-  color: #efe8dc;
+  color: #d8d0c6;
 }
 .dark .text-brand-600,
 .dark .text-brand-700 {
-  color: #f0e9de;
+  color: #c9c0b6;
 }
 .dark .text-stone-300 {
-  color: #6b635b;
+  color: #7a7268;
 }
 .dark .text-stone-400 {
   color: #978e84;
@@ -202,10 +202,10 @@ input[type="range"] {
   color: #cec7bd;
 }
 .dark .text-stone-700 {
-  color: #e1dbd2;
+  color: #d8d0c6;
 }
 .dark .text-stone-800 {
-  color: #eee9e1;
+  color: #e7e2d8;
 }
 .dark .text-leaf-600 {
   color: #7fbf95;
@@ -257,19 +257,19 @@ input[type="range"] {
 }
 
 .dark .border-stone-100 {
-  border-color: #2e2a26;
+  border-color: #24211c;
 }
 .dark .border-stone-200,
 .dark .border-stone-200\/60,
 .dark .border-stone-200\/70,
 .dark .border-stone-200\/80 {
-  border-color: #3a352f;
+  border-color: #2a2621;
 }
 .dark .border-stone-300 {
-  border-color: #4a443d;
+  border-color: #3a352f;
 }
 .dark .border-brand {
-  border-color: #6a6056;
+  border-color: #5a534a;
 }
 .dark .border-leaf {
   border-color: #4c9a64;
@@ -284,23 +284,23 @@ input[type="range"] {
   border-color: #6b3435;
 }
 .dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #2e2a26;
+  border-color: #24211c;
 }
 
 .dark .ring-stone-100 {
-  --tw-ring-color: #302c27;
+  --tw-ring-color: #2a2621;
 }
 .dark .ring-stone-200 {
-  --tw-ring-color: #3a352f;
+  --tw-ring-color: #2a2621;
 }
 .dark .ring-stone-200\/60 {
-  --tw-ring-color: rgb(58 53 47 / 0.6);
+  --tw-ring-color: rgb(42 38 33 / 0.6);
 }
 .dark .ring-brand-100 {
-  --tw-ring-color: #4a423a;
+  --tw-ring-color: #2a2621;
 }
 .dark .ring-brand-200 {
-  --tw-ring-color: #544c44;
+  --tw-ring-color: #3a352f;
 }
 .dark .ring-leaf-100 {
   --tw-ring-color: #1f3324;
@@ -322,34 +322,34 @@ input[type="range"] {
   color: #8d847a;
 }
 .dark .focus\:bg-white:focus {
-  background-color: #24201c;
+  background-color: #1a1815;
 }
 .dark .focus\:border-brand:focus {
-  border-color: #7a6f63;
+  border-color: #6a6056;
 }
 .dark .focus\:ring-brand-100:focus {
-  --tw-ring-color: #4a423a;
+  --tw-ring-color: #2a2621;
 }
 .dark .hover\:bg-stone-50:hover {
-  background-color: #2b2723;
+  background-color: #1e1c19;
 }
 .dark .hover\:bg-stone-100:hover {
-  background-color: #332e29;
+  background-color: #2a2621;
 }
 .dark .hover\:bg-stone-200:hover {
-  background-color: #3d3833;
+  background-color: #342e29;
 }
 .dark .hover\:bg-stone-800:hover {
-  background-color: #4a443d;
+  background-color: #3a352f;
 }
 .dark .hover\:bg-white:hover {
-  background-color: #2b2723;
+  background-color: #1e1c19;
 }
 .dark .hover\:bg-white\/70:hover {
-  background-color: rgb(36 32 28 / 0.7);
+  background-color: rgb(26 24 21 / 0.7);
 }
 .dark .hover\:bg-brand-600:hover {
-  background-color: #4e463d;
+  background-color: #3a352f;
 }
 .dark .hover\:bg-leaf-600:hover {
   background-color: #337a48;
@@ -358,22 +358,22 @@ input[type="range"] {
   background-color: #3a1d1e;
 }
 .dark .hover\:border-stone-300:hover {
-  border-color: #5a534b;
+  border-color: #4a443d;
 }
 .dark .hover\:text-ink:hover {
-  color: #f7f4ef;
+  color: #e7e2d8;
 }
 .dark .hover\:text-stone-600:hover {
-  color: #e1dbd2;
+  color: #d8d0c6;
 }
 .dark .hover\:text-rose-600:hover {
   color: #f08a8a;
 }
 .dark .hover\:text-brand-600:hover {
-  color: #f7f4ef;
+  color: #e7e2d8;
 }
 .dark .hover\:ring-brand-200:hover {
-  --tw-ring-color: #5c534a;
+  --tw-ring-color: #4a443d;
 }
 .dark .active\:scale-95:active,
 .dark .active\:scale-\[0\.99\]:active {
@@ -382,12 +382,12 @@ input[type="range"] {
 
 @media (min-width: 1024px) {
   .dark .lg\:bg-white {
-    background-color: #24201c;
+    background-color: #1a1815;
   }
   .dark .lg\:bg-transparent {
     background-color: transparent;
   }
   .dark .lg\:ring-stone-200\/70 {
-    --tw-ring-color: rgb(58 53 47 / 0.7);
+    --tw-ring-color: rgb(42 38 33 / 0.7);
   }
 }

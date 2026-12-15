@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: "#FBFAF7",
-        canvas: "#EBE6DC",
+        cream: "#FDFAF0",
+        canvas: "#F4EFE4",
         ink: "#1C1917",
         brand: {
           DEFAULT: "#1C1917",
