@@ -16,6 +16,7 @@ import type { PlannerSettingDTO } from "@/lib/planner";
 import { weeklyBudgetEquivalentIdr } from "@/lib/planner";
 import type { WeeklyShoppingLine } from "@/lib/weekly-shopping";
 import { usePrefs } from "@/lib/prefs";
+import { useMediaQuery } from "@/lib/use-media-query";
 
 const SECTION_LABEL: Record<string, { id: string; en: string; essential?: boolean }> = {
   essential: { id: "Bahan essential", en: "Essentials", essential: true },
@@ -45,6 +46,7 @@ export default function ShoppingTab({
   onComplete: () => Promise<boolean>;
 }) {
   const { L, lang, money, moneyFull } = usePrefs();
+  const isMobile = useMediaQuery("(max-width: 1023px)");
   const [view, setView] = useState<"category" | "menu">("category");
   const [confirming, setConfirming] = useState(false);
   const [completing, setCompleting] = useState(false);
@@ -351,7 +353,7 @@ export default function ShoppingTab({
         </div>
       )}
 
-      {checkedLines.length > 0 && (
+      {!isMobile && checkedLines.length > 0 && (
         <button
           type="button"
           onClick={() => setConfirming(true)}
@@ -375,6 +377,40 @@ export default function ShoppingTab({
             )}
           </span>
         </button>
+      )}
+
+      {isMobile && checkedLines.length > 0 && (
+        <div className="fixed bottom-[90px] left-0 right-0 z-40 flex justify-center px-4 pb-2">
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            disabled={busy}
+            className="flex w-full items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3.5 text-left text-white shadow-card transition hover:bg-stone-800 disabled:opacity-60"
+          >
+            <span className="flex items-center gap-2">
+              <PackageCheck className="h-4 w-4" />
+              <span className="text-xs font-extrabold">
+                {L("Selesaikan belanja", "Finish shopping")}
+              </span>
+            </span>
+            <span className="text-[11px] font-bold text-white/80">
+              {L(
+                `${checkedLines.length} bahan · ${moneyFull(
+                  checkedLines.reduce(
+                    (sum, line) => sum + line.estimatedTotalIdr,
+                    0
+                  )
+                )}`,
+                `${checkedLines.length} items · ${moneyFull(
+                  checkedLines.reduce(
+                    (sum, line) => sum + line.estimatedTotalIdr,
+                    0
+                  )
+                )}`
+              )}
+            </span>
+          </button>
+        </div>
       )}
 
         </div>

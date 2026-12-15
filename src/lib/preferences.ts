@@ -83,10 +83,16 @@ export const COUNTRY_SCOPES: PreferenceOption[] = [
     description: "Hanya menu & harga pangan Indonesia",
   },
   {
-    value: "Terbuka",
-    label: "Terbuka",
+    value: "Internasional",
+    label: "Internasional saja",
     emoji: "🌏",
-    description: "Boleh menu internasional populer di Indonesia",
+    description: "Hanya menu luar negeri (pasta, katsu, bulgogi, dll.)",
+  },
+  {
+    value: "Terbuka",
+    label: "Campuran",
+    emoji: "🍽️",
+    description: "Campuran Indonesia & internasional",
   },
 ];
 

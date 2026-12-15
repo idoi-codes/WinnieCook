@@ -474,8 +474,8 @@ export default function OnboardingWizard({
                 ))}
                 <p className="rounded-2xl bg-stone-100 px-4 py-3 text-xs font-medium leading-relaxed text-stone-600">
                   {L(
-                    "Pilih “Terbuka” agar menu internasional populer di Indonesia (pasta, katsu, bulgogi, dll.) ikut masuk ke rencanamu.",
-                    "Pick “Open” to include popular international dishes available in Indonesia (pasta, katsu, bulgogi, etc.)."
+                    "Pilih “Internasional saja” kalau mau menu luar negeri (pasta, katsu, bulgogi, dll.). Pilih “Campuran” untuk keduanya, atau “Khusus Indonesia” untuk hanya menu lokal.",
+                    "Pick “International only” for foreign dishes (pasta, katsu, bulgogi, etc.). Choose “Mixed” for both, or “Indonesia only” for local menus."
                   )}
                 </p>
               </div>

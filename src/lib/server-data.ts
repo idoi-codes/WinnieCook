@@ -226,8 +226,13 @@ function pickEligibleRecipes(
   const pickPool = (candidate: PlannerSettingDTO) =>
     pool
       .filter(
-        (r) =>
-          candidate.countryScope === "Terbuka" || r.cuisine === "Indonesia"
+        (r) => {
+          if (candidate.countryScope === "Terbuka") return true;
+          if (candidate.countryScope === "Indonesia")
+            return r.cuisine === "Indonesia";
+          // "Internasional" = hanya menu luar negeri
+          return r.cuisine !== "Indonesia";
+        }
       )
       .filter((r) => isRecipeBlockedReason(r, candidate) === null);
 
@@ -796,12 +801,14 @@ export async function getAppState(userId: number) {
   const recipes =
     user.role === "ADMIN"
       ? allRecipes
-      : allRecipes.filter(
-          (r) =>
-            r.isPublished &&
-            (settings?.countryScope !== "Indonesia" ||
-              r.cuisine === "Indonesia")
-        );
+      : allRecipes.filter((r) => {
+          if (!r.isPublished) return false;
+          if (settings?.countryScope === "Terbuka") return true;
+          if (settings?.countryScope === "Indonesia")
+            return r.cuisine === "Indonesia";
+          // "Internasional" = hanya menu luar negeri
+          return r.cuisine !== "Indonesia";
+        });
 
   const ingredients = ingredientsRaw.map(mapIngredient);
   const riceIngredient =
