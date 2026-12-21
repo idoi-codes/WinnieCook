@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Check,
   ChefHat,
@@ -175,7 +176,8 @@ export default function ShoppingTab({
   }
 
   return (
-    <div className="animate-fade-up px-5 pb-28 pt-6 lg:mx-auto lg:max-w-6xl lg:px-8 lg:pb-10 lg:pt-9">
+    <>
+      <div className="animate-fade-up px-5 pb-28 pt-6 lg:mx-auto lg:max-w-6xl lg:px-8 lg:pb-10 lg:pt-9">
       <p className="text-[11px] font-bold uppercase tracking-widest text-brand">
         {L("Belanja mingguan", "Weekly groceries")}
       </p>
@@ -379,40 +381,6 @@ export default function ShoppingTab({
         </button>
       )}
 
-      {isMobile && checkedLines.length > 0 && (
-        <div className="fixed bottom-[90px] left-0 right-0 z-40 flex justify-center px-4 pb-2">
-          <button
-            type="button"
-            onClick={() => setConfirming(true)}
-            disabled={busy}
-            className="flex w-full items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3.5 text-left text-white shadow-card transition hover:bg-stone-800 disabled:opacity-60"
-          >
-            <span className="flex items-center gap-2">
-              <PackageCheck className="h-4 w-4" />
-              <span className="text-xs font-extrabold">
-                {L("Selesaikan belanja", "Finish shopping")}
-              </span>
-            </span>
-            <span className="text-[11px] font-bold text-white/80">
-              {L(
-                `${checkedLines.length} bahan · ${moneyFull(
-                  checkedLines.reduce(
-                    (sum, line) => sum + line.estimatedTotalIdr,
-                    0
-                  )
-                )}`,
-                `${checkedLines.length} items · ${moneyFull(
-                  checkedLines.reduce(
-                    (sum, line) => sum + line.estimatedTotalIdr,
-                    0
-                  )
-                )}`
-              )}
-            </span>
-          </button>
-        </div>
-      )}
-
         </div>
 
         <div>
@@ -600,6 +568,48 @@ export default function ShoppingTab({
           </div>
         </div>
       )}
-    </div>
+      </div>
+
+      {/* Floating finish bar — portal ke document.body supaya benar-benar
+          fixed relative viewport, tidak terclipped oleh overflow-hidden. */}
+      {isMobile && checkedLines.length > 0 && (
+        createPortal(
+          <div
+            className="fixed left-0 right-0 bottom-[90px] z-50 flex justify-center px-4 pointer-events-auto"
+          >
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              disabled={busy}
+              className="flex w-full items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3.5 text-left text-white shadow-card transition hover:bg-stone-800 disabled:opacity-60"
+            >
+              <span className="flex items-center gap-2">
+                <PackageCheck className="h-4 w-4" />
+                <span className="text-xs font-extrabold">
+                  {L("Selesaikan belanja", "Finish shopping")}
+                </span>
+              </span>
+              <span className="text-[11px] font-bold text-white/80">
+                {L(
+                  `${checkedLines.length} bahan · ${moneyFull(
+                    checkedLines.reduce(
+                      (sum, line) => sum + line.estimatedTotalIdr,
+                      0
+                    )
+                  )}`,
+                  `${checkedLines.length} items · ${moneyFull(
+                    checkedLines.reduce(
+                      (sum, line) => sum + line.estimatedTotalIdr,
+                      0
+                    )
+                  )}`
+                )}
+              </span>
+            </button>
+          </div>,
+          document.body
+        )
+      )}
+    </>
   );
 }
